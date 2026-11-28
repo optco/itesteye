@@ -48,10 +48,23 @@
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
         
+        /* City name on the left, current temperature on the right, same line */
+        .title-row {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 140px 0 0.5rem;
+        }
+        .title-row.empty { display: none; }
         .city-title { 
             position: relative; 
             z-index: 1;
-            margin: 140px 0 0.5rem; 
+            flex: 1 1 auto;
+            min-width: 0;
+            margin: 0; 
             font-size: clamp(3rem, 12vw, 6.5rem); 
             font-weight: 800; 
             line-height: 1;
@@ -64,6 +77,16 @@
             color: transparent; 
         }
         .city-title:empty { display: none; }
+        .head-temp {
+            flex: none;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: rgba(0,0,0,.72);
+            white-space: nowrap;
+        }
+        .head-temp:empty { display: none; }
         
         .search-wrapper {
             position: relative;
@@ -106,10 +129,12 @@
         .suggestions li { padding: 0.55rem 0.85rem; cursor: pointer; }
         .suggestions li small { display: block; color: #666; }
         .suggestions li:hover, .suggestions li.active { background: #e8f0fa; }
-        .view-toggle { display: inline-flex; margin-bottom: 1rem; border: 1px solid #0056b3; border-radius: 8px; overflow: hidden; }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+        .view-toggle { display: inline-flex; border: 1px solid #0056b3; border-radius: 8px; overflow: hidden; }
         .view-toggle button { background: #fff; color: #0056b3; border-radius: 0; padding: 0.5rem 1.25rem; font-size: 0.95rem; }
         .view-toggle button:hover:not([aria-pressed="true"]) { background: #e8f0fa; }
         .view-toggle button[aria-pressed="true"] { background: #0056b3; color: #fff; }
+        .unit-toggle button { padding: 0.5rem 0.9rem; }
         .map-hint { margin: 0 0 0.5rem; font-size: 0.9rem; color: #666; }
         #map { height: 460px; border-radius: 12px; border: 1px solid #ccc; margin-bottom: 1rem; z-index: 0; }
         .leaflet-container { font: inherit; }
@@ -200,7 +225,10 @@
     </style>
 </head>
 <body>
-    <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+    <div class="title-row empty" id="titleRow">
+        <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+        <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
+    </div>
     
     <div class="search-wrapper">
         <div class="sky-arc-wrap">
@@ -250,9 +278,15 @@
         </div>
     </div>
 
-    <div class="view-toggle" role="group" aria-label="Choose view">
-        <button type="button" id="viewForecast" aria-pressed="true">Forecast</button>
-        <button type="button" id="viewMap" aria-pressed="false">Map</button>
+    <div class="toolbar">
+        <div class="view-toggle" role="group" aria-label="Choose view">
+            <button type="button" id="viewForecast" aria-pressed="true">Forecast</button>
+            <button type="button" id="viewMap" aria-pressed="false">Map</button>
+        </div>
+        <div class="view-toggle unit-toggle" role="group" aria-label="Temperature unit">
+            <button type="button" id="unitC" aria-pressed="true" aria-label="Celsius">°C</button>
+            <button type="button" id="unitF" aria-pressed="false" aria-label="Fahrenheit">°F</button>
+        </div>
     </div>
     <div id="error" class="error"></div>
    <div id="status" class="status"></div>
@@ -277,6 +311,31 @@
         95:['Thunderstorm','⛈️'], 96:['Storm with hail','⛈️'], 99:['Heavy storm with hail','⛈️']
     };
 
+    // ========== TEMPERATURE UNIT (C / F) ==========
+    // The API always returns Celsius. Every shown temperature is a .tv element
+    // holding the Celsius value in data-c, so switching units just rewrites text.
+    let unit = 'C';
+    try { if (localStorage.getItem('tempUnit') === 'F') unit = 'F'; } catch (_) {}
+    const fmtT = c => Math.round(unit === 'F' ? c * 9 / 5 + 32 : c);
+    const tvText = (c, withUnit) => `${fmtT(c)}°${withUnit ? unit : ''}`;
+    const tv = (c, withUnit) =>
+        `<span class="tv" data-c="${c}"${withUnit ? ' data-u="1"' : ''}>${tvText(c, withUnit)}</span>`;
+    const tvEl = (c, withUnit) => {
+        const s = document.createElement('span');
+        s.className = 'tv';
+        s.dataset.c = c;
+        if (withUnit) s.dataset.u = '1';
+        s.textContent = tvText(c, withUnit);
+        return s;
+    };
+    function updateTemps() {
+        document.querySelectorAll('.tv').forEach(el => {
+            const c = parseFloat(el.dataset.c);
+            if (isNaN(c)) return;
+            el.textContent = tvText(c, !!el.dataset.u);
+        });
+    }
+
     const input = document.getElementById('cityInput');
     const list = document.getElementById('suggestions');
     const errorDiv = document.getElementById('error');
@@ -284,6 +343,10 @@
     const calendarDiv = document.getElementById('calendar');
     const locBtn = document.getElementById('locBtn');
     const cityTitle = document.getElementById('cityTitle');
+    const titleRow = document.getElementById('titleRow');
+    const headTemp = document.getElementById('headTemp');
+    const unitC = document.getElementById('unitC');
+    const unitF = document.getElementById('unitF');
 
     let selectedLoc = null;
     let suggestions = [];
@@ -485,7 +548,7 @@
             return `<div class="hour${isNow ? ' now' : ''}">
                         <div class="h-time">${h.time[i].slice(11, 16)}</div>
                         <div class="h-icon">${icon}</div>
-                        <div class="h-temp">${Math.round(h.temperature_2m[i])}°</div>
+                        <div class="h-temp">${tv(h.temperature_2m[i])}</div>
                         <div class="h-rain">${rain ? '💧' + rain + '%' : ''}</div>
                     </div>`;
         }).join('');
@@ -660,6 +723,23 @@
     btnForecast.addEventListener('click', () => setView('forecast'));
     btnMap.addEventListener('click', () => setView('map'));
 
+    // C / F toggle
+    function syncUnitButtons() {
+        unitC.setAttribute('aria-pressed', String(unit === 'C'));
+        unitF.setAttribute('aria-pressed', String(unit === 'F'));
+    }
+    function setUnit(u) {
+        if (u === unit) return;
+        unit = u;
+        try { localStorage.setItem('tempUnit', u); } catch (_) {}
+        syncUnitButtons();
+        updateTemps();
+        if (marker && lastLoc && lastFc) marker.setPopupContent(buildPopup());
+    }
+    unitC.addEventListener('click', () => setUnit('C'));
+    unitF.addEventListener('click', () => setUnit('F'));
+    syncUnitButtons();
+
     function initMap() {
         if (map) return;
         if (typeof L === 'undefined') { showError('The map could not load. Check your connection and try again.'); return; }
@@ -715,7 +795,7 @@
         const tx = document.createElement('div');
         const t = document.createElement('div');
         t.className = 'wx-temp';
-        t.textContent = `${Math.round(temp)}°C`;
+        t.appendChild(tvEl(temp, true));
         const c = document.createElement('div');
         c.className = 'wx-cond';
         c.textContent = phrase;
@@ -725,7 +805,7 @@
         const meta = document.createElement('div');
         meta.className = 'wx-meta';
         const hi = document.createElement('div');
-        hi.textContent = `Today: ${Math.round(fc.daily.temperature_2m_max[0])}° / ${Math.round(fc.daily.temperature_2m_min[0])}°`;
+        hi.append('Today: ', tvEl(fc.daily.temperature_2m_max[0]), ' / ', tvEl(fc.daily.temperature_2m_min[0]));
         meta.appendChild(hi);
         const rain = fc.daily.precipitation_probability_max && fc.daily.precipitation_probability_max[0];
         const wind = fc.daily.wind_speed_10m_max && fc.daily.wind_speed_10m_max[0];
@@ -834,6 +914,8 @@
         errorDiv.textContent = '';
         calendarDiv.replaceChildren();
         document.getElementById('rainChart').innerHTML = '';
+        headTemp.textContent = '';
+        delete headTemp.dataset.c;
         currentPrayerTimes = null;
         setStatus('Loading...');
         try {
@@ -874,8 +956,8 @@
         <div class="today-body">
             <div class="today-icon">${curIcon}</div>
             <div class="today-main">
-                <div class="today-temp">${Math.round(curTemp)}°<span> / ${Math.round(min)}°C</span></div>
-                <div class="today-cond">${curPhrase} · High ${Math.round(max)}°</div>
+                <div class="today-temp">${tv(curTemp)}<span> / ${tv(min, true)}</span></div>
+                <div class="today-cond">${curPhrase} · High ${tv(max)}</div>
             </div>
             <div class="today-meta">
                 ${rain != null ? `<div>💧 Rain chance: ${rain}%</div>` : ''}
@@ -895,7 +977,7 @@
                     card.innerHTML = `
                         <div class="date">${dayName}, ${dateNum}</div>
                         <div class="icon">${icon}</div>
-                        <div class="temp">${Math.round(min)}° to ${Math.round(max)}°C</div>
+                        <div class="temp">${tv(min)} to ${tv(max, true)}</div>
                         <div class="condition">${phrase}</div>`;
                 }
                 calendarDiv.appendChild(card);
@@ -905,9 +987,14 @@
             if (nowBlock && scroller) scroller.scrollLeft = Math.max(0, nowBlock.offsetLeft - 16);
             setStatus(`14-day forecast for ${placeName(loc)}`);
             cityTitle.textContent = loc.name;
+            titleRow.classList.remove('empty');
             renderRainChart(fc);
-            // Set weather background based on current conditions
+            // Set weather background and header temperature based on current conditions
             const cur = fc.current || {};
+            const headC = cur.temperature_2m != null ? cur.temperature_2m : fc.daily.temperature_2m_max[0];
+            headTemp.dataset.c = headC;
+            headTemp.dataset.u = '1';
+            headTemp.textContent = tvText(headC, true);
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             loadPrayer(loc, fc);
             onForecastLoaded(loc, fc);
