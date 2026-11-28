@@ -157,6 +157,7 @@
         .day-card .condition { font-size: 0.8rem; color: #666; }
         .today-card { grid-column: 1 / -1; color: #fff; border-radius: 12px; padding: 1.5rem 1.75rem;
                       background: linear-gradient(135deg, #0056b3, #3a8dde); }
+        .today-card.night { background: linear-gradient(135deg, #000, #1c1c1c); }
         .today-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1rem; }
         .today-label { font-size: 1.5rem; font-weight: 700; }
         .today-date { font-size: 1.05rem; opacity: .9; }
@@ -1044,7 +1045,20 @@
         });
     }
 
+    // Today card turns black between sunset and sunrise (in the forecast location's local time)
+    function updateCardTheme(fc) {
+        const card = document.querySelector('.today-card');
+        if (!card || !fc || !fc.daily || !fc.daily.sunrise || !fc.daily.sunset) return;
+        const sr = fc.daily.sunrise[0], ss = fc.daily.sunset[0];
+        if (!sr || !ss) return;
+        const local = new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000);
+        const nowMin = local.getUTCHours() * 60 + local.getUTCMinutes();
+        const isDay = nowMin >= toMin(sr.split('T')[1]) && nowMin < toMin(ss.split('T')[1]);
+        card.classList.toggle('night', !isDay);
+    }
+
     function updateSkyArc(fc) {
+        updateCardTheme(fc);
         const sun = document.getElementById('sun');
         if (!sun) return;
 
