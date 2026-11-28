@@ -53,7 +53,8 @@
             position: relative;
             z-index: 1;
             display: flex;
-            align-items: baseline;
+            align-items: flex-end;            /* fallback: bottom edge */
+            align-items: last baseline;       /* sit on the last line's baseline */
             justify-content: space-between;
             gap: 1rem;
             margin: 140px 0 0.5rem;
