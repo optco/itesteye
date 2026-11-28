@@ -78,6 +78,18 @@
             color: transparent; 
         }
         .city-title:empty { display: none; }
+        .title-block { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; }
+        .city-country {
+            margin: 0 0 0.35rem 0.15rem;
+            font-size: clamp(1rem, 4.5vw, 1.7rem);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: rgba(0,0,0,.38);
+            overflow-wrap: anywhere;
+        }
+        .city-country:empty { display: none; }
         .head-temp {
             flex: none;
             font-size: clamp(2rem, 8vw, 3.5rem);
@@ -228,7 +240,10 @@
 </head>
 <body>
     <div class="title-row empty" id="titleRow">
-        <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+        <div class="title-block">
+            <div id="cityCountry" class="city-country"></div>
+            <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+        </div>
         <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
     </div>
     
@@ -346,6 +361,7 @@
     const locBtn = document.getElementById('locBtn');
     const cityTitle = document.getElementById('cityTitle');
     const titleRow = document.getElementById('titleRow');
+    const cityCountry = document.getElementById('cityCountry');
     const headTemp = document.getElementById('headTemp');
     const unitC = document.getElementById('unitC');
     const unitF = document.getElementById('unitF');
@@ -989,6 +1005,7 @@
             if (nowBlock && scroller) scroller.scrollLeft = Math.max(0, nowBlock.offsetLeft - 16);
             setStatus(`14-day forecast for ${placeName(loc)}`);
             cityTitle.textContent = loc.name;
+            cityCountry.textContent = loc.country || '';
             titleRow.classList.remove('empty');
             renderRainChart(fc);
             // Set weather background and header temperature based on current conditions
