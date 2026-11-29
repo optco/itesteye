@@ -56,10 +56,11 @@
             position: relative;
             z-index: 1;
             display: flex;
-            align-items: flex-end;            /* fallback: bottom edge */
-            align-items: last baseline;       /* sit on the last line's baseline */
-            justify-content: space-between;
-            gap: 1rem;
+            flex-direction: column;           /* temperature, country, city stacked */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.3rem;
             margin: 140px 0 0.5rem;
         }
         .title-row.empty { display: none; }
@@ -82,12 +83,9 @@
             color: transparent; 
         }
         .city-title:empty { display: none; }
-        /* Left spacer + title block + temperature: the block sits in the middle,
-           its text stays left-aligned, and the temperature stays on the right. */
-        .title-row::before { content: ''; flex: 1 1 0; min-width: 0; }
-        .title-block { position: relative; z-index: 1; flex: 0 1 auto; min-width: 0; text-align: left; }
+        .title-block { position: relative; z-index: 1; width: 100%; min-width: 0; text-align: center; }
         .city-country {
-            margin: 0 0 0 0.15rem;
+            margin: 0;
             font-family: "Bebas Neue", "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
             font-stretch: condensed;
             font-size: clamp(0.9rem, 3.6vw, 1.35rem);
@@ -102,8 +100,9 @@
         /* pull the city name up closer to the country line */
         .city-country:not(:empty) + .city-title { margin-top: -0.04em; }
         .head-temp {
-            flex: 1 1 0;
-            text-align: right;
+            flex: none;
+            order: -1;
+            text-align: center;
             font-size: clamp(2rem, 8vw, 3.5rem);
             font-weight: 700;
             line-height: 1;
@@ -111,7 +110,7 @@
             color: rgba(0,0,0,.72);
             white-space: nowrap;
         }
-        .head-temp:empty { visibility: hidden; }
+        .head-temp:empty { display: none; }
         
         .search-wrapper {
             position: relative;
