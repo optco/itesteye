@@ -82,7 +82,10 @@
             color: transparent; 
         }
         .city-title:empty { display: none; }
-        .title-block { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; }
+        /* Left spacer + title block + temperature: the block sits in the middle,
+           its text stays left-aligned, and the temperature stays on the right. */
+        .title-row::before { content: ''; flex: 1 1 0; min-width: 0; }
+        .title-block { position: relative; z-index: 1; flex: 0 1 auto; min-width: 0; text-align: left; }
         .city-country {
             margin: 0 0 0 0.15rem;
             font-family: "Bebas Neue", "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
@@ -99,7 +102,8 @@
         /* pull the city name up closer to the country line */
         .city-country:not(:empty) + .city-title { margin-top: -0.04em; }
         .head-temp {
-            flex: none;
+            flex: 1 1 0;
+            text-align: right;
             font-size: clamp(2rem, 8vw, 3.5rem);
             font-weight: 700;
             line-height: 1;
@@ -107,7 +111,7 @@
             color: rgba(0,0,0,.72);
             white-space: nowrap;
         }
-        .head-temp:empty { display: none; }
+        .head-temp:empty { visibility: hidden; }
         
         .search-wrapper {
             position: relative;
