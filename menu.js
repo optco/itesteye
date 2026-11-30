@@ -191,10 +191,10 @@
                     <a class="menu-item" href="https://itesteye.com/downloader" target="_self" rel="noopener noreferrer">
                         <i class="fa-solid fa-download"></i> Image Downloader
                     </a>
-                     <a href="https://gbps.me/weather" rel="noopener noreferrer" class="menu-item">
+                     <a href="https://gbps.me/" rel="noopener noreferrer" class="menu-item">
        <i class="fa-solid fa-cloud-moon"></i> 14 Days Weather
       </a>
-        <a class="menu-item" href="https://gbps.me" target="_self" rel="noopener noreferrer">
+        <a class="menu-item" href="https://gbps.me/more" target="_self" rel="noopener noreferrer">
                         <i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home
                     </a>
                     <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer">
