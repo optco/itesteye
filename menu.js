@@ -194,6 +194,9 @@
                      <a href="https://gbps.me/weather" rel="noopener noreferrer" class="menu-item">
        <i class="fa-solid fa-cloud-moon"></i> 14 Days Weather
       </a>
+        <a class="menu-item" href="https://gbps.me" target="_self" rel="noopener noreferrer">
+                        <i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home
+                    </a>
                     <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer">
                         <i class="fas fa-rectangle-ad" aria-hidden="true"></i> AdStudio
                     </a>
@@ -240,9 +243,7 @@
                     <a class="menu-item" href="https://itesteye.com/therapeutics" target="_self" rel="noopener noreferrer">
                         <i class="fas fa-prescription-bottle-medical" aria-hidden="true"></i> Therapeutics
                     </a>
-                    <a class="menu-item" href="https://gbps.me" target="_self" rel="noopener noreferrer">
-                        <i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home
-                    </a>
+                  
                 </div>
             </div>
         `;
