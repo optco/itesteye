@@ -1,0 +1,6 @@
+{
+  "name": "Spectacle to Contact Lens Converter – iTestEye",
+  "description": "Free spectacle to contact lens power converter with vertex distance compensation. Convert sphere, cylinder and axis for glasses and contact lens prescriptions (and back) in seconds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

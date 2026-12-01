@@ -1,0 +1,626 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   HIGH-TECH COOL-GLASS THEME (ported from reference weather theme)
+   Ambient sky half-discs, dotted instrument grid, cobalt->cyan accent,
+   Sora + JetBrains Mono typography, dark instrument readout panels
+   ===================================================================== */
+:root {
+  --bg-base: #F8FAFC;
+  --blob-opacity: 1;
+  --d1: #BAE6FD;
+  --d2: #7DD3FC;
+  --disc1: min(1000px, 150vw);
+  --disc2: min(620px, 95vw);
+  --d2-left: 75%;
+
+  --ink: #0b1b33;
+  --muted: #5b6b84;
+  --accent: #2b6cff;
+  --accent-2: #19b5e6;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.78);
+  --input-bg: rgba(255, 255, 255, 0.76);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
+  --danger: #d32f2f;
+  --success: #1e8e4e;
+  --grid-dot: rgba(20, 60, 140, 0.15);
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-base: #0e151b;
+    --blob-opacity: 0.35;
+    --ink: #e6eefc;
+    --muted: #9fb0cc;
+    --glass: rgba(18, 28, 48, 0.58);
+    --glass-edge: rgba(120, 160, 255, 0.20);
+    --input-bg: rgba(12, 20, 38, 0.70);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+    --danger: #f87171;
+    --grid-dot: rgba(120, 160, 255, 0.16);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-base) !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent !important;
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* Blurred ambient half-discs */
+html::before, body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+body::before {
+  width: var(--disc1);
+  height: var(--disc1);
+  top: calc(var(--disc1) / -2);
+  left: 50%;
+  margin-left: calc(var(--disc1) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, var(--d1) 30%, transparent 70%);
+  opacity: calc(0.95 * var(--blob-opacity));
+}
+
+body::after {
+  width: var(--disc2);
+  height: var(--disc2);
+  top: calc(var(--disc2) / -2);
+  left: var(--d2-left);
+  margin-left: calc(var(--disc2) / -2);
+  background: radial-gradient(circle, var(--d2) 0%, var(--d2) 30%, transparent 70%);
+  opacity: calc(0.85 * var(--blob-opacity));
+}
+
+html::before {
+  width: min(1500px, 200vw);
+  height: min(1500px, 200vw);
+  top: calc(min(1500px, 200vw) / -2);
+  left: 50%;
+  margin-left: calc(min(1500px, 200vw) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, transparent 65%);
+  opacity: calc(0.3 * var(--blob-opacity));
+}
+
+/* Faint instrument-grid behind everything */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 70%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 70%);
+}
+
+@media print {
+  html::before, body::before, body::after, .grid-bg { display: none !important; }
+  html { background: #fff !important; }
+}
+
+/* ---------- Layout ---------- */
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  animation: viewIn 0.28s ease both;
+}
+
+#tool-header {
+  margin-top: 6px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #0b1b33 0%, rgba(11, 27, 51, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) h1 {
+    background: linear-gradient(180deg, #ffffff 0%, rgba(230, 238, 252, 0.62) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* ---------- Glass Cards ---------- */
+.card, .timebar {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.card {
+  padding: 22px 24px;
+  margin-bottom: 14px;
+}
+
+.eyes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 4px 0 16px;
+}
+
+/* ---------- Direction & vertex distance ---------- */
+.mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-kicker {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.mode b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.vd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(43, 108, 255, 0.12);
+}
+
+.vd label {
+  margin: 0;
+}
+
+.vd input {
+  width: 88px;
+  padding: 9px 12px;
+  font-size: 1.1rem;
+}
+
+/* ---------- Eye cards, labels, inputs ---------- */
+.eye h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+label {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  padding: 12px 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: var(--input-bg);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+  font-weight: 400;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- Dark "Instrument" Results Panel & Messages ---------- */
+.res {
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 16px 20px;
+  color: #eaf3ff;
+  border: 1px solid rgba(130, 195, 255, 0.38);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.38), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+  box-shadow: 0 20px 38px -20px rgba(20, 70, 200, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.res small {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color: rgba(234, 243, 255, 0.78);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.res strong {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: #ffffff;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+
+.err {
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 1.25em;
+  margin-top: 8px;
+}
+
+.cls {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  min-height: 1.25em;
+  margin-top: 8px;
+}
+
+/* ---------- Buttons ---------- */
+.switch, .btn, .back {
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 10px 20px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.btn.primary {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.switch:active, .btn.primary:active {
+  background: linear-gradient(135deg, #1f5ae6, #1296c9);
+  transform: scale(0.97);
+}
+
+.btn:not(.primary):active, .back:active {
+  background: rgba(43, 108, 255, 0.14);
+  color: var(--ink);
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .switch:hover, .btn.primary:hover {
+    background: linear-gradient(135deg, #1f5ae6, #1296c9);
+  }
+  .btn:not(.primary):hover, .back:hover {
+    background: rgba(43, 108, 255, 0.10);
+    border-color: rgba(43, 108, 255, 0.35);
+    color: var(--ink);
+  }
+}
+
+/* ---------- ± Steppers ---------- */
+.stp {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.stp button {
+  flex: 1;
+  padding: 5px 0;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vd .stp {
+  margin-top: 0;
+}
+
+.vd .stp button {
+  flex: none;
+  width: 42px;
+  padding: 8px 0;
+}
+
+.stp .dn:active {
+  background: #d32f2f;
+  border-color: #d32f2f;
+  color: #fff;
+}
+
+.stp .up:active {
+  background: #1e8e4e;
+  border-color: #1e8e4e;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .stp .dn:hover {
+    background: #d32f2f;
+    border-color: #d32f2f;
+    color: #fff;
+  }
+  .stp .up:hover {
+    background: #1e8e4e;
+    border-color: #1e8e4e;
+    color: #fff;
+  }
+}
+
+/* ---------- Focus ---------- */
+.switch:focus-visible, .btn:focus-visible, .back:focus-visible, .stp button:focus-visible {
+  outline: 3px solid rgba(43, 108, 255, 0.45);
+  outline-offset: 2px;
+}
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(43, 108, 255, 0.18);
+}
+
+/* ---------- Time strip ---------- */
+.timebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 12px 20px;
+  margin: 0 0 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.timebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, rgba(43, 108, 255, 0.14), rgba(25, 181, 230, 0.22));
+  transition: width 1s linear;
+  pointer-events: none;
+}
+
+.timebar > * {
+  position: relative;
+}
+
+.timebar .tb-date {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.timebar .tb-clock {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.timebar .tb-off {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.timebar .tb-off strong {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.timebar.done .tb-off,
+.timebar.done .tb-off strong {
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .eyes {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  input {
+    padding: 10px 8px;
+    font-size: 1.05rem;
+  }
+  .res strong {
+    font-size: 1.4rem;
+  }
+  .timebar {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
