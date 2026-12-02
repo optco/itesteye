@@ -219,7 +219,7 @@
                 <span id="pl-page-title">${pageTitle}</span>
             </a>
             <div id="pl-bar-right">
-                <span id="pl-copyright">&copy; 2026 iTestEye.com</span>
+              <a href="https://itesteye.com/" id="pl-copyright" style="color: inherit; text-decoration: none;">&copy; 2026 iTestEye.com</a>
                 <span id="pl-visits"></span>
             </div>
         `;
