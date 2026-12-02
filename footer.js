@@ -1,33 +1,24 @@
 (function() {
     function initUnifiedBar() {
-        console.log("Unified Bar: Initialization started.");
-
-        // 1. Prevent duplicate injection
-        if (document.getElementById('pl-unified-bar')) {
-            console.log("Unified Bar: Already exists, aborting.");
-            return;
-        }
-
+        if (document.getElementById('pl-unified-bar')) return;
         if (!document.body) {
-            console.error("Unified Bar: CRITICAL - document.body is null. Script loaded too early.");
+            console.error("Unified Bar: document.body is null.");
             return;
         }
 
-        // 2. Auto-load dependencies
+        // Auto-load dependencies
         if (!document.querySelector('link[href*="font-awesome"]')) {
             const fa = document.createElement('link');
             fa.rel = 'stylesheet';
             fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
             document.head.appendChild(fa);
         }
-
         if (!document.querySelector('link[href*="Barlow+Condensed"]')) {
             const bf = document.createElement('link');
             bf.rel = 'stylesheet';
             bf.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap';
             document.head.appendChild(bf);
         }
-        
         if (!document.querySelector('link[href*="Sora"]')) {
             const sora = document.createElement('link');
             sora.rel = 'stylesheet';
@@ -35,7 +26,6 @@
             document.head.appendChild(sora);
         }
 
-        // 3. Inject Unified CSS
         const style = document.createElement('style');
         style.id = 'pl-unified-bar-styles';
         style.textContent = `
@@ -56,8 +46,6 @@
                     --pl-glass-border: rgba(120, 160, 255, 0.20);
                     --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
                     --pl-text: #e6eefc;
-                    --pl-tint: rgba(43, 108, 255, 0.10);
-                    --pl-tint-strong: rgba(43, 108, 255, 0.14);
                 }
             }
             :root[data-theme="dark"] {
@@ -65,8 +53,6 @@
                 --pl-glass-border: rgba(120, 160, 255, 0.20);
                 --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
                 --pl-text: #e6eefc;
-                --pl-tint: rgba(43, 108, 255, 0.10);
-                --pl-tint-strong: rgba(43, 108, 255, 0.14);
             }
 
             #pl-unified-bar {
@@ -89,13 +75,15 @@
                 transform: translateY(100%);
                 transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             }
-            #pl-unified-bar.show {
-                transform: translateY(0);
-            }
+            #pl-unified-bar.show { transform: translateY(0); }
 
+            /* --- THE FIX IS HERE --- */
             #pl-menu-btn {
                 width: 40px;
                 height: 40px;
+                padding: 0;                  /* Overrides global button padding */
+                box-sizing: border-box;      /* Ensures padding doesn't expand the 40x40 box */
+                line-height: 1;              /* Prevents text/icon from stretching height */
                 border-radius: 50%;
                 border: 0;
                 background: linear-gradient(135deg, var(--pl-accent), var(--pl-accent-2));
@@ -114,9 +102,7 @@
                 transform: scale(0.97);
             }
             @media (hover: hover) {
-                #pl-menu-btn:hover {
-                    background: linear-gradient(135deg, #1f5ae6, #1296c9);
-                }
+                #pl-menu-btn:hover { background: linear-gradient(135deg, #1f5ae6, #1296c9); }
             }
             #pl-menu-btn:focus-visible {
                 outline: 3px solid rgba(43, 108, 255, 0.45);
@@ -151,9 +137,7 @@
                 white-space: nowrap;
                 flex-shrink: 0;
             }
-            #pl-visits {
-                opacity: 0.7;
-            }
+            #pl-visits { opacity: 0.7; }
 
             #pl-menu-dropdown {
                 position: fixed;
@@ -181,11 +165,7 @@
                 transform: translateY(0);
             }
 
-            .menu-links {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
+            .menu-links { display: flex; flex-direction: column; gap: 4px; }
             .menu-item {
                 display: flex;
                 align-items: center;
@@ -200,26 +180,14 @@
                 letter-spacing: -0.01em;
                 transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
             }
-            .menu-item i {
-                width: 1.4em;
-                text-align: center;
-                color: var(--pl-accent);
-            }
-            .menu-item:active {
-                background: var(--pl-tint-strong);
-                transform: scale(0.97);
-            }
+            .menu-item i { width: 1.4em; text-align: center; color: var(--pl-accent); }
+            .menu-item:active { background: var(--pl-tint-strong); transform: scale(0.97); }
             @media (hover: hover) {
-                .menu-item:hover {
-                    background: var(--pl-tint);
-                    color: var(--pl-accent);
-                }
+                .menu-item:hover { background: var(--pl-tint); color: var(--pl-accent); }
             }
         `;
         document.head.appendChild(style);
-        console.log("Unified Bar: CSS injected.");
 
-        // 4. Inject HTML
         const rawTitle = document.title || (document.querySelector('title') ? document.querySelector('title').textContent : '');
         const cleanTitle = rawTitle.trim();
         const pageTitle = cleanTitle || window.location.pathname.split('/').pop().replace('.html', '') || 'Home';
@@ -241,79 +209,36 @@
             </div>
         `;
         document.body.appendChild(bar);
-        console.log("Unified Bar: HTML injected.");
 
         const dropdown = document.createElement('div');
         dropdown.id = 'pl-menu-dropdown';
         dropdown.className = 'hamburger-menu';
         dropdown.innerHTML = `
             <div class="menu-links">
-                <a class="menu-item" href="/" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-house" aria-hidden="true"></i> Home
-                </a>
-                <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer">
-                    <i class="fa fa-user" aria-hidden="true"></i> Contact Me
-                </a>
-                <a class="menu-item" href="https://itesteye.com/downloader" target="_self" rel="noopener noreferrer">
-                    <i class="fa-solid fa-download"></i> Image Downloader
-                </a>
-                <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer">
-                    <i class="fa-solid fa-cloud-moon"></i> 14 Days Weather
-                </a>
-                <a class="menu-item" href="https://gbps.me/more" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home
-                </a>
-                <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-rectangle-ad" aria-hidden="true"></i> AdStudio
-                </a>
-                <a class="menu-item" href="https://itesteye.com" target="_self" rel="noopener noreferrer">
-                    <i class="fa fa-random" aria-hidden="true"></i> Specs ⇄ CL
-                </a>
-                <a class="menu-item" href="https://itesteye.com/chromia.html" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-swatchbook" aria-hidden="true"></i> Chromia
-                </a>
-                <a class="menu-item" href="https://akhtar.co.za/search" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> File Search
-                </a>
-                <a class="menu-item" href="https://akhtar.co.za/halal" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-moon" aria-hidden="true"></i> Halal Stay
-                </a>
-                <a class="menu-item" href="https://itesteye.com/invoice" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> Invoice Maker
-                </a>
-                <a class="menu-item" href="https://itesteye.com/letter" target="_self" rel="noopener noreferrer" title="A valid sick note must be issued and signed by a medical practitioner registered with the HPCSA">
-                    <i class="fas fa-file-pen" aria-hidden="true"></i> Letter Maker
-                </a>
-                <a class="menu-item" href="https://gbps.me/map" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-globe" aria-hidden="true"></i> Map Tool
-                </a>
-                <a class="menu-item" href="https://theattn.com" target="_self" rel="noopener noreferrer">
-                    <i class="fa-solid fa-newspaper" aria-hidden="true"></i> News
-                </a>
-                <a class="menu-item" href="https://amslergr.id/" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-eye" aria-hidden="true"></i> Optometry Charts
-                </a>
-                <a class="menu-item" href="https://itesteye.com/" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-eye" aria-hidden="true"></i> Optometry Tools
-                </a>
-                <a class="menu-item" href="https://itesteye.com/poster" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-image" aria-hidden="true"></i> Poster Maker
-                </a>
-                <a class="menu-item" href="https://itesteye.com/profit.html" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-chart-line" aria-hidden="true"></i> Profit Calculator
-                </a>
-                <a class="menu-item" href="https://shamsi.co.za" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-house-chimney" aria-hidden="true"></i> Properties
-                </a>
-                <a class="menu-item" href="https://itesteye.com/therapeutics" target="_self" rel="noopener noreferrer">
-                    <i class="fas fa-prescription-bottle-medical" aria-hidden="true"></i> Therapeutics
-                </a>
+                <a class="menu-item" href="/" target="_self" rel="noopener noreferrer"><i class="fas fa-house" aria-hidden="true"></i> Home</a>
+                <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer"><i class="fa fa-user" aria-hidden="true"></i> Contact Me</a>
+                <a class="menu-item" href="https://itesteye.com/downloader" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Image Downloader</a>
+                <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> 14 Days Weather</a>
+                <a class="menu-item" href="https://gbps.me/more" target="_self" rel="noopener noreferrer"><i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home</a>
+                <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer"><i class="fas fa-rectangle-ad" aria-hidden="true"></i> AdStudio</a>
+                <a class="menu-item" href="https://itesteye.com" target="_self" rel="noopener noreferrer"><i class="fa fa-random" aria-hidden="true"></i> Specs ⇄ CL</a>
+                <a class="menu-item" href="https://itesteye.com/chromia.html" target="_self" rel="noopener noreferrer"><i class="fas fa-swatchbook" aria-hidden="true"></i> Chromia</a>
+                <a class="menu-item" href="https://akhtar.co.za/search" target="_self" rel="noopener noreferrer"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> File Search</a>
+                <a class="menu-item" href="https://akhtar.co.za/halal" target="_self" rel="noopener noreferrer"><i class="fas fa-moon" aria-hidden="true"></i> Halal Stay</a>
+                <a class="menu-item" href="https://itesteye.com/invoice" target="_self" rel="noopener noreferrer"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> Invoice Maker</a>
+                <a class="menu-item" href="https://itesteye.com/letter" target="_self" rel="noopener noreferrer" title="A valid sick note must be issued and signed by a medical practitioner registered with the HPCSA"><i class="fas fa-file-pen" aria-hidden="true"></i> Letter Maker</a>
+                <a class="menu-item" href="https://gbps.me/map" target="_self" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Map Tool</a>
+                <a class="menu-item" href="https://theattn.com" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> News</a>
+                <a class="menu-item" href="https://amslergr.id/" target="_self" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Optometry Charts</a>
+                <a class="menu-item" href="https://itesteye.com/" target="_self" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Optometry Tools</a>
+                <a class="menu-item" href="https://itesteye.com/poster" target="_self" rel="noopener noreferrer"><i class="fas fa-image" aria-hidden="true"></i> Poster Maker</a>
+                <a class="menu-item" href="https://itesteye.com/profit.html" target="_self" rel="noopener noreferrer"><i class="fas fa-chart-line" aria-hidden="true"></i> Profit Calculator</a>
+                <a class="menu-item" href="https://shamsi.co.za" target="_self" rel="noopener noreferrer"><i class="fas fa-house-chimney" aria-hidden="true"></i> Properties</a>
+                <a class="menu-item" href="https://itesteye.com/therapeutics" target="_self" rel="noopener noreferrer"><i class="fas fa-prescription-bottle-medical" aria-hidden="true"></i> Therapeutics</a>
             </div>
         `;
         document.body.appendChild(dropdown);
-        console.log("Unified Bar: Dropdown injected.");
 
-        // 5. Logic & Event Listeners
         const menuBtn = document.getElementById('pl-menu-btn');
         const menuIcon = menuBtn.querySelector('i');
 
@@ -331,66 +256,41 @@
         }
 
         menuBtn.addEventListener('click', toggleMenu);
-
-        document.addEventListener('click', function(e) {
-            if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
-                closeMenu();
-            }
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
         });
-
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeMenu();
         });
-
         dropdown.querySelectorAll('.menu-item').forEach(link => {
             link.addEventListener('click', function() {
-                if (this.getAttribute('target') !== '_blank') {
-                    closeMenu();
-                }
+                if (this.getAttribute('target') !== '_blank') closeMenu();
             });
         });
 
-        // 6. Visit Counter (Domain Restricted)
-        if (/(^|\.)itesteye\.com$/.test(location.hostname)) {
+        if (/(^|\.)itesteye\.com$/.test(location.hostname) || /(^|\.)gbps\.me$/.test(location.hostname)) {
             const COUNTER_URL = 'https://counter.tan360.workers.dev/';
             const counterEl = document.getElementById('pl-visits');
             const page = location.pathname;
             let isNew = false;
-            
             try {
                 const k = 'pv:' + page;
-                if (!sessionStorage.getItem(k)) { 
-                    sessionStorage.setItem(k, '1'); 
-                    isNew = true; 
-                }
+                if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); isNew = true; }
             } catch (e) {}
-
             fetch(COUNTER_URL + '?p=' + encodeURIComponent(page), { method: isNew ? 'POST' : 'GET' })
                 .then(r => r.json())
-                .then(d => {
-                    if (typeof d.n === 'number') {
-                        counterEl.textContent = d.n.toLocaleString('en-ZA') + ' visits';
-                    }
-                })
-                .catch((err) => {
-                    console.warn("Unified Bar: Counter fetch failed.", err);
-                });
+                .then(d => { if (typeof d.n === 'number') counterEl.textContent = d.n.toLocaleString('en-ZA') + ' visits'; })
+                .catch(() => {});
         }
 
-        // 7. Reveal Animation
         requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                bar.classList.add('show');
-                console.log("Unified Bar: Reveal animation triggered.");
-            });
+            requestAnimationFrame(() => { bar.classList.add('show'); });
         });
     }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initUnifiedBar);
-        console.log("Unified Bar: Waiting for DOMContentLoaded.");
     } else {
-        console.log("Unified Bar: DOM already ready, running immediately.");
         initUnifiedBar();
     }
 })();
