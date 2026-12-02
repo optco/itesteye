@@ -78,7 +78,7 @@
             }
             #pl-unified-bar.show { transform: translateY(0); }
 
-            /* --- Menu Button (ONLY THIS IS CHANGED to match invoice page) --- */
+            /* --- Menu Button (Instrument Panel Gradient Style) --- */
             #pl-menu-btn {
                 width: 44px;
                 height: 44px;
@@ -219,11 +219,17 @@
                 <span id="pl-page-title">${pageTitle}</span>
             </a>
             <div id="pl-bar-right">
-          <a href="https://itesteye.com/" id="pl-copyright" style="color: inherit; text-decoration: none;">&copy; 2026 iTestEye.com</a>
+                <a href="/" id="pl-copyright" style="color: inherit; text-decoration: none;" title="Home"></a>
                 <span id="pl-visits"></span>
             </div>
         `;
         document.body.appendChild(bar);
+
+        // --- Dynamic Copyright Logic ---
+        const siteName = location.hostname.replace(/^www\./, '');
+        const copyrightEl = document.getElementById('pl-copyright');
+        copyrightEl.textContent = '© ' + new Date().getFullYear() + ' ' + siteName;
+        copyrightEl.title = siteName + ' Home';
 
         const dropdown = document.createElement('div');
         dropdown.id = 'pl-menu-dropdown';
