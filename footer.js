@@ -1,4 +1,4 @@
-(function() {
+(function() {(function() {
     function initUnifiedBar() {
         // 1. Prevent duplicate injection
         if (document.getElementById('pl-unified-bar')) {
@@ -19,6 +19,13 @@
             bf.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap';
             document.head.appendChild(bf);
         }
+        
+        if (!document.querySelector('link[href*="Sora"]')) {
+            const sora = document.createElement('link');
+            sora.rel = 'stylesheet';
+            sora.href = 'https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap';
+            document.head.appendChild(sora);
+        }
 
         // 3. Inject Unified CSS
         const style = document.createElement('style');
@@ -26,33 +33,36 @@
         style.textContent = `
             :root {
                 --pl-bar-height: 56px;
-                --pl-glass-bg: display: inline-flex;align-items: center;gap: 8px;border: 0;padding: 10px 20px;color: #fff;background: linear-gradient(135deg, var(--accent), var(--accent-2));box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
-                --pl-glass-border: rgba(255, 255, 255, 0.45);
-                --pl-glass-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
-                --pl-text: #111111;
-                --pl-tint: rgba(2, 132, 199, 0.15);
-                --pl-tint-strong: rgba(2, 132, 199, 0.25);
+                --pl-glass-bg: rgba(255, 255, 255, 0.58);
+                --pl-glass-border: rgba(255, 255, 255, 0.78);
+                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
+                --pl-text: #0b1b33;
+                --pl-tint: rgba(43, 108, 255, 0.10);
+                --pl-tint-strong: rgba(43, 108, 255, 0.14);
                 --pl-accent: #2b6cff;
+                --pl-accent-2: #19b5e6;
             }
             @media (prefers-color-scheme: dark) {
                 :root {
-                    --pl-glass-bg: rgba(24, 34, 43, 0.65);
-                    --pl-glass-border: rgba(255, 255, 255, 0.1);
-                    --pl-glass-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
-                    --pl-text: #e2e8f0;
-                    --pl-tint: rgba(53, 183, 194, 0.2);
-                    --pl-tint-strong: rgba(53, 183, 194, 0.35);
-                    --pl-accent: #67d3dc;
+                    --pl-glass-bg: rgba(18, 28, 48, 0.58);
+                    --pl-glass-border: rgba(120, 160, 255, 0.20);
+                    --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+                    --pl-text: #e6eefc;
+                    --pl-tint: rgba(43, 108, 255, 0.10);
+                    --pl-tint-strong: rgba(43, 108, 255, 0.14);
+                    --pl-accent: #2b6cff;
+                    --pl-accent-2: #19b5e6;
                 }
             }
             :root[data-theme="dark"] {
-                --pl-glass-bg: rgba(24, 34, 43, 0.65);
-                --pl-glass-border: rgba(255, 255, 255, 0.1);
-                --pl-glass-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
-                --pl-text: #e2e8f0;
-                --pl-tint: rgba(53, 183, 194, 0.2);
-                --pl-tint-strong: rgba(53, 183, 194, 0.35);
-                --pl-accent: #67d3dc;
+                --pl-glass-bg: rgba(18, 28, 48, 0.58);
+                --pl-glass-border: rgba(120, 160, 255, 0.20);
+                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+                --pl-text: #e6eefc;
+                --pl-tint: rgba(43, 108, 255, 0.10);
+                --pl-tint-strong: rgba(43, 108, 255, 0.14);
+                --pl-accent: #2b6cff;
+                --pl-accent-2: #19b5e6;
             }
 
             /* --- Bottom Bar Container --- */
@@ -69,8 +79,8 @@
                 align-items: center;
                 gap: 12px;
                 background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(14px) saturate(160%);
-                backdrop-filter: blur(14px) saturate(160%);
+                -webkit-backdrop-filter: blur(16px) saturate(1.4);
+                backdrop-filter: blur(16px) saturate(1.4);
                 border-top: 1px solid var(--pl-glass-border);
                 box-shadow: var(--pl-glass-shadow);
                 transform: translateY(100%);
@@ -80,34 +90,34 @@
                 transform: translateY(0);
             }
 
-            /* --- Menu Button (Bottom Left, integrated) --- */
+            /* --- Menu Button (Primary Gradient Style) --- */
             #pl-menu-btn {
                 width: 40px;
                 height: 40px;
                 border-radius: 50%;
-                border: 1px solid var(--pl-glass-border);
-                background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(14px) saturate(160%);
-                backdrop-filter: blur(14px) saturate(160%);
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-                color: var(--pl-text);
+                border: 0;
+                background: linear-gradient(135deg, var(--pl-accent), var(--pl-accent-2));
+                color: #fff;
+                box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                transition: transform 0.15s, background 0.15s;
+                transition: transform 0.1s ease, background 0.15s ease;
                 flex-shrink: 0;
                 font-size: 1.1rem;
             }
             #pl-menu-btn:active {
-                background: var(--pl-tint-strong);
-                transform: scale(0.92);
+                background: linear-gradient(135deg, #1f5ae6, #1296c9);
+                transform: scale(0.97);
             }
             @media (hover: hover) {
-                #pl-menu-btn:hover { background: var(--pl-tint); }
+                #pl-menu-btn:hover {
+                    background: linear-gradient(135deg, #1f5ae6, #1296c9);
+                }
             }
             #pl-menu-btn:focus-visible {
-                outline: 2px solid var(--pl-accent);
+                outline: 3px solid rgba(43, 108, 255, 0.45);
                 outline-offset: 2px;
             }
 
@@ -123,11 +133,11 @@
             #pl-page-title {
                 font-size: 15px;
                 font-weight: 600;
-                font-family: "Barlow Condensed", sans-serif;
+                font-family: "Sora", system-ui, -apple-system, sans-serif;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
-                letter-spacing: 0.02em;
+                letter-spacing: -0.01em;
             }
 
             /* --- Right Side (Copyright + Counter) --- */
@@ -135,7 +145,7 @@
                 display: flex;
                 align-items: center;
                 gap: 10px;
-                font: 600 13px "Barlow Condensed", sans-serif;
+                font: 600 13px "Sora", system-ui, -apple-system, sans-serif;
                 color: var(--pl-text);
                 opacity: 0.85;
                 white-space: nowrap;
@@ -155,12 +165,12 @@
                 max-height: calc(100vh - 120px);
                 overflow-y: auto;
                 background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(14px) saturate(160%);
-                backdrop-filter: blur(14px) saturate(160%);
+                -webkit-backdrop-filter: blur(16px) saturate(1.4);
+                backdrop-filter: blur(16px) saturate(1.4);
                 border: 1px solid var(--pl-glass-border);
-                border-radius: 16px;
+                border-radius: 20px;
                 padding: 8px;
-                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+                box-shadow: var(--pl-glass-shadow);
                 opacity: 0;
                 visibility: hidden;
                 transform: translateY(8px);
@@ -189,24 +199,29 @@
                 align-items: center;
                 gap: 12px;
                 padding: 12px 14px;
-                border-radius: 10px;
+                border-radius: 14px;
                 color: var(--pl-text);
                 text-decoration: none;
-                font-family: 'Barlow Condensed', sans-serif;
-                font-size: 1.05rem;
+                font-family: "Sora", system-ui, -apple-system, sans-serif;
+                font-size: 0.95rem;
                 font-weight: 600;
-                letter-spacing: 0.03em;
-                text-transform: uppercase;
-                transition: background 0.15s;
+                letter-spacing: -0.01em;
+                transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
             }
             .menu-item i {
                 width: 1.4em;
                 text-align: center;
                 color: var(--pl-accent);
             }
-            .menu-item:active { background: var(--pl-tint-strong); }
+            .menu-item:active {
+                background: var(--pl-tint-strong);
+                transform: scale(0.97);
+            }
             @media (hover: hover) {
-                .menu-item:hover { background: var(--pl-tint); }
+                .menu-item:hover {
+                    background: var(--pl-tint);
+                    color: var(--pl-accent);
+                }
             }
         `;
         document.head.appendChild(style);
