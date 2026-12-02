@@ -32,7 +32,7 @@
                 --pl-text: #111111;
                 --pl-tint: rgba(2, 132, 199, 0.15);
                 --pl-tint-strong: rgba(2, 132, 199, 0.25);
-                --pl-accent: #0EA5E9;
+                --pl-accent: #2b6c66;
             }
             @media (prefers-color-scheme: dark) {
                 :root {
