@@ -215,7 +215,7 @@
         dropdown.className = 'hamburger-menu';
         dropdown.innerHTML = `
             <div class="menu-links">
-                <a class="menu-item" href="/" target="_self" rel="noopener noreferrer"><i class="fas fa-house" aria-hidden="true"></i> Home</a>
+                <a class="menu-item" href="https://itesteye.com/" target="_self" rel="noopener noreferrer"><i class="fas fa-house" aria-hidden="true"></i> Home</a>
                 <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer"><i class="fa fa-user" aria-hidden="true"></i> Contact Me</a>
                 <a class="menu-item" href="https://itesteye.com/downloader" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Image Downloader</a>
                 <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> 14 Days Weather</a>
