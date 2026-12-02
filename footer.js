@@ -26,7 +26,7 @@
         style.textContent = `
             :root {
                 --pl-bar-height: 56px;
-                --pl-glass-bg: rgba(255, 255, 255, 0.65);
+                --pl-glass-bg: display: inline-flex;align-items: center;gap: 8px;border: 0;padding: 10px 20px;color: #fff;background: linear-gradient(135deg, var(--accent), var(--accent-2));box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
                 --pl-glass-border: rgba(255, 255, 255, 0.45);
                 --pl-glass-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
                 --pl-text: #111111;
