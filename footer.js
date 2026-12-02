@@ -1,7 +1,15 @@
-(function() {(function() {
+(function() {
     function initUnifiedBar() {
+        console.log("Unified Bar: Initialization started.");
+
         // 1. Prevent duplicate injection
         if (document.getElementById('pl-unified-bar')) {
+            console.log("Unified Bar: Already exists, aborting.");
+            return;
+        }
+
+        if (!document.body) {
+            console.error("Unified Bar: CRITICAL - document.body is null. Script loaded too early.");
             return;
         }
 
@@ -50,8 +58,6 @@
                     --pl-text: #e6eefc;
                     --pl-tint: rgba(43, 108, 255, 0.10);
                     --pl-tint-strong: rgba(43, 108, 255, 0.14);
-                    --pl-accent: #2b6cff;
-                    --pl-accent-2: #19b5e6;
                 }
             }
             :root[data-theme="dark"] {
@@ -61,11 +67,8 @@
                 --pl-text: #e6eefc;
                 --pl-tint: rgba(43, 108, 255, 0.10);
                 --pl-tint-strong: rgba(43, 108, 255, 0.14);
-                --pl-accent: #2b6cff;
-                --pl-accent-2: #19b5e6;
             }
 
-            /* --- Bottom Bar Container --- */
             #pl-unified-bar {
                 position: fixed;
                 bottom: 0;
@@ -90,7 +93,6 @@
                 transform: translateY(0);
             }
 
-            /* --- Menu Button (Primary Gradient Style) --- */
             #pl-menu-btn {
                 width: 40px;
                 height: 40px;
@@ -121,7 +123,6 @@
                 outline-offset: 2px;
             }
 
-            /* --- Page Title Link --- */
             #pl-title-link {
                 flex: 1;
                 min-width: 0;
@@ -140,7 +141,6 @@
                 letter-spacing: -0.01em;
             }
 
-            /* --- Right Side (Copyright + Counter) --- */
             #pl-bar-right {
                 display: flex;
                 align-items: center;
@@ -155,7 +155,6 @@
                 opacity: 0.7;
             }
 
-            /* --- Dropdown Menu (Opens Upwards) --- */
             #pl-menu-dropdown {
                 position: fixed;
                 bottom: calc(var(--pl-bar-height) + 12px + env(safe-area-inset-bottom, 0px));
@@ -180,13 +179,6 @@
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
-            }
-
-            @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-                #pl-unified-bar, #pl-menu-btn, #pl-menu-dropdown {
-                    background: var(--pl-glass-bg);
-                    border-color: var(--pl-glass-border);
-                }
             }
 
             .menu-links {
@@ -225,6 +217,7 @@
             }
         `;
         document.head.appendChild(style);
+        console.log("Unified Bar: CSS injected.");
 
         // 4. Inject HTML
         const rawTitle = document.title || (document.querySelector('title') ? document.querySelector('title').textContent : '');
@@ -248,6 +241,7 @@
             </div>
         `;
         document.body.appendChild(bar);
+        console.log("Unified Bar: HTML injected.");
 
         const dropdown = document.createElement('div');
         dropdown.id = 'pl-menu-dropdown';
@@ -317,6 +311,7 @@
             </div>
         `;
         document.body.appendChild(dropdown);
+        console.log("Unified Bar: Dropdown injected.");
 
         // 5. Logic & Event Listeners
         const menuBtn = document.getElementById('pl-menu-btn');
@@ -377,20 +372,25 @@
                         counterEl.textContent = d.n.toLocaleString('en-ZA') + ' visits';
                     }
                 })
-                .catch(() => {});
+                .catch((err) => {
+                    console.warn("Unified Bar: Counter fetch failed.", err);
+                });
         }
 
         // 7. Reveal Animation
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 bar.classList.add('show');
+                console.log("Unified Bar: Reveal animation triggered.");
             });
         });
     }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initUnifiedBar);
+        console.log("Unified Bar: Waiting for DOMContentLoaded.");
     } else {
+        console.log("Unified Bar: DOM already ready, running immediately.");
         initUnifiedBar();
     }
 })();
