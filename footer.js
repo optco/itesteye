@@ -218,7 +218,7 @@
 
         document.body.style.paddingBottom = 'calc(56px + env(safe-area-inset-bottom, 0px))';
 
-               const bar = document.createElement('div');
+        const bar = document.createElement('div');
         bar.id = 'pl-unified-bar';
         bar.innerHTML = `
             <button id="pl-menu-btn" aria-label="Toggle menu" aria-expanded="false">
@@ -228,7 +228,7 @@
                 <span id="pl-page-title">${pageTitle}</span>
             </a>
             <div id="pl-bar-right">
-                <a href="${currentSiteUrl}" id="pl-copyright" style="color: inherit; text-decoration: none;" title="Go to ${currentHostname}">&copy; 2026 ${currentHostname}</a>
+      <a href="https://itesteye.com/" id="pl-copyright" style="color: inherit; text-decoration: none;" title="Go to iTestEye">&copy; 2026 iTestEye.com</a>
                 <span id="pl-visits"></span>
             </div>
         `;
