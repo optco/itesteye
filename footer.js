@@ -13,12 +13,6 @@
             fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
             document.head.appendChild(fa);
         }
-        if (!document.querySelector('link[href*="Barlow+Condensed"]')) {
-            const bf = document.createElement('link');
-            bf.rel = 'stylesheet';
-            bf.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap';
-            document.head.appendChild(bf);
-        }
         if (!document.querySelector('link[href*="Sora"]')) {
             const sora = document.createElement('link');
             sora.rel = 'stylesheet';
@@ -31,30 +25,9 @@
         style.textContent = `
             :root {
                 --pl-bar-height: 56px;
-                --pl-glass-bg: rgba(255, 255, 255, 0.58);
-                --pl-glass-border: rgba(255, 255, 255, 0.78);
-                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
-                --pl-text: #0b1b33;
-                --pl-tint: rgba(43, 108, 255, 0.10);
-                --pl-tint-strong: rgba(43, 108, 255, 0.14);
-                --pl-accent: #2b6cff;
-                --pl-accent-2: #19b5e6;
-            }
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --pl-glass-bg: rgba(18, 28, 48, 0.58);
-                    --pl-glass-border: rgba(120, 160, 255, 0.20);
-                    --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-                    --pl-text: #e6eefc;
-                }
-            }
-            :root[data-theme="dark"] {
-                --pl-glass-bg: rgba(18, 28, 48, 0.58);
-                --pl-glass-border: rgba(120, 160, 255, 0.20);
-                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-                --pl-text: #e6eefc;
             }
 
+            /* --- Bottom Bar Container (Instrument Panel Theme) --- */
             #pl-unified-bar {
                 position: fixed;
                 bottom: 0;
@@ -67,53 +40,63 @@
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                background: var(--pl-glass-bg);
+                color: #eaf3ff;
+                border-top: 1px solid rgba(130, 195, 255, 0.38);
+                background:
+                    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.38), transparent 55%),
+                    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+                    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+                box-shadow: 0 -10px 30px -15px rgba(20, 70, 200, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
                 -webkit-backdrop-filter: blur(16px) saturate(1.4);
                 backdrop-filter: blur(16px) saturate(1.4);
-                border-top: 1px solid var(--pl-glass-border);
-                box-shadow: var(--pl-glass-shadow);
                 transform: translateY(100%);
                 transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             }
             #pl-unified-bar.show { transform: translateY(0); }
 
-            /* --- THE FIX IS HERE --- */
+            /* --- Menu Button (Perfect Circle Orb) --- */
             #pl-menu-btn {
-                width: 40px;
-                height: 40px;
-                padding: 0;                  /* Overrides global button padding */
-                box-sizing: border-box;      /* Ensures padding doesn't expand the 40x40 box */
-                line-height: 1;              /* Prevents text/icon from stretching height */
+                width: 44px;
+                height: 44px;
+                padding: 0;                      /* Neutralizes global button padding */
+                box-sizing: border-box;          /* Locks dimensions */
+                line-height: 1;                  /* Prevents icon from stretching height */
                 border-radius: 50%;
-                border: 0;
-                background: linear-gradient(135deg, var(--pl-accent), var(--pl-accent-2));
-                color: #fff;
-                box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
+                border: 1px solid rgba(130, 195, 255, 0.38);
+                background:
+                    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.5), transparent 60%),
+                    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+                color: #ffffff;
+                box-shadow: 0 14px 30px -12px rgba(43, 108, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                transition: transform 0.1s ease, background 0.15s ease;
+                transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
                 flex-shrink: 0;
                 font-size: 1.1rem;
             }
             #pl-menu-btn:active {
-                background: linear-gradient(135deg, #1f5ae6, #1296c9);
-                transform: scale(0.97);
+                transform: scale(0.95);
+                box-shadow: 0 8px 20px -10px rgba(43, 108, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
             }
             @media (hover: hover) {
-                #pl-menu-btn:hover { background: linear-gradient(135deg, #1f5ae6, #1296c9); }
+                #pl-menu-btn:hover {
+                    filter: brightness(1.1);
+                    transform: translateY(-1px);
+                }
             }
             #pl-menu-btn:focus-visible {
-                outline: 3px solid rgba(43, 108, 255, 0.45);
+                outline: 3px solid rgba(25, 181, 230, 0.55);
                 outline-offset: 2px;
             }
 
+            /* --- Page Title & Right Side --- */
             #pl-title-link {
                 flex: 1;
                 min-width: 0;
                 text-decoration: none;
-                color: var(--pl-text);
                 display: flex;
                 align-items: center;
             }
@@ -125,20 +108,20 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
                 letter-spacing: -0.01em;
+                color: #ffffff;
             }
-
             #pl-bar-right {
                 display: flex;
                 align-items: center;
                 gap: 10px;
                 font: 600 13px "Sora", system-ui, -apple-system, sans-serif;
-                color: var(--pl-text);
-                opacity: 0.85;
+                color: rgba(234, 243, 255, 0.85);
                 white-space: nowrap;
                 flex-shrink: 0;
             }
             #pl-visits { opacity: 0.7; }
 
+            /* --- Dropdown Menu (Matching Instrument Panel) --- */
             #pl-menu-dropdown {
                 position: fixed;
                 bottom: calc(var(--pl-bar-height) + 12px + env(safe-area-inset-bottom, 0px));
@@ -147,13 +130,18 @@
                 width: min(300px, calc(100vw - 32px));
                 max-height: calc(100vh - 120px);
                 overflow-y: auto;
-                background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(16px) saturate(1.4);
-                backdrop-filter: blur(16px) saturate(1.4);
-                border: 1px solid var(--pl-glass-border);
+                color: #eaf3ff;
+                border: 1px solid rgba(130, 195, 255, 0.38);
                 border-radius: 20px;
                 padding: 8px;
-                box-shadow: var(--pl-glass-shadow);
+                background:
+                    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.38), transparent 55%),
+                    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+                    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+                box-shadow: 0 22px 44px -20px rgba(20, 70, 200, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+                -webkit-backdrop-filter: blur(16px) saturate(1.4);
+                backdrop-filter: blur(16px) saturate(1.4);
                 opacity: 0;
                 visibility: hidden;
                 transform: translateY(8px);
@@ -172,7 +160,7 @@
                 gap: 12px;
                 padding: 12px 14px;
                 border-radius: 14px;
-                color: var(--pl-text);
+                color: #eaf3ff;
                 text-decoration: none;
                 font-family: "Sora", system-ui, -apple-system, sans-serif;
                 font-size: 0.95rem;
@@ -180,10 +168,24 @@
                 letter-spacing: -0.01em;
                 transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
             }
-            .menu-item i { width: 1.4em; text-align: center; color: var(--pl-accent); }
-            .menu-item:active { background: var(--pl-tint-strong); transform: scale(0.97); }
+            .menu-item i {
+                width: 1.4em;
+                text-align: center;
+                color: rgba(25, 181, 230, 0.9);
+                transition: color 0.15s ease;
+            }
+            .menu-item:active {
+                background: rgba(25, 181, 230, 0.24);
+                transform: scale(0.97);
+            }
             @media (hover: hover) {
-                .menu-item:hover { background: var(--pl-tint); color: var(--pl-accent); }
+                .menu-item:hover {
+                    background: rgba(255, 255, 255, 0.12);
+                    color: #ffffff;
+                }
+                .menu-item:hover i {
+                    color: #ffffff;
+                }
             }
         `;
         document.head.appendChild(style);
@@ -215,7 +217,7 @@
         dropdown.className = 'hamburger-menu';
         dropdown.innerHTML = `
             <div class="menu-links">
-                <a class="menu-item" href="https://itesteye.com/" target="_self" rel="noopener noreferrer"><i class="fas fa-house" aria-hidden="true"></i> iTestEye</a>
+                <a class="menu-item" href="/" target="_self" rel="noopener noreferrer"><i class="fas fa-house" aria-hidden="true"></i> Home</a>
                 <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer"><i class="fa fa-user" aria-hidden="true"></i> Contact Me</a>
                 <a class="menu-item" href="https://itesteye.com/downloader" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Image Downloader</a>
                 <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> 14 Days Weather</a>
@@ -268,7 +270,9 @@
             });
         });
 
-        if (/(^|\.)itesteye\.com$/.test(location.hostname) || /(^|\.)gbps\.me$/.test(location.hostname)) {
+        // Expanded domain check to ensure counter works across all your properties
+        const allowedDomains = /(^|\.)itesteye\.com$|(^|\.)gbps\.me$|(^|\.)theattn\.com$|(^|\.)akhtar\.co\.za$|(^|\.)shamsi\.co\.za$|(^|\.)amslergr\.id$/;
+        if (allowedDomains.test(location.hostname)) {
             const COUNTER_URL = 'https://counter.tan360.workers.dev/';
             const counterEl = document.getElementById('pl-visits');
             const page = location.pathname;
