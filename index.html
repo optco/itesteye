@@ -76,6 +76,8 @@
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
   --danger: #d32f2f;
   --grid-dot: rgba(20, 60, 140, 0.15);
+  --dot-off: rgba(91, 107, 132, 0.38);
+  --dot-on: #1e8e4e;
 
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -94,6 +96,8 @@
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
     --danger: #f87171;
     --grid-dot: rgba(120, 160, 255, 0.16);
+    --dot-off: rgba(159, 176, 204, 0.35);
+    --dot-on: #34d27b;
   }
 }
 
@@ -380,12 +384,50 @@ input:focus-visible {
 }
 .timebar.done .tb-off, .timebar.done .tb-off strong { color: var(--muted); }
 
+/* Prayer dial (under the clock) */
+.tb-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 1 380px; min-width: 0; }
+.tb-prayers {
+  position: relative; width: 100%; height: 46px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.tb-prayers[hidden] { display: none; }
+.tb-prayers::before {            /* "now" marker */
+  content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px;
+  background: var(--accent); opacity: 0.35; transform: translateX(-0.5px);
+}
+.hd {
+  position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%; background: var(--dot-off);
+}
+.pr { position: absolute; top: 0; bottom: 0; width: 60px; margin-left: -30px; text-align: center; }
+.pr i {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: var(--dot-off); transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.pr b, .pr em {
+  position: absolute; left: 0; right: 0; line-height: 1; font-style: normal;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+.pr b { bottom: calc(50% + 8px); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.pr em { top: calc(50% + 8px); font-size: 0.5rem; font-variant-numeric: tabular-nums; }
+.pr.next b { color: var(--ink); }
+.pr.next em { color: var(--muted); }
+.pr.next i { background: var(--accent); }
+.pr.cur b { color: var(--dot-on); font-size: 0.68rem; }
+.pr.cur em { color: var(--ink); }
+.pr.cur i { background: var(--dot-on); box-shadow: 0 0 0 3px rgba(30, 142, 78, 0.20), 0 0 8px rgba(30, 142, 78, 0.55); }
+.pr.past b, .pr.past em { color: var(--muted); }
+.pr.past i { background: var(--dot-off); }
+
 @media (max-width: 640px) {
   .eyes { grid-template-columns: 1fr; }
   .card { padding: 18px 16px; }
   input { padding: 10px 8px; font-size: 1.05rem; }
   .res strong { font-size: 1.4rem; }
   .timebar { justify-content: center; text-align: center; }
+  .tb-mid { flex: 1 0 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -397,8 +439,9 @@ input:focus-visible {
 <main>
   <div class="timebar" id="timebar" aria-live="off">
     <div class="tb-date" id="tbDate"></div>
-    <div class="tb-clock" id="tbClock"></div>
+    <div class="tb-mid"><div class="tb-clock" id="tbClock"></div><div class="tb-prayers" id="tbPrayers" hidden></div></div>
     <div class="tb-off"><span id="tbLabel"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> <strong id="tbLeft">--</strong></div>
+
   </div>
 
 <div id="tool-header">
@@ -618,9 +661,116 @@ window.addEventListener('load', () => {
         elClock=document.getElementById("tbClock"),
         elLeft=document.getElementById("tbLeft"),
         elLabel=document.getElementById("tbLabel"),
-        bar=document.getElementById("timebar");
+        bar=document.getElementById("timebar"),
+        prBox=document.getElementById("tbPrayers");
     var p2=function(n){return (n<10?"0":"")+n};
 
+    /* ---- Prayer dial (Aladhan API) ----
+       Location: Johannesburg. method 3 = Muslim World League,
+       school 0 = Shafi'i Asr, 1 = Hanafi Asr. Change to suit. */
+    var PRAYER = { lat: -26.2041, lon: 28.0473, method: 3, school: 0 };
+    var NAMES = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    var KEYS  = ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha","Midnight"];
+    var ENDS  = { Fajr:"Sunrise", Dhuhr:"Asr", Asr:"Maghrib", Maghrib:"Isha", Isha:"Midnight" };
+    var pTimes = null, pKey = "", pFetching = false, items = [], dots = [];
+
+    function dateKey(d){ return p2(d.getDate())+"-"+p2(d.getMonth()+1)+"-"+d.getFullYear(); }
+    function toMin(s){ var m=/(\d{1,2}):(\d{2})/.exec(s||""); return m ? (+m[1])*60 + (+m[2]) : null; }
+
+    function buildDial(){
+      prBox.innerHTML = ""; items = []; dots = [];
+      var i, k, el;
+      for(k=0;k<16;k++){ el=document.createElement("div"); el.className="hd"; prBox.appendChild(el); dots.push(el); }
+      [-1,0,1].forEach(function(off){
+        NAMES.forEach(function(n){
+          el=document.createElement("div"); el.className="pr past";
+          el.innerHTML='<b>'+n+'</b><i></i><em>'+pTimes.s[n]+'</em>';
+          prBox.appendChild(el); items.push({el:el,n:n,off:off,cls:"past"});
+        });
+      });
+    }
+
+    function applyTimes(t){
+      var m = {}, str = {};
+      for(var i=0;i<KEYS.length;i++){
+        var v = toMin(t[KEYS[i]]);
+        if(v === null) return;
+        m[KEYS[i]] = v; str[KEYS[i]] = t[KEYS[i]].slice(0,5);
+      }
+      pTimes = { m:m, s:str };
+      prBox.hidden = false;
+      buildDial();
+    }
+
+    function loadPrayers(now){
+      var key = dateKey(now);
+      if(key === pKey || pFetching) return;
+      pKey = key;
+      var ck = "ite_prayer2_" + key + "_" + PRAYER.method + "_" + PRAYER.school;
+      try{
+        var c = localStorage.getItem(ck);
+        if(c){ applyTimes(JSON.parse(c)); if(pTimes) return; }
+      }catch(e){}
+      pFetching = true;
+      var url = "https://api.aladhan.com/v1/timings/" + key +
+        "?latitude=" + PRAYER.lat + "&longitude=" + PRAYER.lon +
+        "&method=" + PRAYER.method + "&school=" + PRAYER.school;
+      fetch(url).then(function(r){ return r.json(); }).then(function(j){
+        var t = j && j.data && j.data.timings;
+        if(!t) throw 0;
+        var slim = {}; KEYS.forEach(function(k){ slim[k] = t[k]; });
+        try{
+          for(var i=localStorage.length-1;i>=0;i--){
+            var k = localStorage.key(i);
+            if(k && k.indexOf("ite_prayer")===0) localStorage.removeItem(k);
+          }
+          localStorage.setItem(ck, JSON.stringify(slim));
+        }catch(e){}
+        applyTimes(slim);
+        pFetching = false;
+        updatePrayers(new Date());
+      }).catch(function(){
+        pFetching = false;
+        pKey = ""; // retry on a later tick
+      });
+    }
+
+    /* Horizontal dial: centre = now, 1 dot per hour, prayers placed at their real time.
+       Fades with distance from centre. Green = its time is currently open,
+       grey = its time has passed, blue = still to come. */
+    function updatePrayers(now){
+      if(!pTimes || !items.length) return;
+      var W = prBox.clientWidth; if(!W) return;
+      var span = (W < 420 ? 4.5 : 6) * 60;              // minutes shown each side
+      var ppm = (W/2) / span, c = W/2;
+      var nowM = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
+      var fade = function(d){ return Math.max(0.06, 1 - d/span); };
+      var M = pTimes.m;
+
+      items.forEach(function(it){
+        var st = M[it.n] + it.off*1440;
+        var en = M[ENDS[it.n]]; if(en <= M[it.n]) en += 1440; en += it.off*1440;
+        var d = Math.abs(st - nowM);
+        if(d > span*1.1){ it.el.style.display = "none"; return; }
+        it.el.style.display = "";
+        it.el.style.left = (c + (st - nowM)*ppm) + "px";
+        it.el.style.opacity = fade(d);
+        var cls = nowM >= en ? "past" : (nowM >= st ? "cur" : "next");
+        if(cls !== it.cls){ it.cls = cls; it.el.className = "pr " + cls; }
+      });
+
+      var h0 = Math.floor((nowM - span)/60);
+      dots.forEach(function(el,k){
+        var hm = (h0 + k)*60, d = Math.abs(hm - nowM);
+        if(d > span*1.05){ el.style.display = "none"; return; }
+        el.style.display = "";
+        el.style.left = (c + (hm - nowM)*ppm) + "px";
+        el.style.opacity = fade(d) * 0.9;
+      });
+    }
+    window.addEventListener("resize", function(){ updatePrayers(new Date()); });
+
+    var lastRetry = 0;
     function tick(){
       var now=new Date();
       elDate.textContent=now.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -649,6 +799,10 @@ window.addEventListener('load', () => {
         elLeft.textContent="🎉";
         bar.classList.add("done");
       }
+
+      // prayers: load for today (new day or failed attempt, retry at most every 30s)
+      if(pKey !== dateKey(now) && now - lastRetry > 30000){ lastRetry = +now; loadPrayers(now); }
+      updatePrayers(now);
     }
     function fmt(ms){
       var m=Math.ceil(ms/60000), h=Math.floor(m/60);
