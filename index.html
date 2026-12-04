@@ -353,9 +353,13 @@ input:focus-visible {
 
 /* Time strip */
 .timebar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 8px 20px; padding: 12px 20px; margin: 0 0 14px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  padding: 8px 16px 6px; margin: 0 0 14px;
   position: relative; overflow: hidden;
+}
+.tb-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 2px 18px; min-height: 22px;
 }
 .timebar::before {
   content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%);
@@ -385,25 +389,27 @@ input:focus-visible {
 .timebar.done .tb-off, .timebar.done .tb-off strong { color: var(--muted); }
 
 /* Prayer dial (under the clock) */
-.tb-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 1 380px; min-width: 0; }
 .tb-prayers {
-  position: relative; width: 100%; height: 46px; overflow: hidden;
+  position: relative; width: 100%; height: 38px; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
 }
-.tb-prayers[hidden] { display: none; }
+.tb-prayers[hidden] { display: block; visibility: hidden; }  /* keeps the space reserved while loading */
 .tb-prayers::before {            /* "now" marker */
   content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px;
   background: var(--accent); opacity: 0.35; transform: translateX(-0.5px);
 }
 .tb-loc {
   border: 0; background: none; padding: 0; cursor: pointer; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 5px;
   font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.5rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); opacity: 0.85; white-space: nowrap;
 }
 .tb-loc[hidden] { display: none; }
 .tb-loc:hover { opacity: 1; color: var(--ink); }
+.tb-loc .loc-ic { font-size: 0.75rem; letter-spacing: 0; }
+.tb-loc .loc-tx { overflow: hidden; text-overflow: ellipsis; }
 .hd {
   position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
   border-radius: 50%; background: var(--dot-off);
@@ -418,8 +424,8 @@ input:focus-visible {
   font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   transition: color 0.3s ease, font-size 0.3s ease;
 }
-.pr b { bottom: calc(50% + 8px); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.pr em { top: calc(50% + 8px); font-size: 0.5rem; font-variant-numeric: tabular-nums; }
+.pr b { bottom: calc(50% + 6px); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.pr em { top: calc(50% + 6px); font-size: 0.5rem; font-variant-numeric: tabular-nums; }
 .pr.next b { color: var(--ink); }
 .pr.next em { color: var(--muted); }
 .pr.next i { background: var(--accent); }
@@ -434,8 +440,9 @@ input:focus-visible {
   .card { padding: 18px 16px; }
   input { padding: 10px 8px; font-size: 1.05rem; }
   .res strong { font-size: 1.4rem; }
-  .timebar { justify-content: center; text-align: center; }
-  .tb-mid { flex: 1 0 100%; }
+  .timebar { padding: 7px 12px 5px; }
+  .tb-top { gap: 2px 12px; }
+  .tb-loc .loc-tx { display: none; }   /* icon only on phones; tap to update location */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -446,10 +453,13 @@ input:focus-visible {
 <div class="grid-bg" aria-hidden="true"></div>
 <main>
   <div class="timebar" id="timebar" aria-live="off">
-    <div class="tb-date" id="tbDate"></div>
-    <div class="tb-mid"><div class="tb-clock" id="tbClock"></div><div class="tb-prayers" id="tbPrayers" hidden></div><button class="tb-loc" id="tbLoc" type="button" title="Tap to update my location" hidden></button></div>
-    <div class="tb-off"><span id="tbLabel"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> <strong id="tbLeft">--</strong></div>
-
+    <div class="tb-top">
+      <div class="tb-date" id="tbDate"></div>
+      <div class="tb-clock" id="tbClock"></div>
+      <div class="tb-off"><span id="tbLabel"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> <strong id="tbLeft">--</strong></div>
+      <button class="tb-loc" id="tbLoc" type="button" title="Tap to update my location" hidden></button>
+    </div>
+    <div class="tb-prayers" id="tbPrayers" hidden></div>
   </div>
 
 <div id="tool-header">
@@ -710,13 +720,19 @@ window.addEventListener('load', () => {
       pTimes = null; pKey = ""; lastRetry = 0; items = []; dots = [];
       prBox.innerHTML = ""; prBox.hidden = true;
     }
-    function setLabel(txt){ elLoc.textContent = txt; elLoc.hidden = !txt; }
+    function setLabel(txt, title){
+      elLoc.textContent = "";
+      if(!txt){ elLoc.hidden = true; return; }
+      var ic = document.createElement("span"); ic.className = "loc-ic"; ic.textContent = "\u{1F4CD}";
+      var tx = document.createElement("span"); tx.className = "loc-tx"; tx.textContent = txt;
+      elLoc.appendChild(ic); elLoc.appendChild(tx);
+      elLoc.title = (title || txt) + " \u2014 tap to update my location";
+      elLoc.hidden = false;
+    }
     function showLabel(){
-      var parts = [];
-      if(loc.src === "gps") parts.push("\u{1F4CD} " + cityOf(loc.tz));
-      else parts.push(cityOf(loc.tz) + " (default)");
-      if(loc.mname) parts.push(loc.mname.replace(/\s*\(.*\)\s*$/,"").replace(/^Muslim World League$/,"MWL"));
-      setLabel(parts.join(" \u00B7 "));
+      var city = cityOf(loc.tz) + (loc.src === "gps" ? "" : " (default)");
+      var meth = loc.mname ? loc.mname.replace(/\s*\(.*\)\s*$/,"").replace(/^Muslim World League$/,"MWL") : "";
+      setLabel(meth ? city + " \u00B7 " + meth : city, "Prayer times for " + city + (loc.mname ? " (" + loc.mname + ")" : ""));
     }
 
     /* Ask the browser for the location; remember it */
@@ -872,7 +888,8 @@ window.addEventListener('load', () => {
 
     function tick(){
       var now=new Date();
-      elDate.textContent=now.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+      var narrow=window.matchMedia("(max-width:640px)").matches;
+      elDate.textContent=now.toLocaleDateString("en-ZA",narrow?{weekday:"short",day:"numeric",month:"short"}:{weekday:"long",day:"numeric",month:"long",year:"numeric"});
       elClock.textContent=p2(now.getHours())+":"+p2(now.getMinutes());
       var day=now.getDay();
       var startH=9, endH=(day===0||day===6)?14:17;
