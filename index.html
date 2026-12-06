@@ -452,11 +452,18 @@ input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+  .timebar-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; 
+} 
 </style>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
-<main>
+<main><a href="https://gbps.me/" target="_blank" rel="noopener noreferrer" class="timebar-link">
+  <div class="timebar" id="timebar" aria-live="off">
+
   <div class="timebar" id="timebar" aria-live="off">
     <div class="tb-top">
       <div class="tb-l">
@@ -468,7 +475,7 @@ input:focus-visible {
     </div>
     <div class="tb-prayers" id="tbPrayers" hidden></div>
   </div>
-
+</a>
 <div id="tool-header">
     <a class="back" href="more.html"><span aria-hidden="true">&larr;</span> More</a>
     <a class="back" href="letter.html">Letter Maker</a>
