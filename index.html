@@ -457,9 +457,57 @@ input:focus-visible {
   color: inherit;
   display: block; 
 } 
+
+/* ---------- Manual theme toggle ---------- */
+:root[data-theme="dark"] {
+  --bg-base: #0e151b;
+  --blob-opacity: 0.35;
+  --ink: #e6eefc;
+  --muted: #9fb0cc;
+  --glass: rgba(18, 28, 48, 0.58);
+  --glass-edge: rgba(120, 160, 255, 0.20);
+  --input-bg: rgba(12, 20, 38, 0.70);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  --danger: #f87171;
+  --grid-dot: rgba(120, 160, 255, 0.16);
+  --dot-off: rgba(159, 176, 204, 0.35);
+  --dot-on: #34d27b;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] h1 {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(230, 238, 252, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#themeToggle {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  z-index: 1000;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--accent);
+  font-size: 1.05rem; cursor: pointer;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+#themeToggle:active { transform: scale(0.93); }
+#themeToggle:focus-visible { outline: 3px solid rgba(43, 108, 255, 0.45); outline-offset: 2px; }
+@media (hover: hover) { #themeToggle:hover { background: rgba(43, 108, 255, 0.12); } }
+@media print { #themeToggle { display: none !important; } }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+
 <div class="grid-bg" aria-hidden="true"></div>
 <main><a href="https://gbps.me/" target="_blank" rel="noopener noreferrer" class="timebar-link" title="Open Weather">
   <div class="timebar" id="timebar" aria-live="off">
@@ -939,6 +987,32 @@ window.addEventListener('load', () => {
 })();
 </script>
 
-<script src="/load.js"></script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle"),
+      icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){
+    var t=root.getAttribute("data-theme");
+    return t ? t==="dark" : mq.matches;
+  }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0e151b" : "#2b6cff");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="https://gbps.me/load.js"></script>
 </body>
 </html>
