@@ -597,25 +597,16 @@ input:focus-visible {
 .pr.cur b { font-size: 0.48rem; }
 .tb-prayers { height: 38px; }
 @media (max-width: 640px) {
-  .timebar { padding: 4px 10px 3px; }
-  .tb-top { gap: 0 6px; }
-  .tb-top .tb-hol { grid-column: 1 / span 2; width: 0; min-width: 100%; }
-  .timebar .tb-date { font-size: 0.56rem; }
-  .timebar .tb-off { font-size: 0.5rem; gap: 4px; }
-  .timebar .tb-off strong { font-size: 0.68rem; }
-  .timebar .tb-off .tb-pct { font-size: 0.48rem; }
-  .timebar .tb-clock { font-size: 0.74rem; }
-  .tb-hol { font-size: 0.52rem; }
-  .tb-loc { font-size: 0.5rem; }
-  .tb-loc .loc-m { font-size: 0.38rem; max-width: 80px; }
-  .pr b { font-size: 0.3rem; }
-  .pr em { font-size: 0.28rem; }
-  .pr.cur b { font-size: 0.36rem; }
-  .tb-prayers { height: 18px; }
-  .tb-prayers { height: 34px; }
-  .pr b { font-size: 0.34rem; }
-  .pr em { font-size: 0.32rem; }
-  .pr.cur b { font-size: 0.42rem; }
+  /* give the dial room for readable text */
+  .tb-prayers { height: 40px; }
+
+  /* shrink the label box so wider text doesn't collide as much */
+  .pr { width: 76px; margin-left: -38px; }
+
+  /* readable sizes with a hard px floor via clamp */
+  .pr b    { font-size: clamp(9px, 2.6vw, 11px); }
+  .pr em   { font-size: clamp(8.5px, 2.4vw, 10px); }
+  .pr.cur b{ font-size: clamp(10px, 2.8vw, 12px); }
 }
 
 @media (max-width: 380px) { .tb-loc .loc-ic { display: none; } }
