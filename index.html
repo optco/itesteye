@@ -426,18 +426,21 @@ input:focus-visible {
   position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
   border-radius: 50%; background: var(--dot-off);
 }
-.pr { position: absolute; top: 0; bottom: 0; width: 60px; margin-left: -30px; text-align: center; }
+.pr { position: absolute; top: 0; bottom: 0; width: 90px; margin-left: -45px; text-align: center; }
 .pr i {
   position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
   border-radius: 50%; background: var(--dot-off); transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 .pr b, .pr em {
-  position: absolute; left: 0; right: 0; line-height: 1; font-style: normal;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  line-height: 1; font-style: normal; white-space: nowrap;
   font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   transition: color 0.3s ease, font-size 0.3s ease;
 }
-.pr b { bottom: calc(50% + 6px); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.pr em { top: calc(50% + 6px); font-size: 0.5rem; font-variant-numeric: tabular-nums; }
+.pr b  { right: calc(50% + 6px); text-align: right; }
+.pr em { left:  calc(50% + 6px); text-align: left; }
+
+
 .pr.next b { color: var(--ink); }
 .pr.next em { color: var(--muted); }
 .pr.next i { background: var(--accent); }
@@ -512,6 +515,110 @@ input:focus-visible {
 #themeToggle:focus-visible { outline: 3px solid rgba(43, 108, 255, 0.45); outline-offset: 2px; }
 @media (hover: hover) { #themeToggle:hover { background: rgba(43, 108, 255, 0.12); } }
 @media print { #themeToggle { display: none !important; } }
+
+/* date + next holiday row, countdown below */
+.tb-l { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 1px; min-width: 0; }
+.tb-dl { display: flex; align-items: baseline; gap: 10px; min-width: 0; max-width: 100%; }
+.tb-dl .tb-date { white-space: nowrap; }
+.tb-hol {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--muted); opacity: 0.85;
+}
+.tb-hol:empty { display: none; }
+@media (max-width: 640px) { .tb-dl { gap: 6px; } .tb-hol { font-size: 0.6rem; } }
+
+/* tb-layout2: date + countdown on row 1, holiday on row 2, smaller type */
+.tb-l { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 1px 12px; min-width: 0; }
+.tb-dl { display: contents; }
+.tb-dl .tb-date { grid-column: 1; grid-row: 1; }
+.timebar .tb-off { grid-column: 2; grid-row: 1; }
+.tb-hol { grid-column: 1 / -1; grid-row: 2; width: 0; min-width: 100%; }
+.timebar .tb-date { font-size: 0.68rem; }
+.timebar .tb-clock { font-size: 0.92rem; }
+.timebar .tb-off { font-size: 0.68rem; gap: 6px; }
+.timebar .tb-off { white-space: nowrap; }
+.timebar .tb-off svg { width: 11px; height: 11px; }
+.timebar .tb-off strong { font-size: 0.85rem; }
+.timebar .tb-off .tb-pct { font-size: 0.6rem; }
+.tb-hol { font-size: 0.62rem; }
+.tb-loc { font-size: 0.54rem; }
+.pr b { font-size: 0.46rem; }
+.pr em { font-size: 0.44rem; }
+.pr.cur b { font-size: 0.6rem; }
+@media (max-width: 640px) {
+  .tb-top { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .tb-l { gap: 1px 8px; }
+  .timebar .tb-date, .timebar .tb-off { font-size: 0.6rem; }
+  .timebar .tb-clock { font-size: 0.85rem; }
+  .timebar .tb-off strong { font-size: 0.76rem; }
+  .timebar .tb-off .tb-pct { font-size: 0.55rem; }
+  .tb-hol { font-size: 0.56rem; }
+}
+
+/* tb-layout3: holiday name + days on two lines; city with prayer method below it */
+.tb-hol .h-n, .tb-hol .h-d { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-hol .h-d { opacity: 0.8; }
+.tb-loc { flex-direction: column; align-items: flex-end; gap: 1px; font-size: 0.6rem; text-align: right; }
+.tb-loc .loc-row { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.tb-loc .loc-m { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 0.44rem; letter-spacing: 0.06em; opacity: 0.75; }
+@media (max-width: 640px) {
+  .tb-loc .loc-tx { display: inline; }
+  .tb-loc .loc-m { max-width: 90px; }
+  .tb-top { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+  .tb-l { grid-column: 1; grid-row: 1 / span 2; }
+  .tb-top .tb-clock { grid-column: 2; grid-row: 1; justify-self: end; }
+  .tb-top .tb-r { grid-column: 2; grid-row: 2; }
+}
+
+/* tb-layout4: countdown centred above the clock, compact bar */
+.timebar { padding: 4px 14px 3px; gap: 2px; margin-bottom: 10px; }
+.tb-l, .tb-dl, .tb-top .timebar-link { display: contents; }
+.tb-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 10px; min-height: 0; align-items: center; }
+.tb-top .tb-date { grid-column: 1; grid-row: 1; }
+.tb-top .tb-hol { grid-column: 1; grid-row: 2; width: auto; min-width: 0; }
+.tb-top .tb-off { grid-column: 2; grid-row: 1; justify-self: center; }
+.tb-top .tb-clock { grid-column: 2; grid-row: 2; justify-self: center; }
+.tb-top .tb-r { grid-column: 3; grid-row: 1 / span 2; justify-self: end; align-self: center; }
+.timebar .tb-date, .timebar .tb-off, .tb-hol { line-height: 1.2; }
+.timebar .tb-clock { font-size: 0.8rem; line-height: 1.1; }
+.timebar .tb-date { font-size: 0.62rem; }
+.timebar .tb-off { font-size: 0.58rem; gap: 5px; }
+.timebar .tb-off svg { width: 10px; height: 10px; }
+.timebar .tb-off strong { font-size: 0.76rem; }
+.timebar .tb-off .tb-pct { font-size: 0.52rem; }
+.tb-hol { font-size: 0.56rem; }
+.tb-loc { font-size: 0.54rem; }
+.tb-loc .loc-m { font-size: 0.4rem; }
+.pr b { font-size: 0.38rem; }
+.pr em { font-size: 0.36rem; }
+.pr.cur b { font-size: 0.48rem; }
+.tb-prayers { height: 38px; }
+@media (max-width: 640px) {
+  .timebar { padding: 4px 10px 3px; }
+  .tb-top { gap: 0 6px; }
+  .tb-top .tb-hol { grid-column: 1 / span 2; width: 0; min-width: 100%; }
+  .timebar .tb-date { font-size: 0.56rem; }
+  .timebar .tb-off { font-size: 0.5rem; gap: 4px; }
+  .timebar .tb-off strong { font-size: 0.68rem; }
+  .timebar .tb-off .tb-pct { font-size: 0.48rem; }
+  .timebar .tb-clock { font-size: 0.74rem; }
+  .tb-hol { font-size: 0.52rem; }
+  .tb-loc { font-size: 0.5rem; }
+  .tb-loc .loc-m { font-size: 0.38rem; max-width: 80px; }
+  .pr b { font-size: 0.3rem; }
+  .pr em { font-size: 0.28rem; }
+  .pr.cur b { font-size: 0.36rem; }
+  .tb-prayers { height: 18px; }
+  .tb-prayers { height: 34px; }
+  .pr b { font-size: 0.34rem; }
+  .pr em { font-size: 0.32rem; }
+  .pr.cur b { font-size: 0.42rem; }
+}
+
+@media (max-width: 380px) { .tb-loc .loc-ic { display: none; } }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -524,7 +631,7 @@ input:focus-visible {
   <div class="timebar" id="timebar" aria-live="off">
     <div class="tb-top">
       <div class="tb-l">
-        <div class="tb-date" id="tbDate"></div>
+        <div class="tb-dl"><div class="tb-date" id="tbDate"></div><span class="tb-hol" id="tbHol"></span></div>
         <div class="tb-off"><span id="tbLabel"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> <strong id="tbLeft">--</strong> <span class="tb-pct" id="tbPct"></span></div>
       </div></a>
       <div class="tb-clock" id="tbClock"></div>
@@ -958,10 +1065,87 @@ window.addEventListener('load', () => {
     window.addEventListener("resize", prayerTick);
     initLocation();
 
+    /* ---- Short date + next South African public holiday ---- */
+    var elHol=document.getElementById("tbHol");
+    var DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"],
+        MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    function fmtDate(d){ return DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]+" \u2019"+String(d.getFullYear()).slice(-2); }
+    function easter(y){
+      var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+          g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+          l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+          mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+      return new Date(y,mo-1,da);
+    }
+    /* Fixed holidays + Good Friday / Family Day. A holiday on a Sunday moves to the Monday.
+       One-off proclaimed days (e.g. election days) are not included. */
+    function saHolidays(y){
+      var E=easter(y), out=[], L=[
+        ["New Year\u2019s Day",new Date(y,0,1)],
+        ["Human Rights Day",new Date(y,2,21)],
+        ["Good Friday",new Date(y,E.getMonth(),E.getDate()-2)],
+        ["Family Day",new Date(y,E.getMonth(),E.getDate()+1)],
+        ["Freedom Day",new Date(y,3,27)],
+        ["Workers\u2019 Day",new Date(y,4,1)],
+        ["Youth Day",new Date(y,5,16)],
+        ["Women\u2019s Day",new Date(y,7,9)],
+        ["Heritage Day",new Date(y,8,24)],
+        ["Day of Reconciliation",new Date(y,11,16)],
+        ["Christmas Day",new Date(y,11,25)],
+        ["Day of Goodwill",new Date(y,11,26)]
+      ];
+      L.forEach(function(h){
+        out.push(h);
+        if(h[1].getDay()===0) out.push([h[0]+" (observed)",new Date(y,h[1].getMonth(),h[1].getDate()+1)]);
+      });
+      return out;
+    }
+    var holKey="", holTxt="";
+    function holText(now){
+      var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      if(holKey===String(t.getTime())) return holTxt;
+      var best=null;
+      saHolidays(t.getFullYear()).concat(saHolidays(t.getFullYear()+1)).forEach(function(h){
+        if(h[1]>=t && (!best || h[1]<best[1])) best=h;
+      });
+      var n=Math.round((best[1]-t)/864e5);
+      holKey=String(t.getTime());
+      holTxt=[best[0], n===0?"today":n===1?"tomorrow":"in "+n+" days"];
+      return holTxt;
+    }
+    /* ---- end holiday block ---- */
+
+    /* ---- Holiday on two lines + city / prayer method label ---- */
+    function setHol(now){
+      var p=holText(now), k=p.join("|");
+      if(elHol.getAttribute("data-k")===k) return;
+      elHol.setAttribute("data-k",k); elHol.textContent="";
+      var a=document.createElement("span"); a.className="h-n"; a.textContent=p[0];
+      var b=document.createElement("span"); b.className="h-d"; b.textContent=p[1];
+      elHol.appendChild(a); elHol.appendChild(b);
+    }
+    function setLabel(txt, title, meth){
+      elLoc.textContent = "";
+      if(!txt){ elLoc.hidden = true; return; }
+      var r = document.createElement("span"); r.className = "loc-row";
+      var ic = document.createElement("span"); ic.className = "loc-ic"; ic.textContent = "\u{1F4CD}";
+      var tx = document.createElement("span"); tx.className = "loc-tx"; tx.textContent = txt;
+      r.appendChild(ic); r.appendChild(tx); elLoc.appendChild(r);
+      if(meth){ var m = document.createElement("span"); m.className = "loc-m"; m.textContent = meth; elLoc.appendChild(m); }
+      elLoc.title = (title || txt) + " \u2014 tap to update location";
+      elLoc.hidden = false;
+    }
+    function showLabel(){
+      var city = cityOf(loc.tz);
+      var meth = loc.mname ? loc.mname.replace(/\s*\(.*\)\s*$/,"").replace(/^Muslim World League$/,"MWL") : "";
+      setLabel(city, "Prayer times for " + city + (loc.src === "gps" ? "" : " (default)") + (loc.mname ? " (" + loc.mname + ")" : ""), meth);
+    }
+    /* ---- end label block ---- */
+
     function tick(){
       var now=new Date();
       var narrow=window.matchMedia("(max-width:640px)").matches;
-      elDate.textContent=now.toLocaleDateString("en-ZA",narrow?{weekday:"short",day:"numeric",month:"short"}:{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+      elDate.textContent=fmtDate(now); setHol(now);
       elClock.textContent=p2(now.getHours())+":"+p2(now.getMinutes());
       var day=now.getDay();
       var startH=9, endH=(day===0||day===6)?14:17;
@@ -984,7 +1168,7 @@ window.addEventListener('load', () => {
 
       bar.classList.remove("done");
       if(now<start){
-        elLabel.textContent="Work starts in";
+        elLabel.textContent=narrow?"Starts in":"Work starts in";
         elLeft.textContent=fmt(start-now);
       }else if(now<end){
         elLabel.textContent="";
