@@ -661,16 +661,16 @@ window.addEventListener('load', () => {
     <div><small>Direction</small><b id="modeLabel">Spectacle → Contact lens</b></div>
     <button class="switch" id="swap" type="button">⇄ Switch direction</button>
   </div>
-  <div class="vd"><label for="vd" style="margin:0">Vertex distance (mm)</label><input id="vd" type="number" value="12" min="0" max="20" step="1" inputmode="decimal"><div class="stp"><button type="button" class="dn" aria-label="Decrease vertex distance">−</button><button type="button" class="up" aria-label="Increase vertex distance">+</button></div></div>
+  <div class="vd"><label for="vd" style="margin:0">Vertex distance (mm)</label><input id="vd" type="text" value="12" min="0" max="20" step="1" inputmode="decimal"><div class="stp"><button type="button" class="dn" aria-label="Decrease vertex distance">−</button><button type="button" class="up" aria-label="Increase vertex distance">+</button></div></div>
 </div>
 
 <div class="eyes">
   <div class="card eye" data-eye="od">
     <h2>Right eye (OD)</h2>
     <div class="row">
-      <div><label>Sphere</label><input class="sph" type="number" step="0.25" inputmode="decimal" placeholder="-5.00"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
-      <div><label>Cylinder</label><input class="cyl" type="number" step="0.25" inputmode="decimal" placeholder="-1.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
-      <div><label>Axis</label><input class="ax" type="number" step="1" inputmode="numeric" placeholder="85" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-5.00"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
+      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-1.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
+      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="85" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
     </div>
     <div class="err"></div>
     <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
@@ -679,9 +679,9 @@ window.addEventListener('load', () => {
   <div class="card eye" data-eye="os">
     <h2>Left eye (OS)</h2>
     <div class="row">
-      <div><label>Sphere</label><input class="sph" type="number" step="0.25" inputmode="decimal" placeholder="-4.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
-      <div><label>Cylinder</label><input class="cyl" type="number" step="0.25" inputmode="decimal" placeholder="-0.75"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
-      <div><label>Axis</label><input class="ax" type="number" step="1" inputmode="numeric" placeholder="95" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-4.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
+      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-0.75"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
+      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="95" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
     </div>
     <div class="err"></div>
     <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
@@ -715,11 +715,12 @@ window.addEventListener('load', () => {
   }
 
   function calc(card){
-    var s=q(".sph",card).value, c=q(".cyl",card).value, a=q(".ax",card).value;
+    var N=function(x){return x.replace(/\u2212/g,"-").replace(/,/g,".").replace(/\s/g,"")};
+    var s=N(q(".sph",card).value), c=N(q(".cyl",card).value), a=N(q(".ax",card).value);
     var out=q(".out",card), err=q(".err",card), cl=q(".cls",card);
     err.textContent=""; cl.textContent="";
     if(s===""&&c===""){out.textContent="—";return}
-    var sph=parseFloat(s||"0"), cyl=parseFloat(c||"0"), d=(parseFloat(q("#vd").value)||0)/1000;
+    var sph=Number(s||"0"), cyl=Number(c||"0"), d=(Number(N(q("#vd").value))||0)/1000;
     if(isNaN(sph)||isNaN(cyl)){out.textContent="—";return}
 
     var m1=sph, m2=sph+cyl;
@@ -771,11 +772,12 @@ window.addEventListener('load', () => {
 
   function stepField(inp,dir){
     if(inp.classList.contains("ax")){stepAxis(inp,dir);return}
-    var st=parseFloat(inp.step)||1, v=parseFloat(inp.value);
+    var st=parseFloat(inp.getAttribute("step"))||1, v=parseFloat(inp.value);
     if(isNaN(v)) v=0;
     var n=Math.round((v+dir*st)*100)/100;
-    if(inp.min!==""&&n<parseFloat(inp.min)) n=parseFloat(inp.min);
-    if(inp.max!==""&&n>parseFloat(inp.max)) n=parseFloat(inp.max);
+    var mn=inp.getAttribute("min"), mx=inp.getAttribute("max");
+    if(mn!==null&&n<parseFloat(mn)) n=parseFloat(mn);
+    if(mx!==null&&n>parseFloat(mx)) n=parseFloat(mx);
     inp.value=n;
     inp.dispatchEvent(new Event("input",{bubbles:true}));
   }
