@@ -293,6 +293,11 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   input[type="text"] { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* align input boxes when labels wrap */
+.fields { align-items: stretch; }
+.f { display: flex; flex-direction: column; justify-content: flex-end; }
+.f label { line-height: 1.3; }
 </style>
 </head>
 <body>
