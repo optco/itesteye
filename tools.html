@@ -13,7 +13,7 @@
 <meta name="keywords" content="rx transposition calculator, spherical equivalent calculator, prentice rule calculator, reading add calculator, computer glasses calculator, lens thickness estimator, spectacle magnification, lens cutout, vertex distance, optometry tools, iTestEye">
 <meta name="author" content="Akhtar">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#2B6CFF">
+<meta name="theme-color" content="#071C4D">
 <link rel="canonical" href="https://itesteye.com/tools.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iTestEye">
@@ -28,28 +28,34 @@
 <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="bg.css">
 <style>
-/* theme: classic flat, palette v2 */
+/* theme: classic flat, palette v3 (navy + green) */
 :root {
-  --primary: #2B6CFF;
-  --primary-h: #1F58D6;
-  --accent: #AAFF2B;
-  --surface: #AEC7FF;
-  --contrast: #071C4D;
+  --color-primary: #071C4D;
+  --color-accent: #68A60F;
+  --color-surface: #879CCF;
+  --color-contrast: #00174D;
 
-  --bg-base: #F2F6FF;
+  --primary: #071C4D;
+  --primary-h: #14306F;
+  --on-primary: #FFFFFF;
+  --accent: #68A60F;
+  --surface: #879CCF;
+  --contrast: #00174D;
+
+  --bg-base: #F1F4FB;
   --card: #FFFFFF;
-  --text: #071C4D;
-  --muted: #4A5F94;
-  --line: #C5D6FF;
-  --brand: #2B6CFF;
-  --res: #071C4D;
-  --danger: #C0392B;
-  --shadow: 0 8px 28px rgba(7, 28, 77, 0.10);
+  --text: #00174D;
+  --muted: #4F618F;
+  --line: #D3DBF0;
+  --brand: #071C4D;
+  --res: #00174D;
+  --danger: #B3261E;
+  --shadow: 0 8px 28px rgba(0, 23, 77, 0.10);
 
   /* blob colours used by bg.css */
-  --blob1-a: #AEC7FF; --blob1-b: #8FB3FF;
-  --blob2-a: #E3FFB3; --blob2-b: #AAFF2B;
-  --blob3-a: #AEC7FF; --blob3-b: #2B6CFF;
+  --blob1-a: #879CCF; --blob1-b: #6C85C4;
+  --blob2-a: #C5E39A; --blob2-b: #68A60F;
+  --blob3-a: #879CCF; --blob3-b: #071C4D;
 
   color-scheme: light;
   box-sizing: border-box;
@@ -58,26 +64,32 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-base: #071C4D;
-    --card: #0C2762;
-    --text: #E8EFFF;
-    --muted: #9FB6E8;
-    --line: #1F3B86;
-    --brand: #8FB3FF;
-    --res: #030F2E;
+    --primary: #879CCF;
+    --primary-h: #A9BCE8;
+    --on-primary: #00174D;
+    --bg-base: #00174D;
+    --card: #0A2260;
+    --text: #E9EEFB;
+    --muted: #A9B9E0;
+    --line: #23407F;
+    --brand: #9DB1E0;
+    --res: #000F33;
     --danger: #FF8A80;
     --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg-base: #071C4D;
-  --card: #0C2762;
-  --text: #E8EFFF;
-  --muted: #9FB6E8;
-  --line: #1F3B86;
-  --brand: #8FB3FF;
-  --res: #030F2E;
+  --primary: #879CCF;
+  --primary-h: #A9BCE8;
+  --on-primary: #00174D;
+  --bg-base: #00174D;
+  --card: #0A2260;
+  --text: #E9EEFB;
+  --muted: #A9B9E0;
+  --line: #23407F;
+  --brand: #9DB1E0;
+  --res: #000F33;
   --danger: #FF8A80;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
@@ -102,8 +114,8 @@ h1 { font-size: 2.6rem; margin: 8px 0 4px; text-transform: uppercase; letter-spa
   text-decoration: none; cursor: pointer; border-radius: 999px;
   transition: background .15s, color .15s, border-color .15s, transform .1s;
 }
-.back:active { background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(.97); }
-@media (hover: hover) { .back:hover { background: var(--primary); color: #fff; border-color: var(--primary); } }
+.back:active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); transform: scale(.97); }
+@media (hover: hover) { .back:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } }
 
 /* tabs */
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 18px; }
@@ -114,7 +126,7 @@ h1 { font-size: 2.6rem; margin: 8px 0 4px; text-transform: uppercase; letter-spa
   transition: background .15s, color .15s, border-color .15s, transform .1s;
 }
 .tab:active { transform: scale(.97); }
-@media (hover: hover) { .tab:not([aria-selected="true"]):hover { background: var(--primary); border-color: var(--primary); color: #fff; } }
+@media (hover: hover) { .tab:not([aria-selected="true"]):hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } }
 .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--contrast); }
 
 /* tool card */
@@ -150,8 +162,8 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   background: transparent; color: var(--brand); cursor: pointer; font-size: 1.3rem; font-weight: 600; line-height: 1;
   transition: background .15s, color .15s;
 }
-.pm:active { background: var(--primary); color: #fff; }
-@media (hover: hover) { .pm:hover { background: var(--primary); color: #fff; } }
+.pm:active { background: var(--primary); color: var(--on-primary); }
+@media (hover: hover) { .pm:hover { background: var(--primary); color: var(--on-primary); } }
 
 /* result panel */
 .res { margin-top: 16px; background: var(--res); color: #fff; border-radius: 10px; padding: 16px 18px; }
@@ -163,7 +175,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .res .rows { margin-top: 12px; display: grid; gap: 4px; }
 .res .row {
   display: flex; justify-content: space-between; gap: 16px; padding-top: 6px;
-  border-top: 1px solid rgba(174, 199, 255, .25);
+  border-top: 1px solid rgba(135, 156, 207, .30);
   font-family: 'Share Tech Mono', monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums;
 }
 .res .row span:first-child { color: var(--surface); }
@@ -180,25 +192,25 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   cursor: pointer; border-radius: 999px; white-space: nowrap;
   transition: background .15s, color .15s, border-color .15s, transform .1s;
 }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .btn:active { transform: scale(.97); }
-.btn.primary:active { background: var(--primary-h); }
-.btn:not(.primary):active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:active { background: var(--primary-h); border-color: var(--primary-h); }
+.btn:not(.primary):active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 @media (hover: hover) {
   .btn.primary:hover { background: var(--primary-h); border-color: var(--primary-h); }
-  .btn:not(.primary):hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn:not(.primary):hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 }
 .foot { color: var(--muted); font-size: 1.05rem; margin: 6px 0 0; }
 
 /* focus */
 .tab:focus-visible, .back:focus-visible, .btn:focus-visible, .pm:focus-visible,
-input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* theme toggle */
 #themeToggle {
   position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 1000;
   width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
-  border: 0; border-radius: 50%; background: var(--primary); color: #fff;
+  border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary);
   font-size: 1.05rem; cursor: pointer; box-shadow: var(--shadow);
   transition: transform .1s, background .15s;
 }
@@ -670,7 +682,7 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
     btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
     btn.title = btn.getAttribute("aria-label");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", d ? "#071C4D" : "#2B6CFF");
+    if (m) m.setAttribute("content", d ? "#00174D" : "#071C4D");
   }
   btn.addEventListener("click", function () {
     var next = isDark() ? "light" : "dark";
