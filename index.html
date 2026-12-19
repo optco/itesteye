@@ -14,7 +14,7 @@
 <meta name="keywords" content="spectacle to contact lens converter, vertex distance calculator, contact lens power calculator, glasses to contact lens prescription, optometry calculator, contact lens Rx converter, sphere cylinder axis converter, toric contact lens calculator, optometrist tools, iTestEye">
 <meta name="author" content="Akhtar">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2b6cff">
+<meta name="theme-color" content="#1B5EBD">
 <link rel="canonical" href="https://itesteye.com/">
 
 <!-- Open Graph -->
@@ -639,6 +639,7 @@ input:focus-visible {
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/m3-expressive.css">
 </head>
 <body>
 <div id="siteVersion" aria-hidden="true">iTestEye v4.0</div>
@@ -1226,7 +1227,7 @@ window.addEventListener('load', () => {
     btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
     btn.title = btn.getAttribute("aria-label");
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m) m.setAttribute("content", d ? "#0e151b" : "#2b6cff");
+    if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
   }
   btn.addEventListener("click", function(){
     var next = isDark() ? "light" : "dark";
@@ -1239,5 +1240,6 @@ window.addEventListener('load', () => {
 })();
 </script>
 <script src="/load.js"></script>
+<script src="/m3-expressive.js" defer></script>
 </body>
 </html>
