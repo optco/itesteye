@@ -553,25 +553,27 @@ textarea::placeholder {
 }
 
 /* =====================================================================
-   BUTTONS, NAV & STEPPERS: M3 Expressive Shape Morphing
+   BUTTONS, NAV & STEPPERS: Smooth corner rounding on hover (no jump)
    ===================================================================== */
 .switch,
 .btn,
 .back,
-.tab-button {
+.tab-button,
+.btn-clear-rx,
+.contact-btn {
   font-family: var(--md-font-body) !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
-  border-radius: var(--md-shape-full) !important;
+  border-radius: 12px !important;
   position: relative;
   overflow: hidden;
+  transform: none !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    color var(--md-dur-fast) var(--md-spring-effects),
-    border-color var(--md-dur-fast) var(--md-spring-effects),
-    border-radius var(--md-dur-fast) var(--md-spring-fast),
-    box-shadow var(--md-dur-fast) var(--md-spring-effects),
-    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects),
+    box-shadow 200ms var(--md-spring-effects) !important;
 }
 
 .switch,
@@ -600,68 +602,73 @@ textarea::placeholder {
   .switch:hover,
   .btn.primary:hover {
     background: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary)) !important;
-    transform: translateY(-1px) scale(1.015);
-    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--md-primary) 55%, transparent) !important;
+    border-radius: 21px !important;
+    transform: none !important;
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--md-primary) 50%, transparent) !important;
   }
 
   .btn:not(.primary):hover,
   .back:hover {
     background: var(--md-secondary-container) !important;
     border-color: transparent !important;
+    border-radius: 21px !important;
     color: var(--md-on-secondary-container) !important;
-    transform: translateY(-1px);
+    transform: none !important;
+  }
+
+  .btn-clear-rx:hover,
+  .contact-btn:hover {
+    border-radius: 21px !important;
+    transform: none !important;
   }
 }
 
-/* Signature M3 Expressive press shape-morph (pill -> soft squircle) */
 .switch:active,
 .btn:active,
-.back:active {
-  border-radius: var(--md-shape-sm) !important;
-  transform: scale(0.955) !important;
+.back:active,
+.btn-clear-rx:active,
+.contact-btn:active {
+  transform: none !important;
 }
 
 .switch.m3-swapping {
-  animation: m3PopIn var(--md-dur-med) var(--md-spring-spatial);
+  animation: none !important;
 }
 
-.switch.m3-swapping::first-letter {
-  display: inline-block;
-}
-
-/* Steppers: Tonal pills that morph round on press */
+/* Steppers: Smoothly round on hover, no jump */
 .stp button {
   position: relative;
   overflow: hidden;
   background: var(--md-surface-container-high) !important;
   color: var(--md-primary) !important;
   border: 1px solid transparent !important;
-  border-radius: var(--md-shape-sm) !important;
+  border-radius: 9px !important;
   box-shadow: none !important;
   font-family: var(--md-font-mono) !important;
   font-weight: 700 !important;
+  transform: none !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    color var(--md-dur-fast) var(--md-spring-effects),
-    border-radius var(--md-dur-fast) var(--md-spring-fast),
-    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects) !important;
 }
 
 .stp button:active {
-  border-radius: var(--md-shape-full) !important;
-  transform: scale(0.92) !important;
+  transform: none !important;
 }
 
 @media (hover: hover) {
+  .stp button:hover {
+    border-radius: 16px !important;
+    transform: none !important;
+  }
   .stp .dn:hover {
     background: var(--md-error-container) !important;
     color: var(--md-on-error-container) !important;
-    transform: translateY(-1px);
   }
   .stp .up:hover {
     background: var(--md-success-container) !important;
     color: var(--md-on-success-container) !important;
-    transform: translateY(-1px);
   }
 }
 
@@ -772,7 +779,7 @@ textarea::placeholder {
   justify-content: center !important;
   font-size: 1.05rem !important;
   cursor: pointer !important;
-  border-radius: var(--md-shape-md) !important;
+  border-radius: 14px !important;
   background: var(--md-primary-container) !important;
   color: var(--md-on-primary-container) !important;
   border: 1px solid color-mix(in srgb, var(--md-primary) 18%, transparent) !important;
@@ -780,27 +787,26 @@ textarea::placeholder {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   overflow: hidden;
+  transform: none !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    color var(--md-dur-fast) var(--md-spring-effects),
-    border-radius var(--md-dur-med) var(--md-spring-spatial),
-    transform var(--md-dur-fast) var(--md-spring-fast),
-    box-shadow var(--md-dur-fast) var(--md-spring-effects) !important;
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects),
+    box-shadow 200ms var(--md-spring-effects) !important;
 }
 
 @media (hover: hover) {
   #themeToggle:hover {
-    border-radius: var(--md-shape-full) !important;
+    border-radius: 23px !important;
     background: var(--md-primary) !important;
     color: var(--md-on-primary) !important;
-    transform: translateY(-1px) scale(1.06);
+    transform: none !important;
     box-shadow: var(--md-elev-hover) !important;
   }
 }
 
 #themeToggle:active {
-  border-radius: var(--md-shape-sm) !important;
-  transform: scale(0.92) !important;
+  transform: none !important;
 }
 
 #themeToggle i.m3-spin {
@@ -951,38 +957,38 @@ body:has(.tab-buttons) h4 {
   text-transform: none !important;
   padding: 9px 16px !important;
   border: 0 !important;
-  border-radius: var(--md-shape-full) !important;
+  border-radius: 12px !important;
   background: transparent !important;
   color: var(--md-on-surface-variant) !important;
   position: relative;
   overflow: hidden;
+  transform: none !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    color var(--md-dur-fast) var(--md-spring-effects),
-    border-radius var(--md-dur-fast) var(--md-spring-fast),
-    box-shadow var(--md-dur-fast) var(--md-spring-effects),
-    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects),
+    box-shadow 200ms var(--md-spring-effects) !important;
 }
 
 @media (hover: hover) {
   .tab:not([aria-selected="true"]):hover {
     background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    border-radius: 19px !important;
     color: var(--md-on-surface) !important;
-    transform: translateY(-1px);
+    transform: none !important;
   }
 }
 
 .tab:active {
-  border-radius: var(--md-shape-sm) !important;
-  transform: scale(0.955) !important;
+  transform: none !important;
 }
 
 .tab[aria-selected="true"] {
   background: var(--md-primary-container) !important;
   color: var(--md-on-primary-container) !important;
+  border-radius: 19px !important;
   font-weight: 700 !important;
   box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent) !important;
-  animation: m3PopIn var(--md-dur-med) var(--md-spring-spatial);
 }
 
 /* tools.html pane entrance & card controls */
@@ -1019,33 +1025,33 @@ body:has(.tab-buttons) h4 {
   width: 34px !important;
   height: 34px !important;
   border: 0 !important;
-  border-radius: var(--md-shape-sm) !important;
+  border-radius: 8px !important;
   background: var(--md-surface-container-high) !important;
   color: var(--md-primary) !important;
   font-family: var(--md-font-mono) !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   overflow: hidden;
+  transform: translateY(-50%) !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    color var(--md-dur-fast) var(--md-spring-effects),
-    border-radius var(--md-dur-fast) var(--md-spring-fast),
-    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects) !important;
 }
 
 @media (hover: hover) {
   .pm:hover {
+    border-radius: 17px !important;
     background: var(--md-primary-container) !important;
     color: var(--md-on-primary-container) !important;
-    transform: translateY(-50%) scale(1.06) !important;
+    transform: translateY(-50%) !important;
   }
 }
 
 .pm:active {
-  border-radius: var(--md-shape-full) !important;
   background: var(--md-primary) !important;
   color: var(--md-on-primary) !important;
-  transform: translateY(-50%) scale(0.92) !important;
+  transform: translateY(-50%) !important;
 }
 
 /* tools.html result panel overrides */
@@ -1133,29 +1139,31 @@ body:has(.tabs) .foot {
   text-transform: none !important;
   padding: 9px 18px !important;
   border: 0 !important;
+  border-radius: 12px !important;
   color: var(--md-on-surface-variant) !important;
   background: transparent !important;
+  transform: none !important;
 }
 
 @media (hover: hover) {
   .tab-button:not(.active):hover {
     background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    border-radius: 19px !important;
     color: var(--md-on-surface) !important;
-    transform: translateY(-1px);
+    transform: none !important;
   }
 }
 
 .tab-button:active {
-  border-radius: var(--md-shape-sm) !important;
-  transform: scale(0.955) !important;
+  transform: none !important;
 }
 
 .tab-button.active {
   background: var(--md-primary-container) !important;
   color: var(--md-on-primary-container) !important;
+  border-radius: 19px !important;
   font-weight: 700 !important;
   box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent) !important;
-  animation: m3PopIn var(--md-dur-med) var(--md-spring-spatial);
 }
 
 .tab-content.glass {
@@ -1242,14 +1250,22 @@ table.glass td b,
 .copy-symbol {
   position: relative;
   overflow: hidden;
-  border-radius: var(--md-shape-xs);
+  border-radius: 8px !important;
+  transform: none !important;
   transition:
-    background-color var(--md-dur-fast) var(--md-spring-effects),
-    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+    background-color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects) !important;
+}
+
+@media (hover: hover) {
+  .copy-symbol:hover {
+    border-radius: 14px !important;
+    transform: none !important;
+  }
 }
 
 .copy-symbol:active {
-  transform: scale(0.92);
+  transform: none !important;
 }
 
 /* more.html soft accordions */

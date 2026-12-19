@@ -48,7 +48,6 @@
     var modeLabel = document.getElementById('modeLabel');
     if (swapBtn) {
       swapBtn.addEventListener('click', function () {
-        pulseClass(swapBtn, 'm3-swapping');
         pulseClass(modeLabel, 'm3-pop');
         document.querySelectorAll('.res').forEach(function (card) {
           pulseClass(card, 'm3-pop');
