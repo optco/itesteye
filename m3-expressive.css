@@ -301,19 +301,14 @@ body:not(:has(.grid-bg)) {
   background-repeat: no-repeat;
 }
 
-/* Ripple primitives */
+/* Disable press ripple flash on buttons */
 .m3-ripple-host {
   position: relative;
   overflow: hidden;
 }
 
 .m3-ripple {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  background: currentColor;
-  animation: m3Ripple 540ms var(--md-ease-emphasized) forwards;
-  z-index: 3;
+  display: none !important;
 }
 
 /* Layout & Staggered Expressive Entrances */
@@ -568,6 +563,8 @@ textarea::placeholder {
   position: relative;
   overflow: hidden;
   transform: none !important;
+  background-image: none !important;
+  -webkit-tap-highlight-color: transparent !important;
   transition:
     background-color 200ms var(--md-spring-effects),
     color 200ms var(--md-spring-effects),
@@ -579,6 +576,7 @@ textarea::placeholder {
 .switch,
 .btn.primary {
   background: var(--md-primary) !important;
+  background-image: none !important;
   color: var(--md-on-primary) !important;
   border: 0 !important;
   box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--md-primary) 45%, transparent) !important;
@@ -587,6 +585,7 @@ textarea::placeholder {
 .btn:not(.primary),
 .back {
   background: var(--md-surface-container-lowest) !important;
+  background-image: none !important;
   color: var(--md-on-surface) !important;
   border: 1px solid var(--md-outline-variant) !important;
   box-shadow: none !important;
@@ -600,16 +599,24 @@ textarea::placeholder {
 
 @media (hover: hover) {
   .switch:hover,
-  .btn.primary:hover {
+  .btn.primary:hover,
+  .switch:active,
+  .btn.primary:active {
     background: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary)) !important;
+    background-image: none !important;
+    color: var(--md-on-primary) !important;
+    border: 0 !important;
     border-radius: 21px !important;
     transform: none !important;
     box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--md-primary) 50%, transparent) !important;
   }
 
   .btn:not(.primary):hover,
-  .back:hover {
+  .back:hover,
+  .btn:not(.primary):active,
+  .back:active {
     background: var(--md-secondary-container) !important;
+    background-image: none !important;
     border-color: transparent !important;
     border-radius: 21px !important;
     color: var(--md-on-secondary-container) !important;
@@ -617,7 +624,9 @@ textarea::placeholder {
   }
 
   .btn-clear-rx:hover,
-  .contact-btn:hover {
+  .contact-btn:hover,
+  .btn-clear-rx:active,
+  .contact-btn:active {
     border-radius: 21px !important;
     transform: none !important;
   }
@@ -629,17 +638,36 @@ textarea::placeholder {
 .btn-clear-rx:active,
 .contact-btn:active {
   transform: none !important;
+  background-image: none !important;
+}
+
+@media (hover: none) {
+  .switch:active,
+  .btn.primary:active {
+    background: var(--md-primary) !important;
+    color: var(--md-on-primary) !important;
+  }
+  .btn:not(.primary):active,
+  .back:active {
+    background: var(--md-surface-container-lowest) !important;
+    border-color: var(--md-outline-variant) !important;
+    color: var(--md-on-surface) !important;
+  }
+  .back:active {
+    color: var(--md-on-surface-variant) !important;
+  }
 }
 
 .switch.m3-swapping {
   animation: none !important;
 }
 
-/* Steppers: Smoothly round on hover, no jump */
+/* Steppers: Smoothly round on hover, no jump or press flash */
 .stp button {
   position: relative;
   overflow: hidden;
   background: var(--md-surface-container-high) !important;
+  background-image: none !important;
   color: var(--md-primary) !important;
   border: 1px solid transparent !important;
   border-radius: 9px !important;
@@ -647,6 +675,7 @@ textarea::placeholder {
   font-family: var(--md-font-mono) !important;
   font-weight: 700 !important;
   transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
   transition:
     background-color 200ms var(--md-spring-effects),
     color 200ms var(--md-spring-effects),
@@ -655,31 +684,40 @@ textarea::placeholder {
 
 .stp button:active {
   transform: none !important;
+  background-image: none !important;
 }
 
 @media (hover: hover) {
-  .stp button:hover {
+  .stp button:hover,
+  .stp button:active {
     border-radius: 16px !important;
     transform: none !important;
   }
-  .stp .dn:hover {
+  .stp .dn:hover,
+  .stp .dn:active {
     background: var(--md-error-container) !important;
     color: var(--md-on-error-container) !important;
+    border-color: transparent !important;
   }
-  .stp .up:hover {
+  .stp .up:hover,
+  .stp .up:active {
     background: var(--md-success-container) !important;
     color: var(--md-on-success-container) !important;
+    border-color: transparent !important;
   }
 }
 
-.stp .dn:active {
-  background: var(--md-error) !important;
-  color: var(--md-on-error) !important;
-}
-
-.stp .up:active {
-  background: var(--md-success) !important;
-  color: var(--md-on-primary) !important;
+@media (hover: none) {
+  .stp .dn:active {
+    background: var(--md-surface-container-high) !important;
+    color: var(--md-primary) !important;
+    border-color: transparent !important;
+  }
+  .stp .up:active {
+    background: var(--md-surface-container-high) !important;
+    color: var(--md-primary) !important;
+    border-color: transparent !important;
+  }
 }
 
 /* Focus rings */
@@ -781,11 +819,13 @@ textarea::placeholder {
   cursor: pointer !important;
   border-radius: 14px !important;
   background: var(--md-primary-container) !important;
+  background-image: none !important;
   color: var(--md-on-primary-container) !important;
   border: 1px solid color-mix(in srgb, var(--md-primary) 18%, transparent) !important;
   box-shadow: var(--shadow) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  -webkit-tap-highlight-color: transparent !important;
   overflow: hidden;
   transform: none !important;
   transition:
@@ -796,9 +836,11 @@ textarea::placeholder {
 }
 
 @media (hover: hover) {
-  #themeToggle:hover {
+  #themeToggle:hover,
+  #themeToggle:active {
     border-radius: 23px !important;
     background: var(--md-primary) !important;
+    background-image: none !important;
     color: var(--md-on-primary) !important;
     transform: none !important;
     box-shadow: var(--md-elev-hover) !important;
@@ -807,6 +849,14 @@ textarea::placeholder {
 
 #themeToggle:active {
   transform: none !important;
+  background-image: none !important;
+}
+
+@media (hover: none) {
+  #themeToggle:active {
+    background: var(--md-primary-container) !important;
+    color: var(--md-on-primary-container) !important;
+  }
 }
 
 #themeToggle i.m3-spin {
@@ -959,10 +1009,12 @@ body:has(.tab-buttons) h4 {
   border: 0 !important;
   border-radius: 12px !important;
   background: transparent !important;
+  background-image: none !important;
   color: var(--md-on-surface-variant) !important;
   position: relative;
   overflow: hidden;
   transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
   transition:
     background-color 200ms var(--md-spring-effects),
     color 200ms var(--md-spring-effects),
@@ -971,8 +1023,10 @@ body:has(.tab-buttons) h4 {
 }
 
 @media (hover: hover) {
-  .tab:not([aria-selected="true"]):hover {
+  .tab:not([aria-selected="true"]):hover,
+  .tab:not([aria-selected="true"]):active {
     background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    background-image: none !important;
     border-radius: 19px !important;
     color: var(--md-on-surface) !important;
     transform: none !important;
@@ -981,10 +1035,13 @@ body:has(.tab-buttons) h4 {
 
 .tab:active {
   transform: none !important;
+  background-image: none !important;
 }
 
-.tab[aria-selected="true"] {
+.tab[aria-selected="true"],
+.tab[aria-selected="true"]:active {
   background: var(--md-primary-container) !important;
+  background-image: none !important;
   color: var(--md-on-primary-container) !important;
   border-radius: 19px !important;
   font-weight: 700 !important;
@@ -1027,11 +1084,13 @@ body:has(.tab-buttons) h4 {
   border: 0 !important;
   border-radius: 8px !important;
   background: var(--md-surface-container-high) !important;
+  background-image: none !important;
   color: var(--md-primary) !important;
   font-family: var(--md-font-mono) !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent !important;
   transform: translateY(-50%) !important;
   transition:
     background-color 200ms var(--md-spring-effects),
@@ -1040,18 +1099,27 @@ body:has(.tab-buttons) h4 {
 }
 
 @media (hover: hover) {
-  .pm:hover {
+  .pm:hover,
+  .pm:active {
     border-radius: 17px !important;
     background: var(--md-primary-container) !important;
+    background-image: none !important;
     color: var(--md-on-primary-container) !important;
     transform: translateY(-50%) !important;
   }
 }
 
+@media (hover: none) {
+  .pm:active {
+    background: var(--md-surface-container-high) !important;
+    color: var(--md-primary) !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
 .pm:active {
-  background: var(--md-primary) !important;
-  color: var(--md-on-primary) !important;
   transform: translateY(-50%) !important;
+  background-image: none !important;
 }
 
 /* tools.html result panel overrides */
@@ -1146,8 +1214,10 @@ body:has(.tabs) .foot {
 }
 
 @media (hover: hover) {
-  .tab-button:not(.active):hover {
+  .tab-button:not(.active):hover,
+  .tab-button:not(.active):active {
     background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    background-image: none !important;
     border-radius: 19px !important;
     color: var(--md-on-surface) !important;
     transform: none !important;
@@ -1156,10 +1226,13 @@ body:has(.tabs) .foot {
 
 .tab-button:active {
   transform: none !important;
+  background-image: none !important;
 }
 
-.tab-button.active {
+.tab-button.active,
+.tab-button.active:active {
   background: var(--md-primary-container) !important;
+  background-image: none !important;
   color: var(--md-on-primary-container) !important;
   border-radius: 19px !important;
   font-weight: 700 !important;
@@ -1252,13 +1325,15 @@ table.glass td b,
   overflow: hidden;
   border-radius: 8px !important;
   transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
   transition:
     background-color 200ms var(--md-spring-effects),
     border-radius 220ms var(--md-spring-effects) !important;
 }
 
 @media (hover: hover) {
-  .copy-symbol:hover {
+  .copy-symbol:hover,
+  .copy-symbol:active {
     border-radius: 14px !important;
     transform: none !important;
   }
