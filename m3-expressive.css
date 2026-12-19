@@ -275,6 +275,7 @@ html::before, body::before, body::after {
 }
 
 .grid-bg {
+  display: block !important;
   position: fixed;
   inset: -4% -4% auto -4%;
   height: 110vh;
@@ -759,8 +760,18 @@ textarea::placeholder {
    THEME TOGGLE FAB (Morphing Squircle <-> Circle) & VERSION TAG
    ===================================================================== */
 #themeToggle {
+  position: fixed !important;
+  top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  right: 14px !important;
+  z-index: 1000 !important;
   width: 46px !important;
   height: 46px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.05rem !important;
+  cursor: pointer !important;
   border-radius: var(--md-shape-md) !important;
   background: var(--md-primary-container) !important;
   color: var(--md-on-primary-container) !important;
@@ -804,46 +815,496 @@ textarea::placeholder {
 }
 
 /* =====================================================================
-   SECONDARY PAGES: Tabs, Tables & Content Transitions
+   SECONDARY PAGES: tools.html & more.html
    ===================================================================== */
-.tab-buttons {
+:root {
+  /* Bridge tools.html & more.html legacy theme tokens to M3 Expressive */
+  --primary: var(--md-primary);
+  --primary-h: color-mix(in srgb, var(--md-primary) 86%, var(--md-on-primary));
+  --on-primary: var(--md-on-primary);
+  --surface: var(--md-on-primary-container);
+  --contrast: var(--md-on-primary-container);
+  --card: var(--md-surface-container-low);
+  --soft: var(--md-surface-container);
+  --bg: var(--md-surface);
+  --text: var(--md-on-surface);
+  --text-primary: var(--md-on-surface);
+  --text-secondary: var(--md-on-surface-variant);
+  --line: var(--md-outline-variant);
+  --brand: var(--md-primary);
+  --res: var(--md-primary-container);
+  --accent-h: var(--md-primary-vibrant);
+  --accent-t: var(--md-on-primary);
+  --accent-glow: var(--md-primary);
+  --glass-border: var(--md-outline-variant);
+}
+
+/* Normalize body font sizing on tools.html & more.html for Plus Jakarta Sans */
+body:has(.tabs),
+body:has(.tab-buttons) {
+  font-family: var(--md-font-body) !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: var(--md-on-surface) !important;
+}
+
+body:has(.tabs) main,
+body:has(.tab-buttons) .main-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+/* Page nav pills staggered entrance */
+nav[aria-label="Pages"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  animation: m3MenuSpring var(--md-dur-med) var(--md-spring-spatial) both;
+}
+
+nav[aria-label="Pages"] .back,
+.main-container > .back {
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  padding: 8px 18px !important;
+  margin: 0 4px 8px 0 !important;
+}
+
+/* tools.html headings & descriptions */
+body:has(.tabs) h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.55rem) !important;
+  text-transform: none !important;
+  letter-spacing: -0.035em !important;
+  margin: 10px 0 6px !important;
+  animation: m3HeroEnter var(--md-dur-long) var(--md-spring-spatial) 45ms both;
+}
+
+body:has(.tabs) .sub {
+  font-size: 0.98rem !important;
+  margin: 0 0 20px !important;
+  animation: m3HeroEnter var(--md-dur-med) var(--md-ease-emphasized) 90ms both;
+}
+
+.pane h2,
+body:has(.tab-buttons) h2 {
+  font-family: var(--md-font-display) !important;
+  font-size: clamp(1.35rem, 3vw, 1.75rem) !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.025em !important;
+  color: var(--md-primary) !important;
+  margin: 0 0 8px !important;
+}
+
+.pane h2 {
+  margin-bottom: 6px !important;
+}
+
+.pane .desc {
+  font-size: 0.95rem !important;
+  color: var(--md-on-surface-variant) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 18px !important;
+}
+
+body:has(.tab-buttons) h3 {
+  font-family: var(--md-font-display) !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.015em !important;
+  color: var(--md-on-surface) !important;
+}
+
+body:has(.tab-buttons) h4 {
+  font-family: var(--md-font-display) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: var(--md-primary) !important;
+}
+
+/* tools.html segmented calculator tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  padding: 6px !important;
+  margin: 4px 0 20px !important;
   background: var(--md-surface-container) !important;
   border: 1px solid var(--md-outline-variant) !important;
+  border-radius: var(--md-shape-lg) !important;
+  box-shadow: none !important;
+  animation: m3HeroEnter var(--md-dur-med) var(--md-spring-spatial) 120ms both;
+}
+
+.tab {
+  font-family: var(--md-font-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  padding: 9px 16px !important;
+  border: 0 !important;
   border-radius: var(--md-shape-full) !important;
+  background: transparent !important;
+  color: var(--md-on-surface-variant) !important;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--md-dur-fast) var(--md-spring-effects),
+    color var(--md-dur-fast) var(--md-spring-effects),
+    border-radius var(--md-dur-fast) var(--md-spring-fast),
+    box-shadow var(--md-dur-fast) var(--md-spring-effects),
+    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+}
+
+@media (hover: hover) {
+  .tab:not([aria-selected="true"]):hover {
+    background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    color: var(--md-on-surface) !important;
+    transform: translateY(-1px);
+  }
+}
+
+.tab:active {
+  border-radius: var(--md-shape-sm) !important;
+  transform: scale(0.955) !important;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent) !important;
+  animation: m3PopIn var(--md-dur-med) var(--md-spring-spatial);
+}
+
+/* tools.html pane entrance & card controls */
+.pane {
+  animation: m3TabEnter var(--md-dur-med) var(--md-spring-spatial) both !important;
+}
+
+.pane .card {
+  padding: 24px !important;
+}
+
+.pane .f label {
+  font-family: var(--md-font-body) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--md-on-surface-variant) !important;
+  margin-bottom: 6px !important;
+}
+
+.pane input[type="text"],
+.pane select {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  padding: 12px 14px !important;
+}
+
+.pane input.sg {
+  padding-right: 48px !important;
+}
+
+.pm {
+  width: 34px !important;
+  height: 34px !important;
+  border: 0 !important;
+  border-radius: var(--md-shape-sm) !important;
+  background: var(--md-surface-container-high) !important;
+  color: var(--md-primary) !important;
+  font-family: var(--md-font-mono) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  overflow: hidden;
+  transition:
+    background-color var(--md-dur-fast) var(--md-spring-effects),
+    color var(--md-dur-fast) var(--md-spring-effects),
+    border-radius var(--md-dur-fast) var(--md-spring-fast),
+    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+}
+
+@media (hover: hover) {
+  .pm:hover {
+    background: var(--md-primary-container) !important;
+    color: var(--md-on-primary-container) !important;
+    transform: translateY(-50%) scale(1.06) !important;
+  }
+}
+
+.pm:active {
+  border-radius: var(--md-shape-full) !important;
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  transform: translateY(-50%) scale(0.92) !important;
+}
+
+/* tools.html result panel overrides */
+.pane .res {
+  padding: 18px 20px !important;
+  margin-top: 18px !important;
+}
+
+.pane .res .main {
+  font-family: var(--md-font-mono) !important;
+  font-size: clamp(1.35rem, 3vw, 1.85rem) !important;
+  font-weight: 600 !important;
+  color: var(--md-on-primary-container) !important;
+  margin-top: 2px;
+}
+
+.pane .res .main.m3-val-pop {
+  animation: m3ValuePop var(--md-dur-med) var(--md-spring-spatial);
+}
+
+.pane .res .empty {
+  color: color-mix(in srgb, var(--md-on-primary-container) 55%, transparent) !important;
+  font-family: var(--md-font-mono) !important;
+  font-size: 1.4rem !important;
+}
+
+.pane .res .rows {
+  margin-top: 12px !important;
+  gap: 6px !important;
+}
+
+.pane .res .row {
+  display: flex !important;
+  grid-template-columns: none !important;
+  border-top: 1px solid color-mix(in srgb, var(--md-on-primary-container) 16%, transparent) !important;
+  padding-top: 8px !important;
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.88rem !important;
+}
+
+.pane .res .row span:first-child {
+  color: color-mix(in srgb, var(--md-on-primary-container) 78%, transparent) !important;
+}
+
+.pane .res .row span:last-child {
+  color: var(--md-on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+.pane .btn {
+  font-size: 0.88rem !important;
+  text-transform: none !important;
+  letter-spacing: -0.005em !important;
+  padding: 10px 22px !important;
+}
+
+.pane .err {
+  font-size: 0.86rem !important;
+}
+
+.pane .note,
+body:has(.tabs) .foot {
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+}
+
+/* more.html segmented tab bar */
+.tab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: var(--md-shape-lg) !important;
   padding: 6px !important;
+  margin: 8px 0 18px !important;
+  animation: m3HeroEnter var(--md-dur-med) var(--md-spring-spatial) 90ms both;
 }
 
 .tab-button {
+  font-family: var(--md-font-body) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  padding: 9px 18px !important;
+  border: 0 !important;
   color: var(--md-on-surface-variant) !important;
   background: transparent !important;
+}
+
+@media (hover: hover) {
+  .tab-button:not(.active):hover {
+    background: color-mix(in srgb, var(--md-primary) 10%, transparent) !important;
+    color: var(--md-on-surface) !important;
+    transform: translateY(-1px);
+  }
+}
+
+.tab-button:active {
+  border-radius: var(--md-shape-sm) !important;
+  transform: scale(0.955) !important;
 }
 
 .tab-button.active {
   background: var(--md-primary-container) !important;
   color: var(--md-on-primary-container) !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--md-primary) 38%, transparent);
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent) !important;
+  animation: m3PopIn var(--md-dur-med) var(--md-spring-spatial);
+}
+
+.tab-content.glass {
+  padding: 24px !important;
+  animation: m3CardEnter var(--md-dur-long) var(--md-spring-spatial) 140ms both !important;
+}
+
+.tab-content .glass {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: var(--md-shape-md) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 .tab-pane.active {
   animation: m3TabEnter var(--md-dur-med) var(--md-spring-spatial) both !important;
 }
 
-table {
-  background: var(--md-surface-container-low) !important;
+/* more.html tables (Acuity, Rx Terms, Symbols, Driving Licence, WHO) */
+table,
+table.glass,
+.dlvs-table {
+  background: var(--md-surface-container-lowest) !important;
   border: 1px solid var(--md-outline-variant) !important;
-  border-radius: var(--md-shape-lg) !important;
+  border-radius: var(--md-shape-md) !important;
+  overflow: hidden;
+  font-size: 0.92rem !important;
+  box-shadow: none !important;
 }
 
-th {
+th,
+table.glass th,
+.dlvs-table thead th {
+  color: var(--md-on-primary-container) !important;
+  background: var(--md-primary-container) !important;
+  border-color: color-mix(in srgb, var(--md-primary) 18%, transparent) !important;
+  font-family: var(--md-font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+td,
+table.glass td,
+.dlvs-table td {
   color: var(--md-on-surface) !important;
-  background: var(--md-surface-container) !important;
-  border-bottom: 1px solid var(--md-outline-variant) !important;
+  border-color: color-mix(in srgb, var(--md-outline-variant) 65%, transparent) !important;
+  font-variant-numeric: tabular-nums;
 }
 
-td {
-  color: var(--md-on-surface-variant) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent) !important;
+table.glass tbody tr:nth-child(even) {
+  background: var(--md-surface-container-low) !important;
+}
+
+table.glass tbody tr {
+  transition: background-color var(--md-dur-fast) var(--md-spring-effects);
+}
+
+@media (hover: hover) {
+  table.glass tbody tr:hover {
+    background: color-mix(in srgb, var(--md-primary-container) 34%, transparent) !important;
+  }
+}
+
+table.glass td b,
+.dlvs-table .code {
+  color: var(--md-primary) !important;
+  font-family: var(--md-font-mono) !important;
+  font-weight: 600 !important;
+}
+
+.dlvs-table .group {
+  background: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+}
+
+.dlvs-table tr.section-top td {
+  border-top: 3px solid var(--md-outline-variant) !important;
+}
+
+.copy-symbol {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--md-shape-xs);
+  transition:
+    background-color var(--md-dur-fast) var(--md-spring-effects),
+    transform var(--md-dur-fast) var(--md-spring-fast) !important;
+}
+
+.copy-symbol:active {
+  transform: scale(0.92);
+}
+
+/* more.html soft accordions */
+body:has(.tab-buttons) details {
+  background: var(--md-surface-container-lowest) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: var(--md-shape-md) !important;
+  transition:
+    border-color var(--md-dur-fast) var(--md-spring-effects),
+    box-shadow var(--md-dur-fast) var(--md-spring-effects);
+}
+
+body:has(.tab-buttons) details[open] {
+  border-color: color-mix(in srgb, var(--md-primary) 42%, var(--md-outline-variant)) !important;
+}
+
+body:has(.tab-buttons) summary {
+  font-family: var(--md-font-display) !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--md-on-surface) !important;
+}
+
+/* Subtle secondary page links */
+body:has(.tab-buttons) a:not(.back):not(.menu-item) {
+  color: var(--md-primary) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--md-primary) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+body:has(.tab-buttons) a:not(.back):not(.menu-item):hover {
+  text-decoration-color: var(--md-primary);
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    border-radius: var(--md-shape-full) !important;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-content.glass,
+  .pane .card {
+    padding: 18px 16px !important;
+  }
+  body:has(.tabs) main,
+  body:has(.tab-buttons) .main-container {
+    padding: 20px 14px 48px !important;
+  }
 }
 
 /* Subtle secondary page header spacing */

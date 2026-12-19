@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0284C7">
+    <meta name="theme-color" content="#1B5EBD">
     <title>Optometry Tools & Resources</title>
     <link rel="icon" type="image/x-icon" href="https://akhtar.co.za/fav/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="https://akhtar.co.za/fav/favicon-32x32.png">
@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Share+Tech+Mono&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     
   <style>
 /* ---------- Theme (shared with the converter page) ---------- */
@@ -104,6 +105,8 @@ ul,ol{margin-top:0}
 <link rel="stylesheet" href="/m3-expressive.css">
 </head>
 <body>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+<div class="grid-bg" aria-hidden="true"></div>
 
  <!--   <button class="hamburger-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu">☰</button>
     <div class="hamburger-menu" id="hamburgerMenu">
@@ -146,10 +149,14 @@ ul,ol{margin-top:0}
     </div> -->
 
     <div class="main-container">
-          <a class="back" href="tools.html"><span aria-hidden="true">&larr;</span> More Tools</a>
-        <a class="back" href="index.html">Spectacle ⇄ Contact Lens Calculator</a>
-         <a class="back" href="codes.html">Optometry Tarrif Codes</a>
-               <a class="back" href="therapeutics.html">Therapeutics</a>
+        <nav aria-label="Pages">
+            <a class="back" href="tools.html"><span aria-hidden="true">&larr;</span> More Tools</a>
+            <a class="back" href="index.html">Spectacle ⇄ Contact Lens Calculator</a>
+            <a class="back" href="codes.html">Optometry Tariff Codes</a>
+            <a class="back" href="therapeutics.html">Therapeutics</a>
+        </nav>
+        <h1 style="font-size: clamp(1.85rem, 4.5vw, 2.55rem); margin: 10px 0 6px;">Optometry Reference</h1>
+        <p class="sub" style="margin: 0 0 18px;">Driving criteria, visual acuity charts, Rx abbreviations, WHO codes, and HPCSA rules.</p>
       
        
         <div class="tab-buttons">
@@ -572,6 +579,7 @@ ul,ol{margin-top:0}
         document.addEventListener('click', (e) => {
             const menu = document.getElementById('hamburgerMenu');
             const btn = document.getElementById('menuBtn');
+            if (!menu || !btn) return;
             if (!menu.contains(e.target) && !btn.contains(e.target)) {
                 menu.classList.remove('active');
                 btn.classList.remove('active');
@@ -601,6 +609,30 @@ ul,ol{margin-top:0}
                 });
             });
         });
+    </script>
+    <script>
+    (function(){
+      var root=document.documentElement, btn=document.getElementById("themeToggle");
+      if(!btn) return;
+      var icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+      function isDark(){ var t=root.getAttribute("data-theme"); return t ? t==="dark" : mq.matches; }
+      function paint(){
+        var d=isDark();
+        icon.className = d ? "fas fa-sun" : "fas fa-moon";
+        btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+        btn.title = btn.getAttribute("aria-label");
+        var m=document.querySelector('meta[name="theme-color"]');
+        if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
+      }
+      btn.addEventListener("click", function(){
+        var next = isDark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try{ localStorage.setItem("ite_theme", next); }catch(e){}
+        paint();
+      });
+      if(mq.addEventListener) mq.addEventListener("change", paint);
+      paint();
+    })();
     </script>
     <script src="/load.js"></script>
 <script src="/m3-expressive.js" defer></script>

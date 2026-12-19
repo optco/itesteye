@@ -2,7 +2,7 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
 
-  var RIPPLE_SEL = '.switch, .btn, .back, .stp button, .tab-button, #themeToggle, .tb-loc';
+  var RIPPLE_SEL = '.switch, .btn, .back, .stp button, .tab, .pm, .tab-button, .copy-symbol, #themeToggle, .tb-loc';
 
   function spawnRipple(el, ev) {
     var rect = el.getBoundingClientRect();
@@ -64,7 +64,7 @@
       });
     }
 
-    // Spring pop on Rx readout updates
+    // Spring pop on Rx readout updates (index.html)
     document.querySelectorAll('.eye .out').forEach(function (outEl) {
       var last = outEl.textContent;
       var obs = new MutationObserver(function () {
@@ -74,6 +74,22 @@
         pulseClass(outEl, 'm3-val-pop');
       });
       obs.observe(outEl, { childList: true, characterData: true, subtree: true });
+    });
+
+    // Spring pop on calculated results in tools.html
+    document.querySelectorAll('.pane .res').forEach(function (resEl) {
+      var lastMain = '';
+      var obs = new MutationObserver(function () {
+        var mainEl = resEl.querySelector('.main');
+        var next = mainEl ? mainEl.textContent : '';
+        if (!next || next === lastMain) {
+          lastMain = next;
+          return;
+        }
+        lastMain = next;
+        pulseClass(mainEl, 'm3-val-pop');
+      });
+      obs.observe(resEl, { childList: true, subtree: true });
     });
   });
 })();
