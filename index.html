@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/x-icon" href="https://akhtar.co.za/favicons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="https://akhtar.co.za/fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://akhtar.co.za/fav/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://akhtar.co.za/fav/apple-touch-icon.png">
+<link rel="manifest" href="https://akhtar.co.za/fav/site.webmanifest">
+<!-- Primary SEO -->
+<title>Spectacle to Contact Lens Converter | Vertex Distance Calculator – iTestEye</title>
+<meta name="description" content="Free spectacle to contact lens power converter with vertex distance compensation. Convert sphere, cylinder and axis for glasses and contact lens prescriptions (and back) in seconds. By Akhtar, iTestEye.">
+<meta name="keywords" content="spectacle to contact lens converter, vertex distance calculator, contact lens power calculator, glasses to contact lens prescription, optometry calculator, contact lens Rx converter, sphere cylinder axis converter, toric contact lens calculator, optometrist tools, iTestEye">
+<meta name="author" content="Akhtar">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2b6cff">
+<link rel="canonical" href="https://itesteye.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iTestEye">
+<meta property="og:title" content="Spectacle ⇄ Contact Lens Converter – Vertex Distance Calculator">
+<meta property="og:description" content="Convert glasses prescriptions to contact lens powers and back, with vertex distance compensation. Free optometry tool by Akhtar.">
+<meta property="og:url" content="https://itesteye.com/">
+<meta property="og:locale" content="en_ZA">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Spectacle ⇄ Contact Lens Converter – iTestEye">
+<meta name="twitter:description" content="Free vertex distance calculator: convert spectacle Rx to contact lens Rx and back.">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Spectacle to Contact Lens Converter",
+  "alternateName": "Vertex Distance Calculator",
+  "url": "https://itesteye.com/",
+  "description": "Free online tool that converts spectacle prescriptions to contact lens prescriptions (and back) using vertex distance compensation, for sphere, cylinder and axis.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "creator": { "@type": "Person", "name": "Akhtar" },
+  "publisher": { "@type": "Organization", "name": "iTestEye", "url": "https://itesteye.com/" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* =====================================================================
+   HIGH-TECH COOL-GLASS THEME (ported from weather theme)
+   ===================================================================== */
+:root {
+  --bg-base: #F8FAFC;
+  --blob-opacity: 1;
+  --d1: #BAE6FD;
+  --d2: #7DD3FC;
+  --disc1: min(1000px, 150vw);
+  --disc2: min(620px, 95vw);
+  --d2-left: 75%;
+
+  --ink: #0b1b33;
+  --muted: #5b6b84;
+  --accent: #2b6cff;
+  --accent-2: #19b5e6;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.78);
+  --input-bg: rgba(255, 255, 255, 0.76);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
+  --danger: #d32f2f;
+  --grid-dot: rgba(20, 60, 140, 0.15);
+  --dot-off: rgba(91, 107, 132, 0.38);
+  --dot-on: #1e8e4e;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-base: #0e151b;
+    --blob-opacity: 0.35;
+    --ink: #e6eefc;
+    --muted: #9fb0cc;
+    --glass: rgba(18, 28, 48, 0.58);
+    --glass-edge: rgba(120, 160, 255, 0.20);
+    --input-bg: rgba(12, 20, 38, 0.70);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+    --danger: #f87171;
+    --grid-dot: rgba(120, 160, 255, 0.16);
+    --dot-off: rgba(159, 176, 204, 0.35);
+    --dot-on: #34d27b;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg-base) !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent !important;
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font-family: inherit; }
+
+/* Blurred ambient half-discs */
+html::before, body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+body::before {
+  width: var(--disc1); height: var(--disc1);
+  top: calc(var(--disc1) / -2);
+  left: 50%; margin-left: calc(var(--disc1) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, var(--d1) 30%, transparent 70%);
+  opacity: calc(0.95 * var(--blob-opacity));
+}
+body::after {
+  width: var(--disc2); height: var(--disc2);
+  top: calc(var(--disc2) / -2);
+  left: var(--d2-left); margin-left: calc(var(--disc2) / -2);
+  background: radial-gradient(circle, var(--d2) 0%, var(--d2) 30%, transparent 70%);
+  opacity: calc(0.85 * var(--blob-opacity));
+}
+html::before {
+  width: min(1500px, 200vw); height: min(1500px, 200vw);
+  top: calc(min(1500px, 200vw) / -2);
+  left: 50%; margin-left: calc(min(1500px, 200vw) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, transparent 65%);
+  opacity: calc(0.3 * var(--blob-opacity));
+}
+
+/* Faint instrument-grid behind everything */
+.grid-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 70%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 70%);
+}
+
+@media print {
+  html::before, body::before, body::after, .grid-bg { display: none !important; }
+  html { background: #fff !important; }
+}
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  animation: viewIn 0.28s ease both;
+}
+
+h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #0b1b33 0%, rgba(11, 27, 51, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) h1 {
+    background: linear-gradient(180deg, #ffffff 0%, rgba(230, 238, 252, 0.62) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.sub { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+
+.card, .timebar {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.card { padding: 22px 24px; margin-bottom: 14px; }
+.eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; }
+
+/* Direction & vertex distance */
+.mode { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mode small {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  margin-bottom: 2px;
+}
+.mode b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.vd {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  color: var(--muted); margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid rgba(43, 108, 255, 0.12);
+}
+.vd input { width: 88px; padding: 9px 12px; font-size: 1.1rem; }
+
+/* Eye cards, labels, inputs */
+.eye h2 {
+  font-size: 1.05rem; font-weight: 700; margin: 0 0 14px;
+  color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase;
+}
+label {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  margin-bottom: 5px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+input {
+  width: 100%; padding: 12px 10px;
+  border: 1px solid var(--glass-edge); border-radius: 14px;
+  background: var(--input-bg); color: var(--ink);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input::placeholder { color: var(--muted); opacity: 0.55; font-weight: 400; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Dark "Instrument" Results Panel & Messages */
+.res {
+  margin-top: 16px; position: relative; overflow: hidden;
+  border-radius: 20px; padding: 16px 20px; color: #eaf3ff;
+  border: 1px solid rgba(130, 195, 255, 0.38);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.38), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+  box-shadow: 0 20px 38px -20px rgba(20, 70, 200, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.res small {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color: rgba(234, 243, 255, 0.78); font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+}
+.res strong {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.65rem; font-weight: 400; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: #ffffff;
+}
+.note { color: var(--muted); font-size: 0.85rem; line-height: 1.55; margin: 4px 0 0; }
+.err { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 1.25em; margin-top: 8px; }
+.cls { color: var(--muted); font-size: 0.82rem; font-weight: 500; min-height: 1.25em; margin-top: 8px; }
+
+/* Buttons */
+.switch, .btn, .back {
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em;
+  cursor: pointer; border-radius: 999px; white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.switch {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 10px 20px;
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
+}
+.btn {
+  padding: 10px 22px; border: 1px solid var(--glass-edge); background: var(--glass);
+  color: var(--ink); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.btn.primary {
+  border: 0; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px -10px rgba(43, 108, 255, 0.75);
+}
+.back {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 8px 0;
+  padding: 7px 16px; border: 1px solid var(--glass-edge); background: var(--glass);
+  color: var(--muted); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  text-decoration: none; font-size: 0.82rem;
+}
+.switch:active, .btn.primary:active {
+  background: linear-gradient(135deg, #1f5ae6, #1296c9); transform: scale(0.97);
+}
+.btn:not(.primary):active, .back:active {
+  background: rgba(43, 108, 255, 0.14); color: var(--ink); transform: scale(0.97);
+}
+@media (hover: hover) {
+  .switch:hover, .btn.primary:hover { background: linear-gradient(135deg, #1f5ae6, #1296c9); }
+  .btn:not(.primary):hover, .back:hover {
+    background: rgba(43, 108, 255, 0.10); border-color: rgba(43, 108, 255, 0.35); color: var(--ink);
+  }
+}
+
+/* ± Steppers */
+.stp { display: flex; gap: 6px; margin-top: 6px; }
+.stp button {
+  flex: 1; padding: 5px 0; border: 1px solid var(--glass-edge); background: var(--glass);
+  color: var(--accent); border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.vd .stp { margin-top: 0; }
+.vd .stp button { flex: none; width: 42px; padding: 8px 0; }
+.stp .dn:active { background: #d32f2f; border-color: #d32f2f; color: #fff; }
+.stp .up:active { background: #1e8e4e; border-color: #1e8e4e; color: #fff; }
+@media (hover: hover) {
+  .stp .dn:hover { background: #d32f2f; border-color: #d32f2f; color: #fff; }
+  .stp .up:hover { background: #1e8e4e; border-color: #1e8e4e; color: #fff; }
+}
+
+/* Focus */
+.switch:focus-visible, .btn:focus-visible, .back:focus-visible, .stp button:focus-visible {
+  outline: 3px solid rgba(43, 108, 255, 0.45); outline-offset: 2px;
+}
+input:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(43, 108, 255, 0.18);
+}
+
+/* Time strip */
+.timebar {
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  padding: 8px 16px 6px; margin: 0 0 14px;
+  position: relative; overflow: hidden;
+}
+.tb-top {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 0 14px; min-height: 22px;
+}
+.tb-l { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 2px 14px; min-width: 0; }
+.tb-r { display: flex; justify-content: flex-end; min-width: 0; }
+.timebar::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%);
+  background: linear-gradient(90deg, rgba(43, 108, 255, 0.14), rgba(25, 181, 230, 0.22));
+  transition: width 0.8s ease; pointer-events: none;
+}
+.timebar > * { position: relative; }
+.timebar .tb-date {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.timebar .tb-clock {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.05rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.timebar .tb-off {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+}
+.timebar .tb-off strong {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.98rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.timebar.done .tb-off, .timebar.done .tb-off strong { color: var(--muted); }
+
+/* NEW: small percentage indicator next to the countdown */
+.timebar .tb-pct {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); opacity: 0.85;
+  margin-left: 2px; white-space: nowrap;
+}
+.timebar.done .tb-pct { color: var(--muted); opacity: 0.85; }
+
+/* Prayer dial (under the clock) */
+.tb-prayers {
+  position: relative; width: 100%; height: 38px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.tb-prayers[hidden] { display: block; visibility: hidden; }  /* keeps the space reserved while loading */
+.tb-prayers::before {            /* "now" marker */
+  content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px;
+  background: var(--accent); transform: translateX(-0.5px);
+}
+.tb-loc {
+  border: 0; background: none; padding: 0; cursor: pointer; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); opacity: 0.85; white-space: nowrap;
+}
+.tb-loc[hidden] { display: none; }
+.tb-loc:hover { opacity: 1; color: var(--ink); }
+.tb-loc .loc-ic { font-size: 0.75rem; letter-spacing: 0; }
+.tb-loc .loc-tx { overflow: hidden; text-overflow: ellipsis; }
+.hd {
+  position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%; background: var(--dot-off);
+}
+.pr { position: absolute; top: 0; bottom: 0; width: 90px; margin-left: -45px; text-align: center; }
+.pr i {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: var(--dot-off); transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.pr b, .pr em {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  line-height: 1; font-style: normal; white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+.pr b  { right: calc(50% + 6px); text-align: right; }
+.pr em { left:  calc(50% + 6px); text-align: left; }
+
+
+.pr.next b { color: var(--ink); }
+.pr.next em { color: var(--muted); }
+.pr.next i { background: var(--accent); }
+.pr.cur b { color: var(--dot-on); font-size: 0.68rem; }
+.pr.cur em { color: var(--ink); }
+.pr.cur i { background: var(--dot-on); box-shadow: 0 0 0 3px rgba(30, 142, 78, 0.20), 0 0 8px rgba(30, 142, 78, 0.55); }
+.pr.past b, .pr.past em { color: var(--muted); }
+.pr.past i { background: var(--dot-off); }
+
+@media (max-width: 640px) {
+  .eyes { grid-template-columns: 1fr; }
+  .card { padding: 18px 16px; }
+  input { padding: 10px 8px; font-size: 1.05rem; }
+  .res strong { font-size: 1.4rem; }
+  .timebar { padding: 7px 12px 5px; }
+  .tb-top { gap: 0 8px; }
+  .tb-l { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .tb-date, .timebar .tb-off { font-size: 0.66rem; }
+  .timebar .tb-off strong { font-size: 0.85rem; }
+  .timebar .tb-pct { font-size: 0.62rem; }
+  .tb-loc .loc-tx { display: none; }   /* icon only on phones; tap to update location */
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+  .timebar-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; 
+} 
+
+/* ---------- Manual theme toggle ---------- */
+:root[data-theme="dark"] {
+  --bg-base: #0e151b;
+  --blob-opacity: 0.35;
+  --ink: #e6eefc;
+  --muted: #9fb0cc;
+  --glass: rgba(18, 28, 48, 0.58);
+  --glass-edge: rgba(120, 160, 255, 0.20);
+  --input-bg: rgba(12, 20, 38, 0.70);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  --danger: #f87171;
+  --grid-dot: rgba(120, 160, 255, 0.16);
+  --dot-off: rgba(159, 176, 204, 0.35);
+  --dot-on: #34d27b;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] h1 {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(230, 238, 252, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#themeToggle {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  z-index: 1000;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--accent);
+  font-size: 1.05rem; cursor: pointer;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+#themeToggle:active { transform: scale(0.93); }
+#themeToggle:focus-visible { outline: 3px solid rgba(43, 108, 255, 0.45); outline-offset: 2px; }
+@media (hover: hover) { #themeToggle:hover { background: rgba(43, 108, 255, 0.12); } }
+@media print { #themeToggle { display: none !important; } }
+
+/* date + next holiday row, countdown below */
+.tb-l { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 1px; min-width: 0; }
+.tb-dl { display: flex; align-items: baseline; gap: 10px; min-width: 0; max-width: 100%; }
+.tb-dl .tb-date { white-space: nowrap; }
+.tb-hol {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--muted); opacity: 0.85;
+}
+.tb-hol:empty { display: none; }
+@media (max-width: 640px) { .tb-dl { gap: 6px; } .tb-hol { font-size: 0.6rem; } }
+
+/* tb-layout2: date + countdown on row 1, holiday on row 2, smaller type */
+.tb-l { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 1px 12px; min-width: 0; }
+.tb-dl { display: contents; }
+.tb-dl .tb-date { grid-column: 1; grid-row: 1; }
+.timebar .tb-off { grid-column: 2; grid-row: 1; }
+.tb-hol { grid-column: 1 / -1; grid-row: 2; width: 0; min-width: 100%; }
+.timebar .tb-date { font-size: 0.68rem; }
+.timebar .tb-clock { font-size: 0.92rem; }
+.timebar .tb-off { font-size: 0.68rem; gap: 6px; }
+.timebar .tb-off { white-space: nowrap; }
+.timebar .tb-off svg { width: 11px; height: 11px; }
+.timebar .tb-off strong { font-size: 0.85rem; }
+.timebar .tb-off .tb-pct { font-size: 0.6rem; }
+.tb-hol { font-size: 0.62rem; }
+.tb-loc { font-size: 0.54rem; }
+.pr b { font-size: 0.46rem; }
+.pr em { font-size: 0.44rem; }
+.pr.cur b { font-size: 0.6rem; }
+@media (max-width: 640px) {
+  .tb-top { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .tb-l { gap: 1px 8px; }
+  .timebar .tb-date, .timebar .tb-off { font-size: 0.6rem; }
+  .timebar .tb-clock { font-size: 0.85rem; }
+  .timebar .tb-off strong { font-size: 0.76rem; }
+  .timebar .tb-off .tb-pct { font-size: 0.55rem; }
+  .tb-hol { font-size: 0.56rem; }
+}
+
+/* tb-layout3: holiday name + days on two lines; city with prayer method below it */
+.tb-hol .h-n, .tb-hol .h-d { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-hol .h-d { opacity: 0.8; }
+.tb-loc { flex-direction: column; align-items: flex-end; gap: 1px; font-size: 0.6rem; text-align: right; }
+.tb-loc .loc-row { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.tb-loc .loc-m { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 0.44rem; letter-spacing: 0.06em; opacity: 0.75; }
+@media (max-width: 640px) {
+  .tb-loc .loc-tx { display: inline; }
+  .tb-loc .loc-m { max-width: 90px; }
+  .tb-top { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+  .tb-l { grid-column: 1; grid-row: 1 / span 2; }
+  .tb-top .tb-clock { grid-column: 2; grid-row: 1; justify-self: end; }
+  .tb-top .tb-r { grid-column: 2; grid-row: 2; }
+}
+
+/* tb-layout4: countdown centred above the clock, compact bar */
+.timebar { padding: 4px 14px 3px; gap: 2px; margin-bottom: 10px; }
+.tb-l, .tb-dl, .tb-top .timebar-link { display: contents; }
+.tb-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 10px; min-height: 0; align-items: center; }
+.tb-top .tb-date { grid-column: 1; grid-row: 1; }
+.tb-top .tb-hol { grid-column: 1; grid-row: 2; width: auto; min-width: 0; }
+.tb-top .tb-off { grid-column: 2; grid-row: 1; justify-self: center; }
+.tb-top .tb-clock { grid-column: 2; grid-row: 2; justify-self: center; }
+.tb-top .tb-r { grid-column: 3; grid-row: 1 / span 2; justify-self: end; align-self: center; }
+.timebar .tb-date, .timebar .tb-off, .tb-hol { line-height: 1.2; }
+.timebar .tb-clock { font-size: 0.8rem; line-height: 1.1; }
+.timebar .tb-date { font-size: 0.62rem; }
+.timebar .tb-off { font-size: 0.58rem; gap: 5px; }
+.timebar .tb-off svg { width: 10px; height: 10px; }
+.timebar .tb-off strong { font-size: 0.76rem; }
+.timebar .tb-off .tb-pct { font-size: 0.52rem; }
+.tb-hol { font-size: 0.56rem; }
+.tb-loc { font-size: 0.54rem; }
+.tb-loc .loc-m { font-size: 0.4rem; }
+.pr b { font-size: 0.38rem; }
+.pr em { font-size: 0.36rem; }
+.pr.cur b { font-size: 0.48rem; }
+.tb-prayers { height: 38px; }
+@media (max-width: 640px) {
+  /* give the dial room for readable text */
+  .tb-prayers { height: 40px; }
+
+  /* shrink the label box so wider text doesn't collide as much */
+  .pr { width: 76px; margin-left: -38px; }
+
+  /* readable sizes with a hard px floor via clamp */
+  .pr b    { font-size: clamp(9px, 2.6vw, 11px); }
+  .pr em   { font-size: clamp(8.5px, 2.4vw, 10px); }
+  .pr.cur b{ font-size: clamp(10px, 2.8vw, 12px); }
+}
+
+@media (max-width: 380px) { .tb-loc .loc-ic { display: none; } }
+
+/* desktop prayer dial: readable text (phones keep their own sizes above) */
+@media (min-width: 641px) {
+  .tb-prayers { height: 46px; }
+  .pr b      { font-size: 12px; }
+  .pr em     { font-size: 11px; }
+  .pr.cur b  { font-size: 13px; }
+}
+
+/* small version label, top left */
+#siteVersion {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  z-index: 900;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media print { #siteVersion { display: none !important; } }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div id="siteVersion" aria-hidden="true">iTestEye v4.0</div>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+
+<div class="grid-bg" aria-hidden="true"></div>
+<main><a href="https://gbps.me/" target="_blank" rel="noopener noreferrer" class="timebar-link" title="Open Weather">
+  <div class="timebar" id="timebar" aria-live="off">
+    <div class="tb-top">
+      <div class="tb-l">
+        <div class="tb-dl"><div class="tb-date" id="tbDate"></div><span class="tb-hol" id="tbHol"></span></div>
+        <div class="tb-off"><span id="tbLabel"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> <strong id="tbLeft">--</strong> <span class="tb-pct" id="tbPct"></span></div>
+      </div></a>
+      <div class="tb-clock" id="tbClock"></div>
+      <div class="tb-r"><button class="tb-loc" id="tbLoc" type="button" title="Tap to update location" hidden></button></div>
+    </div>
+    <div class="tb-prayers" id="tbPrayers" hidden></div>
+  </div>
+
+<div id="tool-header">
+    <a class="back" href="tools.html"><span aria-hidden="true">&larr;</span> More Tools</a>
+    <a class="back" href="more.html"> Information</a>
+    <a class="back" href="letter.html">Letter Maker</a>
+    <a class="back" href="codes.html">Tariff Codes</a>
+    <h1>Spectacle ⇄ Contact Lens Calculator</h1>
+</div>
+
+<!-- <script>
+window.addEventListener('load', () => {
+    const header = document.getElementById('tool-header');
+    if (header) {
+        header.scrollIntoView();
+    }
+});
+</script> -->
+<p class="sub">Vertex-distance compensated, power rounded to 0.25 D, axis rounded to the nearest 10°.</p>
+
+<div class="card">
+  <div class="mode">
+    <div><small>Direction</small><b id="modeLabel">Spectacle → Contact lens</b></div>
+    <button class="switch" id="swap" type="button">⇄ Switch direction</button>
+  </div>
+  <div class="vd"><label for="vd" style="margin:0">Vertex distance (mm)</label><input id="vd" type="text" value="12" min="0" max="20" step="1" inputmode="decimal"><div class="stp"><button type="button" class="dn" aria-label="Decrease vertex distance">−</button><button type="button" class="up" aria-label="Increase vertex distance">+</button></div></div>
+</div>
+
+<div class="eyes">
+  <div class="card eye" data-eye="od">
+    <h2>Right eye (OD)</h2>
+    <div class="row">
+      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-5.00"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
+      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-1.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
+      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="85" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+    </div>
+    <div class="err"></div>
+    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
+    <div class="cls"></div>
+  </div>
+  <div class="card eye" data-eye="os">
+    <h2>Left eye (OS)</h2>
+    <div class="row">
+      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-4.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
+      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-0.75"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
+      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="95" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+    </div>
+    <div class="err"></div>
+    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
+    <div class="cls"></div>
+  </div>
+</div>
+<div class="toolbar">
+  <button class="btn primary" id="copyAll" type="button">Copy results</button>
+  <button class="btn" id="reset" type="button">Reset</button>
+</div>
+<p class="note">Method: each principal meridian is converted with F′ = F ÷ (1 − d·F) (spectacle → CL) or F = F′ ÷ (1 + d·F′) (CL → spectacle), then the cylinder is the difference between meridians. Always verify against clinical judgement and the lens manufacturer’s available parameters.</p>
+</main>
+
+<script>
+(function(){
+  var toCL = true;
+  var q = function(s,r){return (r||document).querySelector(s)};
+  var r25 = function(x){var v = Math.sign(x)*Math.round(Math.abs(x)*4)/4; return v===0?0:v};
+  var fmt = function(x){return (x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(2)};
+  function rAxis(a){var v=Math.round(a/10)*10; if(v<=0||v>180) v=180; return v}
+  function conv(F,d){return toCL ? F/(1-d*F) : F/(1+d*F)}
+
+  function describe(s,c){
+    var m1=s, m2=s+c;
+    if(m1===0&&m2===0) return "Plano";
+    if(c===0) return m1<0 ? "Myopia" : "Hyperopia";
+    if(m1===0||m2===0) return "Simple "+((m1||m2)<0?"myopic":"hyperopic")+" astigmatism";
+    if(m1<0&&m2<0) return "Compound myopic astigmatism";
+    if(m1>0&&m2>0) return "Compound hyperopic astigmatism";
+    return "Mixed astigmatism";
+  }
+
+  function calc(card){
+    var N=function(x){return x.replace(/\u2212/g,"-").replace(/,/g,".").replace(/\s/g,"")};
+    var s=N(q(".sph",card).value), c=N(q(".cyl",card).value), a=N(q(".ax",card).value);
+    var out=q(".out",card), err=q(".err",card), cl=q(".cls",card);
+    err.textContent=""; cl.textContent="";
+    if(s===""&&c===""){out.textContent="—";return}
+    var sph=Number(s||"0"), cyl=Number(c||"0"), d=(Number(N(q("#vd").value))||0)/1000;
+    if(isNaN(sph)||isNaN(cyl)){out.textContent="—";return}
+
+    var m1=sph, m2=sph+cyl;
+    if(1-d*m1<=0||1-d*m2<=0||1+d*m1<=0||1+d*m2<=0){out.textContent="—";err.textContent="Value out of range.";return}
+    var n1=conv(m1,d), n2=conv(m2,d);
+    var ns=r25(n1), nc=r25(n2-n1);
+    var ax=parseFloat(a), hasAx=!isNaN(ax);
+    if(cyl===0||nc===0){
+      out.textContent=fmt(ns)+(nc===0?" DS":"");
+    }else{
+      out.textContent=fmt(ns)+" / "+fmt(nc)+(hasAx?" × "+rAxis(ax):"");
+      if(toCL&&Math.abs(nc)<0.75){
+        err.textContent=fmt(nc)+" cylinder may not be available in toric contact lenses.";
+      }
+    }
+    cl.textContent=describe(ns,nc);
+  }
+  function all(){document.querySelectorAll(".eye").forEach(calc)}
+
+  function wrapAxis(v){return ((v%181)+181)%181}
+  function setAxis(inp,v){
+    inp.value=v;
+    inp.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  function stepAxis(inp,delta){
+    var v=parseInt(inp.value,10);
+    if(isNaN(v)){ setAxis(inp, delta>0 ? 0 : 180); return; }
+    setAxis(inp, wrapAxis(v+delta));
+  }
+  document.querySelectorAll("input.ax").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      if(inp.value==="") return;
+      var v=parseInt(inp.value,10);
+      if(isNaN(v)) return;
+      if(v<0||v>180) inp.value=wrapAxis(v);
+    });
+    inp.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowUp"&&e.key!=="ArrowDown") return;
+      e.preventDefault();
+      var step=e.shiftKey?10:1;
+      stepAxis(inp,e.key==="ArrowUp"?step:-step);
+    });
+    inp.addEventListener("wheel",function(e){
+      if(document.activeElement!==inp) return;
+      e.preventDefault();
+      stepAxis(inp,e.deltaY<0?1:-1);
+    },{passive:false});
+  });
+
+  function stepField(inp,dir){
+    if(inp.classList.contains("ax")){stepAxis(inp,dir);return}
+    var st=parseFloat(inp.getAttribute("step"))||1, v=parseFloat(inp.value);
+    if(isNaN(v)) v=0;
+    var n=Math.round((v+dir*st)*100)/100;
+    var mn=inp.getAttribute("min"), mx=inp.getAttribute("max");
+    if(mn!==null&&n<parseFloat(mn)) n=parseFloat(mn);
+    if(mx!==null&&n>parseFloat(mx)) n=parseFloat(mx);
+    inp.value=n;
+    inp.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  document.querySelectorAll(".stp").forEach(function(box){
+    var inp=box.previousElementSibling;
+    [["dn",-1],["up",1]].forEach(function(p){
+      var btn=q("."+p[0],box), dir=p[1], t=null, iv=null, held=false;
+      function stop(){clearTimeout(t);clearInterval(iv);t=iv=null}
+      btn.addEventListener("pointerdown",function(){
+        held=false;
+        t=setTimeout(function(){
+          held=true;
+          iv=setInterval(function(){stepField(inp,dir)},70);
+        },450);
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,stop)});
+      btn.addEventListener("click",function(){
+        if(held){held=false;return}
+        stepField(inp,dir);
+      });
+      btn.addEventListener("contextmenu",function(e){e.preventDefault()});
+    });
+  });
+  var fields = Array.prototype.slice.call(document.querySelectorAll("main input"));
+  fields.forEach(function(inp, i){
+    inp.addEventListener("keydown", function(e){
+      if(e.key !== "Enter") return;
+      e.preventDefault();
+      var next = fields[i + (e.shiftKey ? -1 : 1)];
+      if(next){ next.focus(); next.select(); }
+      else inp.blur();
+    });
+  });
+  document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",all)});
+  q("#swap").addEventListener("click",function(){
+    toCL=!toCL;
+    q("#modeLabel").textContent = toCL ? "Spectacle → Contact lens" : "Contact lens → Spectacle";
+    document.querySelectorAll(".rl").forEach(function(e){e.textContent = toCL ? "Contact lens Rx" : "Spectacle Rx"});
+    all();
+  });
+
+  function plain(t){return t.replace(/\u2212/g,"-").replace(/\u00d7/g,"x")}
+  function flash(btn,msg){var o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent=msg;setTimeout(function(){btn.textContent=o},1300)}
+  function copy(text,btn){
+    function fallback(){
+      var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";
+      document.body.appendChild(t);t.select();
+      var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+      document.body.removeChild(t);flash(btn,ok?"Copied ✓":"Copy failed");
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){flash(btn,"Copied ✓")},fallback);
+      }else fallback();
+    }catch(e){fallback()}
+  }
+  function eyeText(card){
+    var v=q(".out",card).textContent;
+    return v==="—"?"":(card.dataset.eye==="od"?"OD: ":"OS: ")+plain(v);
+  }
+
+  q("#copyAll").addEventListener("click",function(){
+    var lines=[];
+    document.querySelectorAll(".eye").forEach(function(c){var t=eyeText(c);if(t)lines.push(t)});
+    if(!lines.length){flash(this,"Nothing yet");return}
+    copy((toCL?"Contact lens Rx":"Spectacle Rx")+"\n"+lines.join("\n"),this);
+  });
+
+  q("#reset").addEventListener("click",function(){
+    document.querySelectorAll(".eye input").forEach(function(i){i.value=""});
+    q("#vd").value=12;
+    all();
+  });
+
+  /* ---- Time strip ---- */
+  (function(){
+    var elDate=document.getElementById("tbDate"),
+        elClock=document.getElementById("tbClock"),
+        elLeft=document.getElementById("tbLeft"),
+        elLabel=document.getElementById("tbLabel"),
+        elPct=document.getElementById("tbPct"),
+        bar=document.getElementById("timebar"),
+        prBox=document.getElementById("tbPrayers");
+    var p2=function(n){return (n<10?"0":"")+n};
+
+    /* ---- Prayer dial (Aladhan API) ----
+       Location comes from the browser (asked once, then remembered in localStorage).
+       Falls back to Johannesburg if it is denied or unavailable.
+       method: null = let Aladhan pick the authority for the location; or set a number
+       (3 = MWL, 1 = Karachi ...). school: 0 = Shafi'i Asr, 1 = Hanafi Asr. */
+    var PRAYER = { method: null, school: 0 };
+    var DEFAULT_LOC = { lat: -26.2041, lon: 28.0473, tz: "Africa/Johannesburg", src: "default" };
+    var LOC_KEY = "ite_loc_v1";
+    var NAMES = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    var KEYS  = ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha","Midnight"];
+    var ENDS  = { Fajr:"Sunrise", Dhuhr:"Asr", Asr:"Maghrib", Maghrib:"Isha", Isha:"Midnight" };
+    var elLoc = document.getElementById("tbLoc");
+    var loc = null, pTimes = null, pKey = "", pFetching = false, items = [], dots = [], lastRetry = 0, detecting = false;
+    var deviceTz = (function(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return "UTC"; } })();
+
+    /* "now" in the prayer location's time zone */
+    function nowIn(tz){
+      try{
+        var p = {};
+        new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})
+          .formatToParts(new Date()).forEach(function(x){ p[x.type]=x.value; });
+        return { key: p.day+"-"+p.month+"-"+p.year, min: (+p.hour % 24)*60 + (+p.minute) + (+p.second)/60 };
+      }catch(e){
+        var d = new Date();
+        return { key: p2(d.getDate())+"-"+p2(d.getMonth()+1)+"-"+d.getFullYear(), min: d.getHours()*60+d.getMinutes()+d.getSeconds()/60 };
+      }
+    }
+    function toMin(s){ var m=/(\d{1,2}):(\d{2})/.exec(s||""); return m ? (+m[1])*60 + (+m[2]) : null; }
+    function cityOf(tz){ return (tz||"").split("/").pop().replace(/_/g," "); }
+
+    function saveLoc(){ try{ localStorage.setItem(LOC_KEY, JSON.stringify(loc)); }catch(e){} }
+    function readLoc(){ try{ var v = JSON.parse(localStorage.getItem(LOC_KEY)); return v && typeof v.lat==="number" ? v : null; }catch(e){ return null; } }
+
+    function resetTimes(){
+      pTimes = null; pKey = ""; lastRetry = 0; items = []; dots = [];
+      prBox.innerHTML = ""; prBox.hidden = true;
+    }
+    function setLabel(txt, title){
+      elLoc.textContent = "";
+      if(!txt){ elLoc.hidden = true; return; }
+      var ic = document.createElement("span"); ic.className = "loc-ic"; ic.textContent = "\u{1F4CD}";
+      var tx = document.createElement("span"); tx.className = "loc-tx"; tx.textContent = txt;
+      elLoc.appendChild(ic); elLoc.appendChild(tx);
+      elLoc.title = (title || txt) + " \u2014 tap to update location";
+      elLoc.hidden = false;
+    }
+    function showLabel(){
+      var city = cityOf(loc.tz) + (loc.src === "gps" ? "" : " (default)");
+      var meth = loc.mname ? loc.mname.replace(/\s*\(.*\)\s*$/,"").replace(/^Muslim World League$/,"MWL") : "";
+      setLabel(meth ? city + " \u00B7 " + meth : city, "Prayer times for " + city + (loc.mname ? " (" + loc.mname + ")" : ""));
+    }
+
+    /* Ask the browser for the location; remember it */
+    function detect(userInitiated){
+      if(detecting) return;
+      if(!navigator.geolocation){ if(!loc){ useDefault(); } return; }
+      detecting = true;
+      if(!loc || userInitiated) setLabel("Locating\u2026");
+      navigator.geolocation.getCurrentPosition(function(pos){
+        detecting = false;
+        var lat = +pos.coords.latitude.toFixed(3), lon = +pos.coords.longitude.toFixed(3);
+        var same = loc && loc.src==="gps" && Math.abs(loc.lat-lat)<0.05 && Math.abs(loc.lon-lon)<0.05;
+        loc = { lat:lat, lon:lon, tz: same ? loc.tz : deviceTz, src:"gps", ts:Date.now(), mname: same ? loc.mname : "" };
+        saveLoc();
+        if(!same) resetTimes();
+        showLabel();
+      }, function(err){
+        detecting = false;
+        if(!loc) useDefault(err && err.code === 1);
+        else showLabel();
+      }, { enableHighAccuracy:false, timeout:10000, maximumAge:600000 });
+    }
+    function useDefault(denied){
+      loc = { lat:DEFAULT_LOC.lat, lon:DEFAULT_LOC.lon, tz:DEFAULT_LOC.tz, src:"default", ts:Date.now(), denied:!!denied, mname:"" };
+      saveLoc(); resetTimes(); showLabel();
+    }
+    elLoc.addEventListener("click", function(){ detect(true); });
+
+    function initLocation(){
+      loc = readLoc();
+      if(loc && loc.src === "gps"){
+        showLabel();
+        // refresh quietly if the saved position is older than 7 days (user may have moved)
+        if(!loc.ts || Date.now() - loc.ts > 7*864e5) detect(false);
+      }else if(loc && loc.denied){
+        showLabel();          // user said no before: don't nag, tap the label to retry
+      }else{
+        loc = null;
+        detect(false);
+      }
+    }
+
+    function buildDial(){
+      prBox.innerHTML = ""; items = []; dots = [];
+      var k, el;
+      for(k=0;k<16;k++){ el=document.createElement("div"); el.className="hd"; prBox.appendChild(el); dots.push(el); }
+      [-1,0,1].forEach(function(off){
+        NAMES.forEach(function(n){
+          el=document.createElement("div"); el.className="pr past";
+          el.innerHTML='<b>'+n+'</b><i></i><em>'+pTimes.s[n]+'</em>';
+          prBox.appendChild(el); items.push({el:el,n:n,off:off,cls:"past"});
+        });
+      });
+    }
+
+    function applyTimes(t){
+      var m = {}, str = {};
+      for(var i=0;i<KEYS.length;i++){
+        var v = toMin(t[KEYS[i]]);
+        if(v === null) return false;
+        m[KEYS[i]] = v; str[KEYS[i]] = t[KEYS[i]].slice(0,5);
+      }
+      pTimes = { m:m, s:str };
+      var changed = false;
+      if(t.tz && t.tz !== loc.tz){ loc.tz = t.tz; changed = true; }
+      if(t.mname && t.mname !== loc.mname){ loc.mname = t.mname; changed = true; }
+      if(changed) saveLoc();
+      showLabel();
+      prBox.hidden = false;
+      buildDial();
+      return true;
+    }
+
+    function loadPrayers(key){
+      if(key === pKey || pFetching || !loc) return;
+      pKey = key;
+      var ck = "ite_prayer3_" + key + "_" + loc.lat.toFixed(2) + "_" + loc.lon.toFixed(2) + "_" + (PRAYER.method===null?"auto":PRAYER.method) + "_" + PRAYER.school;
+      try{
+        var c = localStorage.getItem(ck);
+        if(c && applyTimes(JSON.parse(c))) return;
+      }catch(e){}
+      pFetching = true;
+      var url = "https://api.aladhan.com/v1/timings/" + key +
+        "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&school=" + PRAYER.school +
+        (PRAYER.method === null ? "" : "&method=" + PRAYER.method);
+      var startLoc = loc;
+      fetch(url).then(function(r){ return r.json(); }).then(function(j){
+        if(startLoc !== loc){ pFetching = false; return; }   // location changed meanwhile
+        var t = j && j.data && j.data.timings;
+        if(!t) throw 0;
+        var meta = j.data.meta || {};
+        var slim = {}; KEYS.forEach(function(k){ slim[k] = t[k]; });
+        slim.tz = meta.timezone || ""; slim.mname = (meta.method && meta.method.name) || "";
+        try{
+          for(var i=localStorage.length-1;i>=0;i--){
+            var k = localStorage.key(i);
+            if(k && k.indexOf("ite_prayer")===0) localStorage.removeItem(k);
+          }
+          localStorage.setItem(ck, JSON.stringify(slim));
+        }catch(e){}
+        pFetching = false;
+        if(!applyTimes(slim)) throw 0;
+        // if the real time zone puts "today" on a different date, fetch that date next
+        if(nowIn(loc.tz).key !== key){ pKey = ""; lastRetry = 0; }
+        prayerTick();
+      }).catch(function(){
+        pFetching = false;
+        pKey = ""; // retry on a later tick
+      });
+    }
+
+    /* Horizontal dial: centre = now (at the prayer location), 1 dot per hour,
+       prayers at their real time, fading toward the edges.
+       Green = its time is open now, grey = its time has passed, blue = still to come. */
+    function updatePrayers(nowM){
+      if(!pTimes || !items.length) return;
+      var W = prBox.clientWidth; if(!W) return;
+      var span = (W < 420 ? 4.5 : W < 700 ? 6 : 5) * 60;              // minutes shown each side
+      var ppm = (W/2) / span, c = W/2;
+      var fade = function(d){ return Math.max(0.06, 1 - d/span); };
+      var M = pTimes.m;
+
+      items.forEach(function(it){
+        var st = M[it.n] + it.off*1440;
+        var en = M[ENDS[it.n]]; if(en <= M[it.n]) en += 1440; en += it.off*1440;
+        var d = Math.abs(st - nowM);
+        if(d > span*1.1){ it.el.style.display = "none"; return; }
+        it.el.style.display = "";
+        it.el.style.left = (c + (st - nowM)*ppm) + "px";
+        it.el.style.opacity = fade(d);
+        var cls = nowM >= en ? "past" : (nowM >= st ? "cur" : "next");
+        if(cls !== it.cls){ it.cls = cls; it.el.className = "pr " + cls; }
+      });
+
+      var h0 = Math.floor((nowM - span)/60);
+      dots.forEach(function(el,k){
+        var hm = (h0 + k)*60, d = Math.abs(hm - nowM);
+        if(d > span*1.05){ el.style.display = "none"; return; }
+        el.style.display = "";
+        el.style.left = (c + (hm - nowM)*ppm) + "px";
+        el.style.opacity = fade(d) * 0.9;
+      });
+    }
+
+    function prayerTick(){
+      if(!loc) return;
+      var n = nowIn(loc.tz);
+      if(pKey !== n.key && !pFetching && Date.now() - lastRetry > 30000){ lastRetry = Date.now(); loadPrayers(n.key); }
+      updatePrayers(n.min);
+    }
+    window.addEventListener("resize", prayerTick);
+    initLocation();
+
+    /* ---- Short date + next South African public holiday ---- */
+    var elHol=document.getElementById("tbHol");
+    var DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"],
+        MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    function fmtDate(d){ return DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]+" \u2019"+String(d.getFullYear()).slice(-2); }
+    function easter(y){
+      var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+          g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+          l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+          mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+      return new Date(y,mo-1,da);
+    }
+    /* Fixed holidays + Good Friday / Family Day. A holiday on a Sunday moves to the Monday.
+       One-off proclaimed days (e.g. election days) are not included. */
+    function saHolidays(y){
+      var E=easter(y), out=[], L=[
+        ["New Year\u2019s Day",new Date(y,0,1)],
+        ["Human Rights Day",new Date(y,2,21)],
+        ["Good Friday",new Date(y,E.getMonth(),E.getDate()-2)],
+        ["Family Day",new Date(y,E.getMonth(),E.getDate()+1)],
+        ["Freedom Day",new Date(y,3,27)],
+        ["Workers\u2019 Day",new Date(y,4,1)],
+        ["Youth Day",new Date(y,5,16)],
+        ["Women\u2019s Day",new Date(y,7,9)],
+        ["Heritage Day",new Date(y,8,24)],
+        ["Day of Reconciliation",new Date(y,11,16)],
+        ["Christmas Day",new Date(y,11,25)],
+        ["Day of Goodwill",new Date(y,11,26)]
+      ];
+      L.forEach(function(h){
+        out.push(h);
+        if(h[1].getDay()===0) out.push([h[0]+" (observed)",new Date(y,h[1].getMonth(),h[1].getDate()+1)]);
+      });
+      return out;
+    }
+    var holKey="", holTxt="";
+    function holText(now){
+      var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      if(holKey===String(t.getTime())) return holTxt;
+      var best=null;
+      saHolidays(t.getFullYear()).concat(saHolidays(t.getFullYear()+1)).forEach(function(h){
+        if(h[1]>=t && (!best || h[1]<best[1])) best=h;
+      });
+      var n=Math.round((best[1]-t)/864e5);
+      holKey=String(t.getTime());
+      holTxt=[best[0], n===0?"today":n===1?"tomorrow":"in "+n+" days"];
+      return holTxt;
+    }
+    /* ---- end holiday block ---- */
+
+    /* ---- Holiday on two lines + city / prayer method label ---- */
+    function setHol(now){
+      var p=holText(now), k=p.join("|");
+      if(elHol.getAttribute("data-k")===k) return;
+      elHol.setAttribute("data-k",k); elHol.textContent="";
+      var a=document.createElement("span"); a.className="h-n"; a.textContent=p[0];
+      var b=document.createElement("span"); b.className="h-d"; b.textContent=p[1];
+      elHol.appendChild(a); elHol.appendChild(b);
+    }
+    function setLabel(txt, title, meth){
+      elLoc.textContent = "";
+      if(!txt){ elLoc.hidden = true; return; }
+      var r = document.createElement("span"); r.className = "loc-row";
+      var ic = document.createElement("span"); ic.className = "loc-ic"; ic.textContent = "\u{1F4CD}";
+      var tx = document.createElement("span"); tx.className = "loc-tx"; tx.textContent = txt;
+      r.appendChild(ic); r.appendChild(tx); elLoc.appendChild(r);
+      if(meth){ var m = document.createElement("span"); m.className = "loc-m"; m.textContent = meth; elLoc.appendChild(m); }
+      elLoc.title = (title || txt) + " \u2014 tap to update location";
+      elLoc.hidden = false;
+    }
+    function showLabel(){
+      var city = cityOf(loc.tz);
+      var meth = loc.mname ? loc.mname.replace(/\s*\(.*\)\s*$/,"").replace(/^Muslim World League$/,"MWL") : "";
+      setLabel(city, "Prayer times for " + city + (loc.src === "gps" ? "" : " (default)") + (loc.mname ? " (" + loc.mname + ")" : ""), meth);
+    }
+    /* ---- end label block ---- */
+
+    function tick(){
+      var now=new Date();
+      var narrow=window.matchMedia("(max-width:640px)").matches;
+      elDate.textContent=fmtDate(now); setHol(now);
+      elClock.textContent=p2(now.getHours())+":"+p2(now.getMinutes());
+      var day=now.getDay();
+      var startH=9, endH=(day===0||day===6)?14:17;
+      var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),startH,0,0);
+      var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),endH,0,0);
+
+      var nm=new Date(now); nm.setSeconds(0,0);   /* floor to the minute */
+      var pct=0;
+      if(nm>=end){ pct=100; }
+      else if(nm>start){
+        pct = Math.min(100, ((nm - start) / (end - start)) * 100);
+      }
+      bar.style.setProperty("--p",pct+"%");
+
+      /* NEW: update the small grey percentage indicator */
+      if(now<start){
+        elPct.textContent="0%";
+      }else{
+        elPct.textContent=Math.round(pct)+"%";
+      }
+
+      bar.classList.remove("done");
+      if(now<start){
+        elLabel.textContent=narrow?"Starts in":"Work starts in";
+        elLeft.textContent=fmt(start-now);
+      }else if(now<end){
+        elLabel.textContent="";
+        elLeft.textContent=fmt(end-now);
+      }else{
+        elLabel.textContent="Time's up";
+        elLeft.textContent="🎉";
+        bar.classList.add("done");
+      }
+
+      prayerTick();
+    }
+    function fmt(ms){
+      var m=Math.ceil(ms/60000), h=Math.floor(m/60);
+      return h+"h "+p2(m%60)+"m";
+    }
+    tick(); setInterval(tick,1000);
+  })();
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle"),
+      icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){
+    var t=root.getAttribute("data-theme");
+    return t ? t==="dark" : mq.matches;
+  }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0e151b" : "#2b6cff");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="/load.js"></script>
+</body>
+</html>
