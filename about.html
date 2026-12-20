@@ -670,6 +670,11 @@
         }
 
         openBtn.addEventListener('click', openModal);
+        // Open the contact form automatically when the URL ends in #contact
+if (location.hash === '#contact') openModal();
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#contact') openModal();
+});
         closeBtn.addEventListener('click', closeModal);
         
         modal.addEventListener('click', (e) => {
