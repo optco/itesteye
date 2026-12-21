@@ -1,26 +1,60 @@
 # iTestEye
 
-[![Live site](https://img.shields.io/badge/live-itesteye.com-2b6cff)](https://itesteye.com/)
+[![Live site](https://img.shields.io/badge/live-itesteye.com-1B5EBD)](https://itesteye.com/)
 
-iTestEye is a browser-based optometry utility for converting spectacle prescriptions to contact lens prescriptions and back again using vertex-distance compensation.
+iTestEye is a browser-based optometry toolkit featuring a spectacle-to-contact-lens vertex distance converter, optical calculators, South African clinical references (HPCSA approved medicines, tariff codes, driver's licence standards), and a printable clinical letter maker.
 
 **Live site:** https://itesteye.com/
 
-## Features
+## Pages & Features
 
-- Spectacle-to-contact-lens conversion
-- Contact-lens-to-spectacle conversion
-- Right-eye (OD) and left-eye (OS) inputs
+### Spectacle ⇄ Contact Lens Converter (`index.html`)
+- Bidirectional conversion: spectacle Rx to contact lens Rx and back
+- Separate right-eye (OD) and left-eye (OS) inputs with ± steppers and keyboard navigation
 - Adjustable vertex distance
-- Power rounding to 0.25 D
-- Axis rounding to the nearest 10 degrees
-- Astigmatism classification
-- Warnings for very low cylinder powers
-- Copyable results
-- Responsive interface with light and dark themes
-- Plus/minus steppers and keyboard navigation
+- Meridian-based power rounding to 0.25 D and axis rounding to the nearest 10°
+- Astigmatism classification and low-cylinder warnings
+- Copyable results and live time/prayer strip
+- Light and dark themes with persisted preference (`localStorage`)
 
-## How the conversion works
+### Optical Calculators (`tools.html`)
+- **Rx transposition** — convert between plus and minus cylinder forms
+- **Spherical equivalent** — OD/OS spherical equivalent calculation
+- **Prism (Prentice's rule)** — prism from decentration or decentration for prescribed prism
+- **Reading add** — near add estimate by age and working distance
+- **Computer glasses** — intermediate power from reading add and viewing distances
+- **Lens thickness estimator** — center/edge thickness from Rx, frame dimensions (A, DBL, ED), and PD
+
+### Optometry Reference (`more.html`)
+- **Driver's** — visual standards table for driving licences
+- **Vision Charts** — acuity conversion tables
+- **Rx Terms** — common prescription abbreviations and copyable symbols
+- **WHO** — visual impairment classification
+- **HPCSA CL Rule** — contact lens prescribing rule reference
+
+### Clinical & Practice Pages
+- **Tariff Codes (`codes.html`)** — searchable South African optometry tariff codes
+- **Therapeutics (`therapeutics.html`)** — HPCSA approved medicines for optometrists
+- **Letter Maker (`letter.html`)** — printable clinical letter utility with prescription clearing and print-ready layout
+- **About (`about.html`)** — profile card, social links (with brand-colored hover states), and contact modal
+- **CV (`cv.html`)** — standalone printable curriculum vitae page
+
+### Alternate / Legacy Copies
+- `calc.html` — earlier converter version (v4.0)
+- `xtools.html` — earlier optical calculators copy
+- `indexGlass.html` — glass-theme snapshot of the converter
+
+## Theme & Design
+
+Core pages share a **Material 3 Expressive** theme via `m3-expressive.css` and `m3-expressive.js`:
+- Cerulean tonal light and dark palettes (`Bricolage Grotesque`, `Plus Jakarta Sans`, `JetBrains Mono`)
+- Calm, non-jumping button and tab hover corner rounding with steady press states (no ripple flash)
+- Animated result value updates and theme-toggle icon transition
+- `@media (prefers-reduced-motion: reduce)` and `@media print` support
+
+> **Cache note:** Shared theme assets are loaded with a version query string (`?v=2`) and `sw.js` uses versioned caching (`VERSION = 'v2'`). When updating `m3-expressive.css` or `m3-expressive.js`, bump both the query parameter in the HTML pages and `VERSION` in `sw.js` so returning visitors receive the latest styles immediately.
+
+## How the Conversion Works
 
 For each principal meridian:
 
@@ -29,32 +63,52 @@ For each principal meridian:
 
 Where `F` is the dioptric power and `d` is the vertex distance in metres.
 
-The tool calculates the cylinder as the difference between the two converted meridians. It is intended for quick educational and clinical workflow support, not as a replacement for professional judgment.
+The cylinder is computed as the difference between the two converted meridians.
 
-> **Medical notice:** Always verify calculations against clinical judgment and the contact-lens manufacturer's available parameters.
+> **Medical notice:** iTestEye is intended for quick educational and clinical workflow support, not as a replacement for professional judgment. Always verify calculations against clinical judgment and manufacturer-available lens parameters.
 
-## Project structure
+## Project Structure
 
 ```text
 .
-├── index.html          # Static calculator page and core JavaScript implementation
-├── about.html          # About page
-├── more.html           # Additional tools/navigation
-├── calc.html           # Calculator page
-├── cv.html             # CV/letter utility
-├── invoice.html        # Invoice utility
-├── letter.html         # Letter maker
-├── poster.html         # Poster maker
-├── src/                # React/Vite implementation
+├── index.html          # Spectacle ⇄ Contact Lens Converter (v5.0)
+├── tools.html          # Optical calculators suite
+├── more.html           # Clinical reference & resources (tabs)
+├── codes.html          # Optometry tariff codes
+├── therapeutics.html   # HPCSA approved medicines
+├── letter.html         # Printable clinical letter maker
+├── about.html          # Profile, social links, and contact modal
+├── cv.html             # Printable CV page
+├── calc.html           # Earlier converter version (v4.0)
+├── xtools.html         # Earlier optical calculators page
+├── indexGlass.html     # Alternate glass-theme converter
+├── m3-expressive.css   # Shared Material 3 Expressive theme overrides
+├── m3-expressive.js    # Shared motion/feedback helpers
+├── xbg.css             # Ambient background styles
+├── load.js             # External footer loader & background positioning
+├── footer.js           # Footer script
+├── sw.js               # Service worker (versioned runtime/core cache)
+├── manifest.webmanifest
+├── CNAME               # Custom domain: itesteye.com
+├── css/                # Additional stylesheets
+├── img/                # Image assets
+├── fav/                # Favicons and web manifest
+├── public/             # Static public assets
+├── src/                # React/Vite entry files
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
-├── css/                # Shared styles
-├── img/                # Images
-├── fav/                # Favicons
-├── apps/               # Downloadable assets and utilities
-├── manifest.webmanifest
-├── sw.js               # Service worker
 ├── package.json
-├── vite.config.ts
-└── CNAME               # Custom domain: itesteye.com
+├── tsconfig.json
+└── vite.config.ts      # Copies root HTML & static assets into dist/ on build
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev       # Start Vite dev server on http://localhost:3000
+npm run lint      # Type-check with tsc --noEmit
+npm run build     # Build production output into dist/
+npm run preview   # Preview the built dist/ folder locally
+```
