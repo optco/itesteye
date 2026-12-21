@@ -555,7 +555,8 @@ textarea::placeholder {
 .back,
 .tab-button,
 .btn-clear-rx,
-.contact-btn {
+.contact-btn,
+.submit-btn {
   font-family: var(--md-font-body) !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
@@ -574,7 +575,9 @@ textarea::placeholder {
 }
 
 .switch,
-.btn.primary {
+.btn.primary,
+.contact-btn,
+.submit-btn {
   background: var(--md-primary) !important;
   background-image: none !important;
   color: var(--md-on-primary) !important;
@@ -600,8 +603,12 @@ textarea::placeholder {
 @media (hover: hover) {
   .switch:hover,
   .btn.primary:hover,
+  .contact-btn:hover,
+  .submit-btn:hover,
   .switch:active,
-  .btn.primary:active {
+  .btn.primary:active,
+  .contact-btn:active,
+  .submit-btn:active {
     background: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary)) !important;
     background-image: none !important;
     color: var(--md-on-primary) !important;
@@ -624,9 +631,7 @@ textarea::placeholder {
   }
 
   .btn-clear-rx:hover,
-  .contact-btn:hover,
-  .btn-clear-rx:active,
-  .contact-btn:active {
+  .btn-clear-rx:active {
     border-radius: 21px !important;
     transform: none !important;
   }
@@ -636,14 +641,17 @@ textarea::placeholder {
 .btn:active,
 .back:active,
 .btn-clear-rx:active,
-.contact-btn:active {
+.contact-btn:active,
+.submit-btn:active {
   transform: none !important;
   background-image: none !important;
 }
 
 @media (hover: none) {
   .switch:active,
-  .btn.primary:active {
+  .btn.primary:active,
+  .contact-btn:active,
+  .submit-btn:active {
     background: var(--md-primary) !important;
     color: var(--md-on-primary) !important;
   }
