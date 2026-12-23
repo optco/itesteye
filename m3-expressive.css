@@ -251,6 +251,11 @@
   to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
+@keyframes m3TabFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 /* =====================================================================
    GLOBAL CANVAS, AMBIENT BACKDROP & TYPOGRAPHY
    ===================================================================== */
@@ -995,6 +1000,7 @@ body:has(.tab-buttons) h4 {
 
 /* tools.html segmented calculator tabs */
 .tabs {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 6px !important;
@@ -1056,9 +1062,51 @@ body:has(.tab-buttons) h4 {
   box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent) !important;
 }
 
+/* Sliding active tab pill indicator */
+.tabs > .tab,
+.tab-buttons > .tab-button {
+  position: relative;
+  z-index: 1;
+}
+
+.m3-tab-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 19px;
+  background: var(--md-primary-container);
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--md-primary) 42%, transparent);
+  opacity: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 300ms var(--md-spring-effects),
+    width 300ms var(--md-spring-effects),
+    height 300ms var(--md-spring-effects),
+    opacity 180ms var(--md-spring-effects);
+}
+
+.m3-tab-glider.m3-no-anim {
+  transition: none !important;
+}
+
+.tabs.m3-has-glider > .tab[aria-selected="true"],
+.tabs.m3-has-glider > .tab[aria-selected="true"]:active,
+.tab-buttons.m3-has-glider > .tab-button.active,
+.tab-buttons.m3-has-glider > .tab-button.active:active {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
 /* tools.html pane entrance & card controls */
+#panes {
+  overflow-x: clip;
+}
+
 .pane {
-  animation: m3TabEnter var(--md-dur-med) var(--md-spring-spatial) both !important;
+  animation: m3TabFade 200ms var(--md-spring-effects) both !important;
 }
 
 .pane .card {
@@ -1196,6 +1244,7 @@ body:has(.tabs) .foot {
 
 /* more.html segmented tab bar */
 .tab-buttons {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 6px !important;
@@ -1249,6 +1298,7 @@ body:has(.tabs) .foot {
 
 .tab-content.glass {
   padding: 24px !important;
+  overflow-x: clip;
   animation: m3CardEnter var(--md-dur-long) var(--md-spring-spatial) 140ms both !important;
 }
 
@@ -1262,7 +1312,7 @@ body:has(.tabs) .foot {
 }
 
 .tab-pane.active {
-  animation: m3TabEnter var(--md-dur-med) var(--md-spring-spatial) both !important;
+  animation: m3TabFade 200ms var(--md-spring-effects) both !important;
 }
 
 /* more.html tables (Acuity, Rx Terms, Symbols, Driving Licence, WHO) */
@@ -1388,13 +1438,13 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):hover {
 
 @media (max-width: 560px) {
   .tabs {
-    flex-wrap: nowrap !important;
-    overflow-x: auto;
-    border-radius: var(--md-shape-full) !important;
-    scrollbar-width: none;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    border-radius: var(--md-shape-lg) !important;
   }
-  .tabs::-webkit-scrollbar {
-    display: none;
+  .tabs > .tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
   }
   .tab-content.glass,
   .pane .card {
@@ -1433,7 +1483,8 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):hover {
   .grid-bg,
   #themeToggle,
   #siteVersion,
-  .m3-ripple {
+  .m3-ripple,
+  .m3-tab-glider {
     display: none !important;
   }
   .card,

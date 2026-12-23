@@ -222,7 +222,7 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
   main { padding: 22px 14px 48px; }
   h1 { font-size: 2.1rem; }
   .card { padding: 18px 16px; }
-  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .tabs { flex-wrap: wrap; }
   .tabs::-webkit-scrollbar { display: none; }
   input[type="text"] { padding: 10px; font-size: 1.25rem; }
   input.sg { padding-right: 44px; }
@@ -230,7 +230,7 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=2">
+<link rel="stylesheet" href="/m3-expressive.css?v=6">
 </head>
 <body>
 <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
@@ -696,6 +696,6 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 })();
 </script>
 <script src="https://gbps.me/load.js"></script>
-<script src="/m3-expressive.js?v=2" defer></script>
+<script src="/m3-expressive.js?v=6" defer></script>
 </body>
 </html>
