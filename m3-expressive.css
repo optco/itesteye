@@ -1444,9 +1444,18 @@ body:has(#themeToggle) .site-nav {
   padding-right: 54px;
 }
 
-body:has(.social-grid) .site-nav {
-  justify-content: center;
-  padding-right: 0;
+body:has(.social-grid) {
+  justify-content: flex-start !important;
+  padding-top: 28px !important;
+}
+
+body:has(.social-grid) > #site-nav {
+  max-width: 980px;
+}
+
+body:has(.social-grid) > main.container {
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 .site-nav-btn {
@@ -1528,8 +1537,8 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
 }
 
 @media (max-width: 560px) {
-  body:has(.social-grid):has(#themeToggle) {
-    padding-top: 4.5rem;
+  body:has(.social-grid) {
+    padding-top: 20px !important;
   }
   .site-nav {
     gap: 5px;
