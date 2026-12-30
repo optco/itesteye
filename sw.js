@@ -1,4 +1,4 @@
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CORE_CACHE = `weather-core-${VERSION}`;
 const RUNTIME_CACHE = `weather-runtime-${VERSION}`;
 

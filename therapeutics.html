@@ -11,9 +11,9 @@
     <link rel="manifest" href="https://akhtar.co.za/favicons/site.webmanifest">
     <meta name="keywords" content="HPCSA approved medicines, optometrist medications South Africa, therapeutic agents optometry, ocular diagnostics, independent practice optometry">
     <meta name="description" content="Complete list of medicines approved by HPCSA for use by optometrists in South Africa, including independent practice, ocular diagnostics, and ocular therapeutics categories.">
-<link rel="stylesheet" href="bg.css">
     <link rel="stylesheet" href="/css/optometry.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
     :root {
         --text-primary: rgba(30, 30, 40, 0.95);
@@ -188,9 +188,10 @@
         .med-table td[data-label="Substance"]::before { display: none; }
     }
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=7">
+<link rel="stylesheet" href="/m3-expressive.css?v=8">
 </head>
 <body>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
 
 
 
@@ -606,6 +607,30 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script src="/load.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"b9a1aae476c94d36923f95eaeacd3835","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script src="/m3-expressive.js?v=7" defer></script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){ var t=root.getAttribute("data-theme"); return t ? t==="dark" : mq.matches; }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="/m3-expressive.js?v=8" defer></script>
 </body>
 </html>

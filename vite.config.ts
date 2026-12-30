@@ -8,7 +8,6 @@ import {defineConfig} from 'vite';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 const STATIC_ROOT_FILES = [
-  'bg.css',
   'footer.js',
   'header.js',
   'load.js',

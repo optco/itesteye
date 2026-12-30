@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Optometry Tariff Codes</title>
-<link rel="stylesheet" href="bg.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--bg1:#e9f7ee;--bg2:#d4eef0;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.8);--text:#16302a;--muted:#4c6b62;--green:#0EA5E9;--deep:#0369A1;--teal:#00a99d;--chip:rgba(14,165,233,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0a1f17;--bg2:#08262b;--glass:rgba(20,50,40,.55);--edge:rgba(255,255,255,.12);--text:#e6f4ee;--muted:#9ab8ad;--chip:rgba(14,165,233,.22);color-scheme:dark}}
@@ -46,9 +47,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;opacity:0;pointer-events:none;transition:opacity .3s ease}
 #overlay.open{opacity:1;pointer-events:auto}
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=7">
+<link rel="stylesheet" href="/m3-expressive.css?v=8">
 </head>
 <body>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
 <main>
 <div id="site-nav"></div>
 <script src="/header.js?v=1"></script>
@@ -229,6 +231,30 @@ renderCategories();
 render();
 </script>
   <script src="/load.js"></script>
-<script src="/m3-expressive.js?v=7" defer></script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){ var t=root.getAttribute("data-theme"); return t ? t==="dark" : mq.matches; }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="/m3-expressive.js?v=8" defer></script>
 </body>
 </html>

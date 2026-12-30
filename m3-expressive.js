@@ -60,7 +60,7 @@
       obs.observe(resEl, { childList: true, subtree: true });
     });
 
-    // Gliding active-tab indicator pill & directional pane glide (tools.html, xtools.html, more.html)
+    // Gliding active-tab indicator pill (tools.html, more.html)
     document.querySelectorAll('.tabs, .tab-buttons').forEach(function (bar) {
       var glider = document.createElement('span');
       glider.className = 'm3-tab-glider';

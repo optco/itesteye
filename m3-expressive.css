@@ -1528,6 +1528,9 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
 }
 
 @media (max-width: 560px) {
+  body:has(.social-grid):has(#themeToggle) {
+    padding-top: 4.5rem;
+  }
   .site-nav {
     gap: 5px;
     margin-bottom: 12px;

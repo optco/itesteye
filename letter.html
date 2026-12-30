@@ -10,7 +10,7 @@
     <link rel="manifest" href="https://akhtar.co.za/fav/site.webmanifest">
   <title>Letter Maker</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
- <link rel="stylesheet" href="bg.css">
+  <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Share+Tech+Mono&display=swap">
@@ -255,27 +255,11 @@
       #letter-preview { width: 210mm; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    .app > .back {
-      position: fixed;
-      left: 12px;
-      top: calc(12px + env(safe-area-inset-top, 0px));
-      z-index: 1000;
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      margin: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      line-height: 1;
-      text-decoration: none;
-      box-shadow: 0 2px 8px rgba(18, 24, 38, 0.08);
-    }
   </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=7">
+<link rel="stylesheet" href="/m3-expressive.css?v=8">
 </head>
 <body>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
 
   <div class="app">
   <div id="site-nav" style="grid-column:1 / -1;"></div>
@@ -903,6 +887,30 @@
       return `${d}/${m}/${y}`;
     }
   </script>
-<script src="/m3-expressive.js?v=7" defer></script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){ var t=root.getAttribute("data-theme"); return t ? t==="dark" : mq.matches; }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="/m3-expressive.js?v=8" defer></script>
 </body>
 </html>

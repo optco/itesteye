@@ -36,23 +36,21 @@ iTestEye is a browser-based optometry toolkit featuring a spectacle-to-contact-l
 - **Tariff Codes (`codes.html`)** — searchable South African optometry tariff codes
 - **Therapeutics (`therapeutics.html`)** — HPCSA approved medicines for optometrists
 - **Letter Maker (`letter.html`)** — printable clinical letter utility with prescription clearing and print-ready layout
+- **2027 AI Outlook (`outlook.html`)** — optometry AI exposure, job score, pay, and demand outlook report
 - **About (`about.html`)** — profile card, social links (with brand-colored hover states), and contact modal
 - **CV (`cv.html`)** — standalone printable curriculum vitae page
 
-### Alternate / Legacy Copies
-- `calc.html` — earlier converter version (v4.0)
-- `xtools.html` — earlier optical calculators copy
-- `indexGlass.html` — glass-theme snapshot of the converter
+## Navigation & Theme
 
-## Theme & Design
-
-Core pages share a **Material 3 Expressive** theme via `m3-expressive.css` and `m3-expressive.js`:
+All 8 active pages share a consistent compact top navigation bar (`header.js`) with active-page highlighting and a **Material 3 Expressive** theme (`m3-expressive.css` and `m3-expressive.js`):
 - Cerulean tonal light and dark palettes (`Bricolage Grotesque`, `Plus Jakarta Sans`, `JetBrains Mono`)
+- Device-aware dark mode (`prefers-color-scheme: dark`) with a synced manual toggle button (`ite_theme` in `localStorage`) across all 8 active pages
+- Sliding active-tab indicator pill on tabbed pages (`tools.html`, `more.html`)
 - Calm, non-jumping button and tab hover corner rounding with steady press states (no ripple flash)
 - Animated result value updates and theme-toggle icon transition
 - `@media (prefers-reduced-motion: reduce)` and `@media print` support
 
-> **Cache note:** Shared theme assets are loaded with a version query string (`?v=2`) and `sw.js` uses versioned caching (`VERSION = 'v2'`). When updating `m3-expressive.css` or `m3-expressive.js`, bump both the query parameter in the HTML pages and `VERSION` in `sw.js` so returning visitors receive the latest styles immediately.
+> **Cache note:** Shared theme assets are loaded with a version query string (`?v=8`, `header.js?v=1`) and `sw.js` uses versioned caching (`VERSION = 'v8'`). When updating `m3-expressive.css` or `m3-expressive.js`, bump both the query parameter in the HTML pages and `VERSION` in `sw.js` so returning visitors receive the latest styles immediately.
 
 ## How the Conversion Works
 
@@ -77,14 +75,12 @@ The cylinder is computed as the difference between the two converted meridians.
 ├── codes.html          # Optometry tariff codes
 ├── therapeutics.html   # HPCSA approved medicines
 ├── letter.html         # Printable clinical letter maker
+├── outlook.html        # 2027 Optometrists AI & job outlook report
 ├── about.html          # Profile, social links, and contact modal
 ├── cv.html             # Printable CV page
-├── calc.html           # Earlier converter version (v4.0)
-├── xtools.html         # Earlier optical calculators page
-├── indexGlass.html     # Alternate glass-theme converter
+├── header.js           # Shared top navigation bar across active pages
 ├── m3-expressive.css   # Shared Material 3 Expressive theme overrides
 ├── m3-expressive.js    # Shared motion/feedback helpers
-├── xbg.css             # Ambient background styles
 ├── load.js             # External footer loader & background positioning
 ├── footer.js           # Footer script
 ├── sw.js               # Service worker (versioned runtime/core cache)

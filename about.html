@@ -15,6 +15,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="fav/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="fav/favicon-16x16.png">
     <link rel="manifest" href="fav/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <style>
         /* ============================================================
            THEME LAYER — adapted from weather.html
@@ -579,9 +581,10 @@
             html { background: #fff !important; }
         }
     </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=7">
+<link rel="stylesheet" href="/m3-expressive.css?v=8">
 </head>
 <body>
+    <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="liquid-bg"></div>
     
@@ -735,6 +738,30 @@ window.addEventListener('hashchange', () => {
         });
     </script>
     <script src="/load.js"></script>
-<script src="/m3-expressive.js?v=7" defer></script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var icon=btn.querySelector("i"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){ var t=root.getAttribute("data-theme"); return t ? t==="dark" : mq.matches; }
+  function paint(){
+    var d=isDark();
+    icon.className = d ? "fas fa-sun" : "fas fa-moon";
+    btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", d ? "#0F131A" : "#1B5EBD");
+  }
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("ite_theme", next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+})();
+</script>
+<script src="/m3-expressive.js?v=8" defer></script>
 </body>
 </html>
