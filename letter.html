@@ -273,12 +273,13 @@
       box-shadow: 0 2px 8px rgba(18, 24, 38, 0.08);
     }
   </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=6">
+<link rel="stylesheet" href="/m3-expressive.css?v=7">
 </head>
 <body>
 
   <div class="app">
-  <a class="back" href="index.html" aria-label="Back to Home" title="Back to Home"><i class="fa fa-home" aria-hidden="true"></i></a>
+  <div id="site-nav" style="grid-column:1 / -1;"></div>
+  <script src="/header.js?v=1"></script>
     <header class="page-head">
       <h1> <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>Letter Maker</h1>
       <p>Fill in the sections below. The letter updates live.</p>
@@ -902,6 +903,6 @@
       return `${d}/${m}/${y}`;
     }
   </script>
-<script src="/m3-expressive.js?v=6" defer></script>
+<script src="/m3-expressive.js?v=7" defer></script>
 </body>
 </html>

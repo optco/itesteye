@@ -1423,8 +1423,99 @@ body:has(.tab-buttons) summary {
   color: var(--md-on-surface) !important;
 }
 
+/* =====================================================================
+   SHARED TOP NAVIGATION (header.js)
+   ===================================================================== */
+#site-nav {
+  width: 100%;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  animation: m3MenuSpring var(--md-dur-med) var(--md-spring-spatial) both;
+}
+
+body:has(#themeToggle) .site-nav {
+  padding-right: 54px;
+}
+
+body:has(.social-grid) .site-nav {
+  justify-content: center;
+  padding-right: 0;
+}
+
+.site-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+  font-family: var(--md-font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  color: var(--md-on-surface-variant) !important;
+  background: var(--md-surface-container-lowest) !important;
+  background-image: none !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition:
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects) !important;
+}
+
+@media (hover: hover) {
+  .site-nav-btn:not(.is-active):hover,
+  .site-nav-btn:not(.is-active):active {
+    background: var(--md-secondary-container) !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    border-radius: 16px !important;
+    color: var(--md-on-secondary-container) !important;
+    text-decoration: none !important;
+    transform: none !important;
+  }
+}
+
+.site-nav-btn:active {
+  transform: none !important;
+  background-image: none !important;
+}
+
+.site-nav-btn.is-active,
+.site-nav-btn.is-active:hover,
+.site-nav-btn.is-active:active {
+  background: var(--md-primary-container) !important;
+  background-image: none !important;
+  border-color: color-mix(in srgb, var(--md-primary) 28%, transparent) !important;
+  border-radius: 16px !important;
+  color: var(--md-on-primary-container) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+.site-nav-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--md-primary) 55%, transparent) !important;
+  outline-offset: 2px !important;
+}
+
 /* Subtle secondary page links */
-body:has(.tab-buttons) a:not(.back):not(.menu-item) {
+body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn) {
   color: var(--md-primary) !important;
   font-weight: 600;
   text-decoration: underline;
@@ -1432,11 +1523,19 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item) {
   text-underline-offset: 3px;
 }
 
-body:has(.tab-buttons) a:not(.back):not(.menu-item):hover {
+body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
   text-decoration-color: var(--md-primary);
 }
 
 @media (max-width: 560px) {
+  .site-nav {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .site-nav-btn {
+    padding: 5px 10px !important;
+    font-size: 0.74rem !important;
+  }
   .tabs {
     flex-wrap: wrap !important;
     overflow-x: visible !important;
@@ -1481,6 +1580,8 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):hover {
     color: #000 !important;
   }
   .grid-bg,
+  #site-nav,
+  .site-nav,
   #themeToggle,
   #siteVersion,
   .m3-ripple,

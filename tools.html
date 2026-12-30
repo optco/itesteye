@@ -230,18 +230,18 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=6">
+<link rel="stylesheet" href="/m3-expressive.css?v=7">
 </head>
 <body>
 <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
 <div class="grid-bg" aria-hidden="true"></div>
 
 <main>
-  <nav aria-label="Pages">
-    <a class="back" href="index.html"><span aria-hidden="true">&larr;</span> Calculator</a>
-    <a class="back" href="more.html">Information</a>
-    <a class="back" href="codes.html">Tariff Codes</a>
-  </nav>
+  <div id="site-nav"></div>
+  <script src="/header.js?v=1"></script>
+
+
+
   <h1>Optical Tools</h1>
   <p class="sub">Quick calculators for the consulting room and dispensing bench.</p>
 
@@ -696,6 +696,6 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 })();
 </script>
 <script src="https://gbps.me/load.js"></script>
-<script src="/m3-expressive.js?v=6" defer></script>
+<script src="/m3-expressive.js?v=7" defer></script>
 </body>
 </html>
