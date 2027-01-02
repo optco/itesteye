@@ -226,7 +226,8 @@ h1 {
   color: var(--muted); margin-top: 14px; padding-top: 14px;
   border-top: 1px solid rgba(43, 108, 255, 0.12);
 }
-.vd input { width: 88px; padding: 9px 12px; font-size: 1.1rem; }
+.vd .vd-iw { width: 104px; }
+.vd input { width: 100%; padding: 9px 36px 9px 12px; font-size: 1.1rem; }
 
 /* Eye cards, labels, inputs */
 .eye h2 {
@@ -256,7 +257,7 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
 
 /* Dark "Instrument" Results Panel & Messages */
 .res {
-  margin-top: 16px; position: relative; overflow: hidden;
+  margin-top: 0; position: relative; overflow: hidden;
   border-radius: 20px; padding: 16px 20px; color: #eaf3ff;
   border: 1px solid rgba(130, 195, 255, 0.38);
   background:
@@ -278,9 +279,15 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
   font-size: 1.65rem; font-weight: 400; letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: #ffffff;
 }
+.se {
+  color: var(--muted); font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; font-variant-numeric: tabular-nums;
+  min-height: 1.25em; margin-top: 8px;
+}
 .note { color: var(--muted); font-size: 0.85rem; line-height: 1.55; margin: 4px 0 0; }
-.err { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 1.25em; margin-top: 8px; }
-.cls { color: var(--muted); font-size: 0.82rem; font-weight: 500; min-height: 1.25em; margin-top: 8px; }
+.err { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 0; margin-top: 8px; }
+.err:empty { display: none; }
+.cls { color: var(--muted); font-size: 0.82rem; font-weight: 600; min-height: 1.25em; margin: 12px 0 6px; }
 
 /* Buttons */
 .switch, .btn, .back {
@@ -323,24 +330,28 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin
   }
 }
 
-/* ± Steppers */
-.stp { display: flex; gap: 6px; margin-top: 6px; }
-.stp button {
-  flex: 1; padding: 5px 0; border: 1px solid var(--glass-edge); background: var(--glass);
-  color: var(--accent); border-radius: 10px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
-  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer;
-  touch-action: manipulation; user-select: none; -webkit-user-select: none;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+/* Inline Up/Down Steppers */
+.iw { position: relative; }
+.iw input { padding-right: 36px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.stp {
+  position: absolute; right: 4px; top: 4px; bottom: 4px;
+  display: flex; flex-direction: column; gap: 2px;
 }
-.vd .stp { margin-top: 0; }
-.vd .stp button { flex: none; width: 42px; padding: 8px 0; }
-.stp .dn:active { background: #d32f2f; border-color: #d32f2f; color: #fff; }
-.stp .up:active { background: #1e8e4e; border-color: #1e8e4e; color: #fff; }
+.stp button {
+  width: 26px; flex: 1 1 0; min-height: 0; padding: 0;
+  border: 0; background: var(--glass); color: var(--accent);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  line-height: 1; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.stp .up { border-radius: 3px 4px 2px 2px; }
+.stp .dn { border-radius: 2px 2px 4px 3px; }
+.stp .dn:active { background: #d32f2f; color: #fff; }
+.stp .up:active { background: #1e8e4e; color: #fff; }
 @media (hover: hover) {
-  .stp .dn:hover { background: #d32f2f; border-color: #d32f2f; color: #fff; }
-  .stp .up:hover { background: #1e8e4e; border-color: #1e8e4e; color: #fff; }
+  .stp .dn:hover { background: #d32f2f; color: #fff; }
+  .stp .up:hover { background: #1e8e4e; color: #fff; }
 }
 
 /* Focus */
@@ -639,10 +650,10 @@ input:focus-visible {
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>try{var t=localStorage.getItem("ite_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/m3-expressive.css?v=9">
+<link rel="stylesheet" href="/m3-expressive.css?v=15">
 </head>
 <body>
-<div id="siteVersion" aria-hidden="true">iTestEye v5.0</div>
+<div id="siteVersion" aria-hidden="true">iTestEye v6.0</div>
 <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
 
 <div class="grid-bg" aria-hidden="true"></div>
@@ -681,31 +692,33 @@ window.addEventListener('load', () => {
     <div><small>Direction</small><b id="modeLabel">Spectacle → Contact lens</b></div>
     <button class="switch" id="swap" type="button">⇄ Switch direction</button>
   </div>
-  <div class="vd"><label for="vd" style="margin:0">Vertex distance (mm)</label><input id="vd" type="text" value="12" min="0" max="20" step="1" inputmode="decimal"><div class="stp"><button type="button" class="dn" aria-label="Decrease vertex distance">−</button><button type="button" class="up" aria-label="Increase vertex distance">+</button></div></div>
+  <div class="vd"><label for="vd" style="margin:0">Vertex distance (mm)</label><div class="iw vd-iw"><input id="vd" type="text" value="12" min="0" max="20" step="1" inputmode="decimal"><div class="stp"><button type="button" class="up" aria-label="Increase vertex distance"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease vertex distance"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
 </div>
 
 <div class="eyes">
   <div class="card eye" data-eye="od">
     <h2>Right eye (OD)</h2>
     <div class="row">
-      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-5.00"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
-      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-1.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
-      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="85" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+      <div><label>Sphere</label><div class="iw"><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-5.00"><div class="stp"><button type="button" class="up" aria-label="Increase sphere"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease sphere"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
+      <div><label>Cylinder</label><div class="iw"><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-1.50"><div class="stp"><button type="button" class="up" aria-label="Increase cylinder"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease cylinder"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
+      <div><label>Axis</label><div class="iw"><input class="ax" type="text" step="1" inputmode="numeric" placeholder="85" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="up" aria-label="Increase axis"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease axis"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
     </div>
     <div class="err"></div>
-    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
     <div class="cls"></div>
+    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
+    <div class="se"></div>
   </div>
   <div class="card eye" data-eye="os">
     <h2>Left eye (OS)</h2>
     <div class="row">
-      <div><label>Sphere</label><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-4.50"><div class="stp"><button type="button" class="dn" aria-label="Decrease sphere">−</button><button type="button" class="up" aria-label="Increase sphere">+</button></div></div>
-      <div><label>Cylinder</label><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-0.75"><div class="stp"><button type="button" class="dn" aria-label="Decrease cylinder">−</button><button type="button" class="up" aria-label="Increase cylinder">+</button></div></div>
-      <div><label>Axis</label><input class="ax" type="text" step="1" inputmode="numeric" placeholder="95" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="dn" aria-label="Decrease axis">−</button><button type="button" class="up" aria-label="Increase axis">+</button></div></div>
+      <div><label>Sphere</label><div class="iw"><input class="sph" type="text" step="0.25" inputmode="decimal" placeholder="-4.50"><div class="stp"><button type="button" class="up" aria-label="Increase sphere"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease sphere"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
+      <div><label>Cylinder</label><div class="iw"><input class="cyl" type="text" step="0.25" inputmode="decimal" placeholder="-0.75"><div class="stp"><button type="button" class="up" aria-label="Increase cylinder"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease cylinder"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
+      <div><label>Axis</label><div class="iw"><input class="ax" type="text" step="1" inputmode="numeric" placeholder="95" aria-label="Axis, 0 to 180, wraps around"><div class="stp"><button type="button" class="up" aria-label="Increase axis"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg></button><button type="button" class="dn" aria-label="Decrease axis"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></button></div></div></div>
     </div>
     <div class="err"></div>
-    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
     <div class="cls"></div>
+    <div class="res"><small class="rl">Contact lens Rx</small><strong class="out">—</strong></div>
+    <div class="se"></div>
   </div>
 </div>
 <div class="toolbar">
@@ -737,8 +750,8 @@ window.addEventListener('load', () => {
   function calc(card){
     var N=function(x){return x.replace(/\u2212/g,"-").replace(/,/g,".").replace(/\s/g,"")};
     var s=N(q(".sph",card).value), c=N(q(".cyl",card).value), a=N(q(".ax",card).value);
-    var out=q(".out",card), err=q(".err",card), cl=q(".cls",card);
-    err.textContent=""; cl.textContent="";
+    var out=q(".out",card), seEl=q(".se",card), err=q(".err",card), cl=q(".cls",card);
+    err.textContent=""; cl.textContent=""; if(seEl) seEl.textContent="";
     if(s===""&&c===""){out.textContent="—";return}
     var sph=Number(s||"0"), cyl=Number(c||"0"), d=(Number(N(q("#vd").value))||0)/1000;
     if(isNaN(sph)||isNaN(cyl)){out.textContent="—";return}
@@ -755,6 +768,12 @@ window.addEventListener('load', () => {
       if(toCL&&Math.abs(nc)<0.75){
         err.textContent=fmt(nc)+" cylinder may not be available in toric contact lenses.";
       }
+    }
+    if(seEl){
+      var se=ns+(cyl===0||nc===0?0:nc/2), seR=r25(se);
+      seEl.textContent=Math.abs(se-seR)<0.001
+        ? "SE: "+fmt(se)+" D"
+        : "SE: "+fmt(se)+" D (≈ "+fmt(seR)+" D)";
     }
     cl.textContent=describe(ns,nc);
   }
@@ -798,9 +817,20 @@ window.addEventListener('load', () => {
     var mn=inp.getAttribute("min"), mx=inp.getAttribute("max");
     if(mn!==null&&n<parseFloat(mn)) n=parseFloat(mn);
     if(mx!==null&&n>parseFloat(mx)) n=parseFloat(mx);
-    inp.value=n;
+    if(inp.classList.contains("sph")||inp.classList.contains("cyl")){
+      inp.value = Math.abs(n)<0.005 ? "0.00" : (n>0?"+":"-")+Math.abs(n).toFixed(2);
+    }else{
+      inp.value=n;
+    }
     inp.dispatchEvent(new Event("input",{bubbles:true}));
   }
+  document.querySelectorAll("input.sph, input.cyl, #vd").forEach(function(inp){
+    inp.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowUp"&&e.key!=="ArrowDown") return;
+      e.preventDefault();
+      stepField(inp,e.key==="ArrowUp"?1:-1);
+    });
+  });
   document.querySelectorAll(".stp").forEach(function(box){
     var inp=box.previousElementSibling;
     [["dn",-1],["up",1]].forEach(function(p){
@@ -1239,6 +1269,6 @@ window.addEventListener('load', () => {
 })();
 </script>
 <script src="/load.js"></script>
-<script src="/m3-expressive.js?v=9" defer></script>
+<script src="/m3-expressive.js?v=15" defer></script>
 </body>
 </html>

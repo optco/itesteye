@@ -542,6 +542,39 @@ textarea::placeholder {
   animation: m3ValuePop var(--md-dur-med) var(--md-spring-spatial);
 }
 
+.eye > .cls {
+  margin: 12px 0 6px;
+  min-height: 1.25em;
+  font-family: var(--md-font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  color: var(--md-on-surface-variant) !important;
+}
+
+.eye > .err {
+  margin-top: 8px;
+  min-height: 0;
+}
+
+.eye > .err:empty {
+  display: none;
+}
+
+.eye > .res {
+  margin-top: 0;
+}
+
+.eye > .se {
+  margin-top: 8px;
+  min-height: 1.25em;
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-on-surface-variant) !important;
+}
+
 .err {
   color: var(--md-error) !important;
   font-weight: 600 !important;
@@ -675,24 +708,64 @@ textarea::placeholder {
   animation: none !important;
 }
 
-/* Steppers: Smoothly round on hover, no jump or press flash */
+/* Steppers: Flush concentric up/down buttons inside flattened right edge */
+.iw {
+  position: relative;
+}
+
+.iw:has(.stp) input {
+  padding-right: 36px !important;
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+.iw:has(.stp) input:focus,
+.iw:has(.stp) input:focus-visible {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+  transform: none !important;
+}
+
+.stp {
+  position: absolute !important;
+  right: 4px !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  margin-top: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
 .stp button {
   position: relative;
+  width: 26px !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
   overflow: hidden;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   background: var(--md-surface-container-high) !important;
   background-image: none !important;
   color: var(--md-primary) !important;
-  border: 1px solid transparent !important;
-  border-radius: 9px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
   box-shadow: none !important;
-  font-family: var(--md-font-mono) !important;
-  font-weight: 700 !important;
   transform: none !important;
   -webkit-tap-highlight-color: transparent !important;
   transition:
     background-color 200ms var(--md-spring-effects),
-    color 200ms var(--md-spring-effects),
-    border-radius 220ms var(--md-spring-effects) !important;
+    color 200ms var(--md-spring-effects) !important;
+}
+
+.stp .up {
+  border-radius: 3px 4px 2px 2px !important;
+}
+
+.stp .dn {
+  border-radius: 2px 2px 4px 3px !important;
 }
 
 .stp button:active {
@@ -703,7 +776,6 @@ textarea::placeholder {
 @media (hover: hover) {
   .stp button:hover,
   .stp button:active {
-    border-radius: 16px !important;
     transform: none !important;
   }
   .stp .dn:hover,
@@ -1131,51 +1203,93 @@ body:has(.tab-buttons) h4 {
 }
 
 .pane input.sg {
-  padding-right: 48px !important;
+  padding-right: 40px !important;
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
 }
 
-.pm {
-  width: 34px !important;
-  height: 34px !important;
+.pane input.sg:focus,
+.pane input.sg:focus-visible {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+  transform: none !important;
+}
+
+.sg-step {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sg-btn {
+  width: 28px !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
   border: 0 !important;
-  border-radius: 8px !important;
+  border-radius: 4px !important;
   background: var(--md-surface-container-high) !important;
   background-image: none !important;
   color: var(--md-primary) !important;
-  font-family: var(--md-font-mono) !important;
-  font-size: 1.05rem !important;
-  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent !important;
-  transform: translateY(-50%) !important;
+  transform: none !important;
   transition:
     background-color 200ms var(--md-spring-effects),
     color 200ms var(--md-spring-effects),
     border-radius 220ms var(--md-spring-effects) !important;
 }
 
+.sg-btn.sg-up {
+  border-radius: 3px 4px 2px 2px !important;
+}
+
+.sg-btn.sg-dn {
+  border-radius: 2px 2px 4px 3px !important;
+}
+
 @media (hover: hover) {
-  .pm:hover,
-  .pm:active {
-    border-radius: 17px !important;
-    background: var(--md-primary-container) !important;
+  .sg-btn:hover,
+  .sg-btn:active {
+    transform: none !important;
     background-image: none !important;
-    color: var(--md-on-primary-container) !important;
-    transform: translateY(-50%) !important;
+  }
+  .sg-btn.sg-up:hover,
+  .sg-btn.sg-up:active {
+    background: var(--md-success-container) !important;
+    color: var(--md-on-success-container) !important;
+  }
+  .sg-btn.sg-dn:hover,
+  .sg-btn.sg-dn:active {
+    background: var(--md-error-container) !important;
+    color: var(--md-on-error-container) !important;
   }
 }
 
 @media (hover: none) {
-  .pm:active {
+  .sg-btn:active {
     background: var(--md-surface-container-high) !important;
     color: var(--md-primary) !important;
-    transform: translateY(-50%) !important;
+    transform: none !important;
   }
 }
 
-.pm:active {
-  transform: translateY(-50%) !important;
+.sg-btn:active {
+  transform: none !important;
   background-image: none !important;
+}
+
+.sg-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--md-primary) 55%, transparent) !important;
+  outline-offset: 1px !important;
 }
 
 /* tools.html result panel overrides */

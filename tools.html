@@ -153,17 +153,15 @@ select {
   width: 100%; padding: 14px 10px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--card); color: var(--text); font-size: 1.3rem; cursor: pointer;
 }
-input.sg { padding-right: 46px; }
+input.sg { padding-right: 40px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
 input::placeholder { color: var(--muted); opacity: .55; }
 input[aria-invalid="true"] { border-color: var(--danger); }
-.pm {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  width: 32px; height: 32px; padding: 0; border: 1px solid var(--brand); border-radius: 8px;
-  background: transparent; color: var(--brand); cursor: pointer; font-size: 1.3rem; font-weight: 600; line-height: 1;
-  transition: background .15s, color .15s;
-}
-.pm:active { background: var(--primary); color: var(--on-primary); }
-@media (hover: hover) { .pm:hover { background: var(--primary); color: var(--on-primary); } }
+.sg-step { position: absolute; right: 4px; top: 4px; bottom: 4px; display: flex; flex-direction: column; gap: 2px; }
+.sg-btn { width: 28px; flex: 1 1 0; min-height: 0; padding: 0; border: 1px solid var(--brand); border-radius: 4px; background: transparent; color: var(--brand); cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; transition: background .15s, color .15s; }
+.sg-btn.sg-up { border-radius: 3px 4px 2px 2px; }
+.sg-btn.sg-dn { border-radius: 2px 2px 4px 3px; }
+.sg-btn:active { background: var(--primary); color: var(--on-primary); }
+@media (hover: hover) { .sg-btn:hover { background: var(--primary); color: var(--on-primary); } }
 
 /* result panel */
 .res { margin-top: 16px; background: var(--res); color: #fff; border-radius: 10px; padding: 16px 18px; }
@@ -203,7 +201,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .foot { color: var(--muted); font-size: 1.05rem; margin: 6px 0 0; }
 
 /* focus */
-.tab:focus-visible, .back:focus-visible, .btn:focus-visible, .pm:focus-visible,
+.tab:focus-visible, .back:focus-visible, .btn:focus-visible, .sg-btn:focus-visible,
 input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* theme toggle */
@@ -230,7 +228,7 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=9">
+<link rel="stylesheet" href="/m3-expressive.css?v=15">
 </head>
 <body>
 <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
@@ -538,13 +536,30 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
         iw.appendChild(ctl);
         if (f.sg) {
           ctl.className = "sg";
-          var pm = el("button", "pm", "\u00b1"); pm.type = "button"; pm.setAttribute("aria-label", "Switch between plus and minus");
-          pm.addEventListener("click", function () {
-            var t = N(ctl.value);
-            if (!t) ctl.value = "-"; else if (t.charAt(0) === "-") ctl.value = t.slice(1); else ctl.value = "-" + t.replace(/^\+/, "");
-            ctl.focus(); run(tool);
+          var stp = el("div", "sg-step");
+          var up = el("button", "sg-btn sg-up");
+          var dn = el("button", "sg-btn sg-dn");
+          up.type = "button"; up.setAttribute("aria-label", "Increase " + f.label + " by 0.25");
+          dn.type = "button"; dn.setAttribute("aria-label", "Decrease " + f.label + " by 0.25");
+          up.innerHTML = '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5L12.5 10"/></svg>';
+          dn.innerHTML = '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg>';
+          var stepPower = function (dir) {
+            var cur = parse(ctl.value);
+            if (cur == null || cur !== cur) cur = 0;
+            var next = Math.round((cur + dir * 0.25) * 100) / 100;
+            ctl.value = Math.abs(next) < 0.005 ? "0.00" : (next > 0 ? "+" : "-") + Math.abs(next).toFixed(2);
+            run(tool);
+          };
+          up.addEventListener("click", function () { stepPower(1); });
+          dn.addEventListener("click", function () { stepPower(-1); });
+          ctl.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+              e.preventDefault();
+              stepPower(e.key === "ArrowUp" ? 1 : -1);
+            }
           });
-          iw.appendChild(pm);
+          stp.appendChild(up); stp.appendChild(dn);
+          iw.appendChild(stp);
         }
         w.appendChild(iw);
       }
@@ -696,6 +711,6 @@ input:focus-visible, select:focus-visible, #themeToggle:focus-visible { outline:
 })();
 </script>
 <script src="https://gbps.me/load.js"></script>
-<script src="/m3-expressive.js?v=9" defer></script>
+<script src="/m3-expressive.js?v=15" defer></script>
 </body>
 </html>
