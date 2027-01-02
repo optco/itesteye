@@ -1,4 +1,4 @@
-const VERSION = 'v20';
+const VERSION = 'v21';
 const CORE_CACHE = `weather-core-${VERSION}`;
 const RUNTIME_CACHE = `weather-runtime-${VERSION}`;
 
