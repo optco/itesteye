@@ -1765,6 +1765,150 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
   }
 }
 
+/* =====================================================================
+   THERAPEUTICS: Category Filter Buttons & Tonal Badges (M3 Expressive)
+   ===================================================================== */
+body:has(.hpcsa-header) .category-legend {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  margin-bottom: 0 !important;
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: var(--md-shape-lg) !important;
+}
+
+body:has(.hpcsa-header) .legend-item {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  margin: 0 !important;
+  font-family: var(--md-font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--md-on-surface) !important;
+  background: var(--md-surface-container-lowest) !important;
+  background-image: none !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition:
+    background-color 200ms var(--md-spring-effects),
+    color 200ms var(--md-spring-effects),
+    border-color 200ms var(--md-spring-effects),
+    border-radius 220ms var(--md-spring-effects),
+    box-shadow 200ms var(--md-spring-effects) !important;
+}
+
+@media (hover: hover) {
+  body:has(.hpcsa-header) .legend-item:not(.active-filter):hover,
+  body:has(.hpcsa-header) .legend-item:not(.active-filter):active {
+    background: var(--md-secondary-container) !important;
+    color: var(--md-on-secondary-container) !important;
+    border-color: transparent !important;
+    border-radius: 21px !important;
+    transform: none !important;
+  }
+}
+
+body:has(.hpcsa-header) .legend-item:active {
+  transform: none !important;
+}
+
+body:has(.hpcsa-header) .legend-item.active-filter,
+body:has(.hpcsa-header) .legend-item.active-filter:hover,
+body:has(.hpcsa-header) .legend-item.active-filter:active {
+  background: var(--md-primary) !important;
+  background-image: none !important;
+  color: var(--md-on-primary) !important;
+  border-color: transparent !important;
+  border-radius: 21px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--md-primary) 45%, transparent) !important;
+  transform: none !important;
+}
+
+body:has(.hpcsa-header) .legend-item:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--md-primary) 55%, transparent) !important;
+  outline-offset: 2px !important;
+}
+
+body:has(.hpcsa-header) .legend-item > span:last-child {
+  color: inherit !important;
+}
+
+body:has(.hpcsa-header) .legend-badge {
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.02em !important;
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  white-space: nowrap !important;
+}
+
+body:has(.hpcsa-header) .badge-i {
+  background: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+}
+
+body:has(.hpcsa-header) .badge-d {
+  background: var(--md-tertiary-container) !important;
+  color: var(--md-on-tertiary-container) !important;
+}
+
+body:has(.hpcsa-header) .badge-t {
+  background: var(--md-success-container) !important;
+  color: var(--md-on-success-container) !important;
+}
+
+body:has(.hpcsa-header) .badge-dt {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+body:has(.hpcsa-header) .badge-idt {
+  background: var(--md-surface-container-highest) !important;
+  color: var(--md-on-surface) !important;
+}
+
+body:has(.hpcsa-header) .legend-item.active-filter .legend-badge {
+  background: color-mix(in srgb, var(--md-on-primary) 22%, transparent) !important;
+  color: var(--md-on-primary) !important;
+}
+
+body:has(.hpcsa-header) .schedule-badge {
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  background: var(--md-surface-container-high) !important;
+  color: var(--md-on-surface-variant) !important;
+}
+
+@media (max-width: 640px) {
+  body:has(.hpcsa-header) .legend-item {
+    padding: 7px 12px !important;
+    font-size: 0.82rem !important;
+    gap: 6px !important;
+  }
+}
+
 /* Subtle secondary page header spacing */
 .main-container {
   animation: m3HeroEnter var(--md-dur-med) var(--md-spring-spatial) both !important;

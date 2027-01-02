@@ -50,7 +50,7 @@ All 8 active pages share a consistent compact top navigation bar (`header.js`) w
 - Animated result value updates and theme-toggle icon transition
 - `@media (prefers-reduced-motion: reduce)` and `@media print` support
 
-> **Cache note:** Shared theme assets are loaded with a version query string (`?v=16`, `header.js?v=1`) and `sw.js` uses versioned caching (`VERSION = 'v16'`). When updating `m3-expressive.css` or `m3-expressive.js`, bump both the query parameter in the HTML pages and `VERSION` in `sw.js` so returning visitors receive the latest styles immediately.
+> **Cache note:** Shared theme assets are loaded with a version query string (`?v=18`, `header.js?v=1`) and `sw.js` uses versioned caching (`VERSION = 'v18'`). When updating `m3-expressive.css` or `m3-expressive.js`, bump both the query parameter in the HTML pages and `VERSION` in `sw.js` so returning visitors receive the latest styles immediately.
 
 ## How the Conversion Works
 

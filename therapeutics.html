@@ -71,7 +71,7 @@
         display: inline-block;
     }
     .badge-i, .badge-d, .badge-t, .badge-idt, .badge-dt {
-        /* styles provided by bg.css */
+        /* tonal pill colors defined in m3-expressive.css */
     }
 
     /* ---------- Table: fits its container, no horizontal scroll ---------- */
@@ -188,7 +188,7 @@
         .med-table td[data-label="Substance"]::before { display: none; }
     }
 </style>
-<link rel="stylesheet" href="/m3-expressive.css?v=16">
+<link rel="stylesheet" href="/m3-expressive.css?v=18">
 </head>
 <body>
 <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
@@ -207,23 +207,23 @@
         and currently reflected in the Schedules of the Medicines and Related Substances Act (Act 101 of 1965).
     </p>
 
-    <div class="category-legend">
-        <div class="legend-item" data-filter="I">
+    <div class="category-legend" role="group" aria-label="Filter medicines by category">
+        <button type="button" class="legend-item" data-filter="I" aria-pressed="false">
             <span class="legend-badge badge-i">I</span>
             <span>Independent Practice</span>
-        </div>
-        <div class="legend-item" data-filter="D">
+        </button>
+        <button type="button" class="legend-item" data-filter="D" aria-pressed="false">
             <span class="legend-badge badge-d">D</span>
             <span>Ocular Diagnostics</span>
-        </div>
-        <div class="legend-item" data-filter="T">
+        </button>
+        <button type="button" class="legend-item" data-filter="T" aria-pressed="false">
             <span class="legend-badge badge-t">T</span>
             <span>Ocular Therapeutics</span>
-        </div>
-        <div class="legend-item active-filter" data-filter="ALL">
+        </button>
+        <button type="button" class="legend-item active-filter" data-filter="ALL" aria-pressed="true">
             <span class="legend-badge badge-idt">I, D, T</span>
             <span>All Categories</span>
-        </div>
+        </button>
     </div>
 </div>
 
@@ -542,32 +542,18 @@
 </div>
 
 <script>
-function toggleMenu() {
-    const btn = document.getElementById('menuBtn');
-    const menu = document.getElementById('hamburgerMenu');
-    menu.classList.toggle('active');
-    btn.classList.toggle('active');
-    btn.textContent = menu.classList.contains('active') ? '' : '☰';
-}
-
-document.addEventListener('click', (e) => {
-    const menu = document.getElementById('hamburgerMenu');
-    const btn = document.getElementById('menuBtn');
-    if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove('active');
-        btn.classList.remove('active');
-        btn.textContent = '☰';
-    }
-});
-
 document.addEventListener('DOMContentLoaded', () => {
     const legendItems = document.querySelectorAll('.legend-item');
     const tableRows = document.querySelectorAll('.med-table tbody tr');
 
     legendItems.forEach(item => {
         item.addEventListener('click', () => {
-            legendItems.forEach(i => i.classList.remove('active-filter'));
+            legendItems.forEach(i => {
+                i.classList.remove('active-filter');
+                i.setAttribute('aria-pressed', 'false');
+            });
             item.classList.add('active-filter');
+            item.setAttribute('aria-pressed', 'true');
 
             const filter = item.getAttribute('data-filter');
             let currentHeader = null;
@@ -631,6 +617,6 @@ document.addEventListener('DOMContentLoaded', () => {
   paint();
 })();
 </script>
-<script src="/m3-expressive.js?v=16" defer></script>
+<script src="/m3-expressive.js?v=18" defer></script>
 </body>
 </html>
