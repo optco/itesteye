@@ -633,14 +633,16 @@ input:focus-visible {
 /* small version label, top left */
 #siteVersion {
   position: fixed;
-  top: calc(2px + env(safe-area-inset-top, 0px));
-  left: 5px;
+  top: calc(3px + env(safe-area-inset-top, 0px));
+  left: 6px;
   z-index: 900;
   font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.38rem;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  transform: scale(0.65);
+  transform-origin: top left;
   color: var(--muted);
   opacity: 0.6;
   pointer-events: none;
