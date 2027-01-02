@@ -88,6 +88,12 @@
   --dot-on: var(--md-success);
   --shadow: 0 2px 6px rgba(18, 24, 38, 0.04), 0 12px 28px -18px rgba(18, 24, 38, 0.16);
   --md-elev-hover: 0 4px 12px rgba(18, 24, 38, 0.08), 0 18px 36px -20px rgba(27, 94, 189, 0.24);
+  /* Shared fluid page shell (maximum use of space across all 8 pages) */
+  --md-shell-max: 100%;
+  --md-shell-pad-x: 20px;
+  --md-shell-pad-top: 19px;
+  --md-shell-pad-bottom: 56px;
+
   color-scheme: light;
 }
 
@@ -260,12 +266,24 @@
    GLOBAL CANVAS, AMBIENT BACKDROP & TYPOGRAPHY
    ===================================================================== */
 html {
+  box-sizing: border-box !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  scroll-padding-top: env(safe-area-inset-top, 0px) !important;
+  scrollbar-gutter: stable;
   background: var(--md-surface) !important;
   color: var(--md-on-surface);
   transition: background-color var(--md-dur-long) var(--md-spring-effects);
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
   font-family: var(--md-font-body) !important;
   color: var(--md-on-surface);
   background: transparent !important;
@@ -989,12 +1007,7 @@ body:has(.tab-buttons) {
   color: var(--md-on-surface) !important;
 }
 
-body:has(.tabs) main,
-body:has(.tab-buttons) .main-container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 28px 20px 56px;
-}
+/* Shell dimensions are controlled centrally in the SHARED PAGE SHELL section below */
 
 /* Page nav pills staggered entrance */
 nav[aria-label="Pages"] {
@@ -1538,38 +1551,110 @@ body:has(.tab-buttons) summary {
 }
 
 /* =====================================================================
-   SHARED TOP NAVIGATION (header.js)
+   SHARED PAGE SHELL & TOP NAVIGATION (header.js)
+   Single source of truth so width, gutters, and menu position match
+   pixel-for-pixel on every active page.
    ===================================================================== */
+body:has(#tool-header) > main,
+body:has(.tabs) > main,
+body:has(.tab-buttons) > .main-container,
+body:has(#sidebar-list) > main,
+body:has(.hpcsa-header),
+body:has(.app) > .app,
+body:has(.outlook-main) > .outlook-main {
+  width: 100% !important;
+  max-width: var(--md-shell-max) !important;
+  margin: 0 auto !important;
+  padding: var(--md-shell-pad-top) var(--md-shell-pad-x) var(--md-shell-pad-bottom) !important;
+}
+
+/* about.html: keep #site-nav pinned to the exact same top coordinates */
+body:has(.social-grid) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+}
+
+body:has(.social-grid) > #site-nav {
+  width: 100% !important;
+  max-width: var(--md-shell-max) !important;
+  margin: 0 auto !important;
+  padding: var(--md-shell-pad-top) var(--md-shell-pad-x) 0 !important;
+}
+
+body:has(.social-grid) > main.container {
+  width: 100% !important;
+  max-width: var(--md-shell-max) !important;
+  margin: 12px auto 0 !important;
+  padding: 0 var(--md-shell-pad-x) var(--md-shell-pad-bottom) !important;
+}
+
+body:has(.social-grid) .social-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)) !important;
+}
+
+/* Remove narrow inner content caps so every page uses the full width */
+body:has(.tab-buttons) .dlvs-wrap {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+body:has(.hpcsa-header) table,
+body:has(.hpcsa-header) .med-table {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body:has(.hpcsa-header) .hpcsa-subtitle {
+  max-width: 110ch !important;
+}
+
+body:has(#sidebar-list) #list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+body:has(#sidebar-list) #list > section {
+  margin-bottom: 0 !important;
+}
+
 #site-nav {
-  width: 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  min-height: 32px;
   gap: 6px;
-  margin: 0 0 14px;
-  padding: 0;
+  margin: 0 0 18px !important;
+  padding: 0 54px 0 0 !important;
   animation: m3MenuSpring var(--md-dur-med) var(--md-spring-spatial) both;
 }
 
-body:has(#themeToggle) .site-nav {
-  padding-right: 54px;
+body:has(.social-grid) > #site-nav .site-nav {
+  margin-bottom: 14px !important;
 }
 
-body:has(.social-grid) {
-  justify-content: flex-start !important;
-  padding-top: 28px !important;
+body:has(.app) > .app {
+  grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
 }
 
-body:has(.social-grid) > #site-nav {
-  max-width: 980px;
+@media (max-width: 1100px) {
+  body:has(.app) > .app {
+    grid-template-columns: 1fr;
+  }
 }
 
-body:has(.social-grid) > main.container {
-  margin-top: auto;
-  margin-bottom: auto;
+body:has(.app) #site-nav {
+  grid-column: 1 / -1;
 }
 
 .site-nav-btn {
@@ -1651,12 +1736,15 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
 }
 
 @media (max-width: 560px) {
-  body:has(.social-grid) {
-    padding-top: 20px !important;
+  :root {
+    --md-shell-pad-x: 14px;
+    --md-shell-pad-top: 14px;
+    --md-shell-pad-bottom: 48px;
   }
   .site-nav {
     gap: 5px;
-    margin-bottom: 12px;
+    margin-bottom: 14px !important;
+    padding-right: 56px !important;
   }
   .site-nav-btn {
     padding: 5px 10px !important;
@@ -1674,10 +1762,6 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
   .tab-content.glass,
   .pane .card {
     padding: 18px 16px !important;
-  }
-  body:has(.tabs) main,
-  body:has(.tab-buttons) .main-container {
-    padding: 20px 14px 48px !important;
   }
 }
 
@@ -1704,6 +1788,21 @@ body:has(.tab-buttons) a:not(.back):not(.menu-item):not(.site-nav-btn):hover {
     background: #fff !important;
     background-image: none !important;
     color: #000 !important;
+    padding: 0 !important;
+    scrollbar-gutter: auto;
+  }
+  body:has(#tool-header) > main,
+  body:has(.tabs) > main,
+  body:has(.tab-buttons) > .main-container,
+  body:has(#sidebar-list) > main,
+  body:has(.hpcsa-header),
+  body:has(.app) > .app,
+  body:has(.outlook-main) > .outlook-main,
+  body:has(.social-grid) > main.container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: auto !important;
   }
   .grid-bg,
   #site-nav,
